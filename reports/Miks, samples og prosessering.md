@@ -144,3 +144,29 @@ Kilder:
 **I manualen**
 - Ny side «Sjekk i studio» med 24 punkter, lagret med haker.
 - Nytt steg «Fra autoBUS til Dione» i Miks og master.
+
+### Lest direkte 13.12 (Wes-manualene)
+
+**_Dione** (manual rev4)
+- Stereo VCA-kompressor, «true stereo» med summert sidechain, så den kan ikke kjøres som dual mono.
+- Størrelse: 76 × 133 × 158 mm, altså to 500-plasser.
+- Threshold −20 til +20 dB, trinnløs. Make-up 0–20 dB.
+- Mix (wet/dry) og THD (av/MED/HIGH).
+- Ratio 1,5/2/4/10. Attack 0,1/0,3/1/3/10/30 ms. Release 0,1/0,3/0,6/0,9/1,2 s/Auto.
+- SC-filter av/60/90/150 Hz/T1/T2.
+- A/B-minne, Host Side Chain via USB og analog GR-meter.
+- Plugin i VST2/VST3/AU/AAX, der alle parametere kan automatiseres. Recall går via USB foran, eller via _TITAN. 500ADAT er ikke en _TITAN, så det blir USB.
+
+**_Prometheus**
+- Passiv EQ i Pultec-stil, med stereo, dual mono og M/S.
+- Størrelse: 76 mm, altså to plasser.
+- LF boost/cut på 20/30/60/100/120/250 Hz.
+- HF boost på 2/3/4/5/8/10/12/16 kHz med Q.
+- HF cut på 4/8/12/20 kHz.
+- THD og plugin-recall.
+
+**Rettelser**
+- Racket er fullt: Dione 2 + Prometheus 2 + Splice 2 + kanalstriper 2 = 8.
+- Mix under 100 % gjøres på Dione, ikke med Dry/Wet i Live.
+
+SSL-sida (support.solidstatelogic.com) svarer 403 til automatiske henting. Derfor er autoBUS-veiledningen fortsatt bare lest via søk.
