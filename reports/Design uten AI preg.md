@@ -207,7 +207,7 @@ Usikkerhet: Elektron, Bitwig, NI og UA-appen ble ikke undersøkt. Rangeringene b
 
 ## YouTube: én video er verdt tiden, resten sier det samme som tekstene
 
-YouTube og nettsidene som oppsummerer videoer var stengt i nettverket her. Bare én video kunne sjekkes fullt ut. De andre er funnet via søk, og innholdet er hentet fra omtaler.
+YouTube-søket ble åpnet i nettverket underveis, men selve videosidene stoppes av Googles robotsjekk. Bare Apple-videoen kunne sjekkes fullt ut. De andre er funnet via søk.
 
 ### Se denne først
 
@@ -219,11 +219,35 @@ YouTube og nettsidene som oppsummerer videoer var stengt i nettverket her. Bare 
 - «Delight is the sum of the consideration you put into your product.»
 - Den eldre søstervideoen er «Essential Design Principles» fra WWDC17 ([Apple](https://developer.apple.com/videos/play/wwdc2017/802/)).
 
-### Funnet, men ikke sett
+### Anbefalte videoer
 
-- **«Stop Building AI Slop Websites (Do This Instead)»** ([YouTube](https://www.youtube.com/watch?v=uPIIJDmq5OU)). Den har et kapittel som heter «Why Every AI Website Looks Identical». Den handler om markedsføringssider, så den er mindre nyttig for en app.
-- **Theo (t3.gg) sammenligner AI-modeller på frontend** ([YouTube](https://www.youtube.com/watch?v=UdlHggARfCw)). Uten hjelp ga modellen lilla gradienter og like oppsett. En designbeskrivelse i markdown forbedret resultatet tydelig. Den nøyaktige tittelen er ikke bekreftet.
-- **Bare titler funnet:** «Design Experts Review Vibe Coded Websites» (Y Combinator) og «Missing layer: design taste in AI agents» (AI Engineer World's Fair 2026). Også Dive Club-episodene med Thiago Costa om smak (feb. 2025) og Sara Vienna om å skille seg ut i en AI-verden, og Tommy Geocos serie «This Is Taste».
+Funnet via YouTube-søk 13.12.2026. Ingen av videoene er sett. Det som står om dem, er hentet fra tittel og beskrivelse.
+
+**AI-preg og «vibe-kodet» design**
+
+- Y Combinator: «Common Mistakes With Vibe Coded Websites» ([YouTube](https://www.youtube.com/watch?v=DNSXlBmukck))
+- Kenny Gunderman: «Why Every Website Looks Like This» (588k visninger) ([YouTube](https://www.youtube.com/watch?v=nDI43WVDxHo))
+- Flux Academy: «Why All AI Generated Designs Look The Same» ([YouTube](https://www.youtube.com/watch?v=DLzzhG1ORm8))
+- Griffin Wooldridge: «Why Every AI-Generated UI Looks the Same» ([YouTube](https://www.youtube.com/watch?v=XKDfs9xTzfw)) og «How to Make AI-Generated UI Look Expensive (7 Fixes)» ([YouTube](https://www.youtube.com/watch?v=eQ74n4huAcA))
+- AI Engineer: «The Missing Layer: Design Taste in AI Agents» ([YouTube](https://www.youtube.com/watch?v=7GMKdpLsxwU))
+
+**Inspirasjon og smak**
+
+- Austin Kleon: «Steal Like An Artist» (TEDx) ([YouTube](https://www.youtube.com/watch?v=oww7oB9rjgw))
+- The Futur: «How To Copy Without Stealing» ([YouTube](https://www.youtube.com/watch?v=l4KnDY-HUxQ)) og «How to Come up With Ideas Using References» ([YouTube](https://www.youtube.com/watch?v=qyjQ3qtvjBw))
+- Dive Club: «Thiago Costa – Cultivating taste as a designer» ([YouTube](https://www.youtube.com/watch?v=bWffMLkBQLU)) og «Jason Yuan – Designing 99 'No's for a single 'Yes'» ([YouTube](https://www.youtube.com/watch?v=qsuqgj4tn0k))
+- Two Times Elliott: «How Designers Build Taste – Carlos Bocai» ([YouTube](https://www.youtube.com/watch?v=HYaFJZyTGbQ))
+- Flux Academy: «My Mood Board Process In-Depth» ([YouTube](https://www.youtube.com/watch?v=74-EeUheUQA))
+
+**De beste appene og maskinene**
+
+- Enrico Tartarotti: «Behind The Scenes Of Linear's INSANE Design (w. Linear Team)» ([YouTube](https://www.youtube.com/watch?v=icRjQePEa_A))
+- Figma Config 2024: «A look inside teenage engineering» med Jesper Kouthoofd ([YouTube](https://www.youtube.com/watch?v=qCliqmX_TQ4))
+- mylarmelodies: «How Elektron Design Instruments: Product Designer Interview» ([YouTube](https://www.youtube.com/watch?v=r7rwQKVUa4g))
+- Anthony Marinelli: «Ableton Spent HOW LONG Designing Push 3?» ([YouTube](https://www.youtube.com/watch?v=lgF4IhWkan8))
+- techyOS: «The Magic of Flighty» ([YouTube](https://www.youtube.com/watch?v=lIWHbx08RYI))
+
+Mange av designkanalene er sponset av Mobbin, så ros av Mobbin der er betalt. Fant ingen ordentlig gjennomgang av designet i Things 3 eller FabFilter.
 
 ### Det videoene og tekstene er enige om
 
