@@ -228,3 +228,9 @@ SSL-sida (support.solidstatelogic.com) svarer 403 til automatiske henting. Derfo
 - **Antakelse (ikke testet):** de to blir mest enige om bass og luft, siden smart:EQ 4 retter opp problemer og Ozone Vintage farger lyden.
 
 Kilder: [iZotope: Master Assistant](https://new.izotope.com/en/learn/how-to-use-master-assistant-in-ozone.html), [iZotope: Vintage-moduler](https://www.izotope.com/en/learn/4-uses-for-ozones-vintage-modules.html)
+- **Blindtest autoBUS mot Dione (13.12):**
+  - Her trengs ingen enighet mellom to AI-er, fordi autoBUS og Dione har samme oppbygning.
+  - Testen viser i stedet om maskinen gir noe pluginen ikke gir. Tre filer, like høye og med tilfeldige navn:
+    - autoBUS
+    - Dione med de samme innstillingene
+    - Dione med THD MED
