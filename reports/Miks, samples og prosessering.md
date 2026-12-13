@@ -189,3 +189,17 @@ SSL-sida (support.solidstatelogic.com) svarer 403 til automatiske henting. Derfo
   - Testet i Ableton Live 11 og nyere.
 - **Står ikke i manualen:** om Ratio, Attack og Release har faste trinn. Det sjekkes i studio.
 - **Rettet i manualen:** Mix og sidechain-filter i tabellen står nå som «ikke foreslått». De er ditt valg, også på Dione.
+
+### AI-EQ → Pultec → Prometheus (13.12)
+
+- **Ingen AI-Pultec funnet.** De nærmeste AI-EQ-ene er SSL autoEQ (4000 E-modell, profil og stil Neutral/Warm/Bright, Intensity 0–200 %) og sonible smart:EQ 4, som Henrik allerede har. Henrik har også Pultec-plugins uten AI.
+- **Fremgangsmåte:**
+  1. smart:EQ 4 lager en kurve.
+  2. Appen måler kurven med rosa støy.
+  3. Appen finner den Pultec-innstillingen som ligger nærmest.
+  4. Frekvensene kopieres til Prometheus.
+  5. Gain og nivå måles gjennom maskinen.
+- **Frekvenser:**
+  - Pultec EQP-1A: LF 20/30/60/100 Hz, HF-løft 3/4/5/8/10/12/16 kHz, HF-kutt 5/10/20 kHz.
+  - Prometheus: LF 20/30/60/100/120/250 Hz, HF-løft 2–16 kHz med Q, HF-kutt 4/8/12/20 kHz.
+- **Begrensning:** bare brede trekk kan overføres, ikke smale hakk.
