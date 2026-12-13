@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tikos tallreise</title>
-<meta name="claude:search" content="Et lekent mattespill for barn rundt seks år, laget for nettbrett. Barnet reiser med reveungen Tiko gjennom fem verdener (skog, hav, fjell, gård og verdensrommet) og løser ett regnestykke om gangen, pluss og minus opp til 20, vist med bilder og tierrammer, med store knapper og opplesing. Brett gir stjerner og klistremerker med dyr, uten tidspress, og spillet foreslår pause etter noen brett.">
+<meta name="claude:search" content="Et lekent mattespill for barn rundt seks år, laget for nettbrett. Barnet reiser med reveungen Tiko gjennom fem verdener (skog, hav, fjell, gård og verdensrommet) og løser ett regnestykke om gangen, pluss og minus opp til 20, vist med bilder og tierrammer, med store knapper og opplesing. Brett gir stjerner og klistremerker med dyr, uten tidspress, og hvert brett har et sultent dyr som spiser maten når svaret er riktig. Spillet foreslår pause etter noen brett.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -214,6 +214,15 @@ h1,h2,p{margin:0}
 .dgoal{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3.6vmin,30px)}
 .dgoal b{font-size:clamp(48px,8vmin,66px);line-height:1;animation:hop .8s ease-out .3s}
 
+
+.stage{position:relative;padding-right:clamp(96px,18vmin,180px)}
+.guest{position:absolute;right:clamp(8px,2vmin,24px);bottom:clamp(8px,2vmin,24px);font-size:clamp(70px,15vmin,150px);line-height:1;animation:sway 3s ease-in-out infinite;transform-origin:50% 100%}
+.guest.chomp{animation:chomp .32s ease-out}
+@keyframes sway{50%{transform:rotate(-5deg)}}
+@keyframes chomp{40%{transform:scale(1.18,.86)}}
+.fly{position:fixed;z-index:60;pointer-events:none;display:grid;place-items:center;line-height:1.12}
+.ob.eat{transition:opacity .3s}
+
 @media (max-height:560px){.guide #tk{width:64px}.bub{padding:6px 14px}.ps{width:30px;height:30px}.ib{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -343,7 +352,8 @@ const sfx={
   no:()=>tone(247,0,.3,'sine',.12),
   star:i=>tone([659,784,988][i]||988,0,.3,'triangle',.12),
   win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.4,'triangle',.12)),
-  cnt:()=>tone(880,0,.08,'triangle',.07)
+  cnt:()=>tone(880,0,.08,'triangle',.07),
+  nam:()=>{tone(330,0,.09,'sine',.12);tone(262,.1,.12,'sine',.12)}
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC)AC.resume().catch(()=>{})});
 
@@ -431,19 +441,13 @@ const ART=[
 ];
 
 /* ---------- content ---------- */
-const TH=[
- [['🍄','sopp','sopper'],['🐿️','ekorn','ekorn'],['🌰','nøtt','nøtter'],['🦔','pinnsvin','pinnsvin'],['🍓','jordbær','jordbær']],
- [['🐟','fisk','fisker'],['🐚','skjell','skjell'],['🦀','krabbe','krabber'],['🐠','fisk','fisker'],['🐙','blekksprut','blekkspruter']],
- [['🐐','geit','geiter'],['🐑','sau','sauer'],['🌼','blomst','blomster'],['🦋','sommerfugl','sommerfugler'],['🐇','hare','harer']],
- [['🐔','høne','høner'],['🥚','egg','egg'],['🍎','eple','epler'],['🐷','gris','griser'],['🥕','gulrot','gulrøtter']],
- [['⭐','stjerne','stjerner'],['🚀','rakett','raketter'],['🪐','planet','planeter'],['👽','romvesen','romvesener'],['🌙','måne','måner']]
-];
+/* each level has a hungry guest; it becomes the sticker friend when the level is done */
 const STK=[
- [['🐿️','Ekorn'],['🦔','Pinnsvin'],['🦉','Ugle'],['🐻','Bjørn'],['🦌','Hjort']],
- [['🦀','Krabbe'],['🐙','Blekksprut'],['🦭','Sel'],['🐬','Delfin'],['🐳','Hval']],
- [['🐐','Geit'],['🐑','Sau'],['🐇','Hare'],['🦅','Ørn'],['🐻‍❄️','Isbjørn']],
- [['🐔','Høne'],['🐷','Gris'],['🐄','Ku'],['🐴','Hest'],['🐱','Katt']],
- [['🚀','Rakett'],['🌙','Månen'],['🪐','Planet'],['☄️','Komet'],['👽','Romvesen']]
+ [['🐿️','Ekorn','Ekornet',['🌰','🍓','🍄']],['🦔','Pinnsvin','Pinnsvinet',['🍎','🍄','🍓']],['🦉','Ugle','Ugla',['🍒','🍓','🌰']],['🐻','Bjørn','Bjørnen',['🍯','🐟','🍓']],['🦌','Hjort','Hjorten',['🍎','🥕','🌰']]],
+ [['🦀','Krabbe','Krabben',['🦐','🐟','🍣']],['🐙','Blekksprut','Blekkspruten',['🐟','🦐','🍣']],['🦭','Sel','Selen',['🐟','🦐','🍣']],['🐬','Delfin','Delfinen',['🐟','🍣','🦐']],['🐳','Hval','Hvalen',['🦐','🍣','🐟']]],
+ [['🐐','Geit','Geita',['🥕','🍎','🌽']],['🐑','Sau','Sauen',['🥬','🥕','🍎']],['🐇','Hare','Haren',['🥕','🥬','🍓']],['🦅','Ørn','Ørnen',['🐟','🍗','🥚']],['🐻‍❄️','Isbjørn','Isbjørnen',['🐟','🍗','🍦']]],
+ [['🐔','Høne','Høna',['🌽','🍞','🍓']],['🐷','Gris','Grisen',['🍎','🥕','🍌']],['🐄','Ku','Kua',['🌽','🥬','🍎']],['🐴','Hest','Hesten',['🥕','🍎','🌽']],['🐱','Katt','Katten',['🐟','🥛','🧀']]],
+ [['👽','Romvesen','Romvesenet',['🍕','🍩','🍪']],['🤖','Robot','Roboten',['🔋','🍪','🍩']],['👾','Romdyr','Romdyret',['🍩','🍪','🍭']],['🦄','Enhjørning','Enhjørningen',['🍭','🍓','🍪']],['🐉','Drage','Dragen',['🌶️','🍕','🍩']]]
 ];
 const num=v=>({v,h:`<b class="num">${v}</b>`});
 function nopts(a,k,d,lo,hi){
@@ -455,7 +459,7 @@ function nopts(a,k,d,lo,hi){
 }
 /* pictures: objects in rows of five, two kinds for the two numbers, dashed rings for the unknown */
 const grp=(n,e,cls)=>`<div class="grp" style="--c:${Math.min(n,5)}">${Array.from({length:n},()=>`<span class="ob ${cls||''}">${e}</span>`).join('')}</div>`;
-const gone=(n,g,e)=>`<div class="grp" style="--c:${Math.min(n,5)}">${Array.from({length:n},(_,i)=>`<span class="ob${i>=n-g?' gone':''}">${e}</span>`).join('')}</div>`;
+const gone=(n,g,e)=>`<div class="grp" style="--c:${Math.min(n,5)}">${Array.from({length:n},(_,i)=>`<span class="ob${i>=n-g?' eat':''}">${e}</span>`).join('')}</div>`;
 const mix=(a,e,m)=>`<div class="grp" style="--c:${Math.min(a+m,5)}">${Array.from({length:a+m},(_,i)=>i<a?`<span class="ob">${e}</span>`:'<span class="ob ph"></span>').join('')}</div>`;
 const rings=m=>`<div class="grp" style="--c:${Math.min(m,5)}">${'<span class="ob ph"></span>'.repeat(m)}</div>`;
 const OP=o=>`<span class="op">${o}</span>`;
@@ -472,10 +476,10 @@ function pic(a,op,b,unk,e){
 }
 /* a op b = c, unknown at a, b or c */
 function mk(a,op,b,unk,th,d,show,k){
-  const c=op==='+'?a+b:a-b,ans=unk==='c'?c:unk==='b'?b:a,p=pic(a,op,b,unk,two(th));
+  const c=op==='+'?a+b:a-b,ans=unk==='c'?c:unk==='b'?b:a,e=two(th),p=pic(a,op,b,unk,e);
   const eq=`<div class="eq">${unk==='a'?Q:a} ${op} ${unk==='b'?Q:b} = ${unk==='c'?Q:c}</div>`;
   const say=unk==='c'?`Hva er ${a} ${OPW[op]} ${b}?`:unk==='b'?`${a} pluss hvor mange blir ${c}?`:`Hvor mange pluss ${b} blir ${c}?`;
-  return{say,stage:eq+(show?p:''),support:show?'':p,opts:nopts(ans,k,d,0,20).map(num),ans};
+  return{say,stage:eq+(show?p:''),support:show?'':p,opts:nopts(ans,k,d,0,20).map(num),ans,fill:unk==='a'?e[0]:e[1]};
 }
 const top=(lo,hi,d)=>Math.max(lo,hi-(2-d));
 const G={
@@ -511,8 +515,6 @@ const W=[
  {n:'Verdensrommet',L:[[G.add(11,18)],[G.crossSub],[G.three],[G.miss(20),G.sant(20)],[G.cross(18),G.crossSub,G.three,G.miss(20),G.build(10)]]}
 ];
 const KOPT=[3,3,3,3,4];
-/* each world's little goal for a level: collect six things for a friend */
-const GOAL=[['🌰','🐿️','Ekornet fikk alle nøttene!'],['🐟','🦭','Selen er god og mett!'],['❄️','⛄','Snømannen er ferdig!'],['🥚','🧺','Kurven er full av egg!'],['⭐','🚀','Raketten har nok stjerner til å fly!']];
 const PRAISE=['Bra!','Supert!','Det klarte du!','Flott!','Ja, riktig!','Så flink du er!','Kjempebra!'];
 const TRY=['Nesten! Prøv igjen.','Hmm, prøv en gang til.','Ikke helt. Prøv igjen!'];
 const TOTAL=25;
@@ -573,13 +575,13 @@ let L=null;
 const restDue=()=>S.opt.pause>0&&S.sess.n>=S.opt.pause&&Date.now()-S.sess.t<45*60e3;
 function startLevel(g){
   if(restDue())return showRest();
-  L={g,w:Math.floor(g/5),l:g%5,i:0,n:6,first:0,d:1,hist:[],prev:''};
+  L={g,w:Math.floor(g/5),l:g%5,i:0,n:6,first:0,d:1,hist:[],prev:''};L.guest=STK[L.w][L.l];
   $('#taskS').dataset.w=L.w;
   show('taskS');nextTask();
 }
 function renderProg(pop){
-  const g=GOAL[L.w];
-  $('#prog').innerHTML=Array.from({length:L.n},(_,i)=>`<span class="ps${i<L.i?' d':''}${i===L.i?' c':''}${pop&&i===L.i-1?' pop':''}">${i<L.i?g[0]:''}</span>`).join('')+`<span class="goal">${g[1]}</span>`;
+  const g=L.guest;
+  $('#prog').innerHTML=Array.from({length:L.n},(_,i)=>`<span class="ps${i<L.i?' d':''}${i===L.i?' c':''}${pop&&i===L.i-1?' pop':''}">${i<L.i?g[3][0]:''}</span>`).join('')+`<span class="goal">${g[0]}</span>`;
 }
 function nextTask(){
   if(L.i>=L.n)return finishLevel();
@@ -587,9 +589,12 @@ function nextTask(){
   if(L.i===3&&L.g>0){const pg=L.g-1;w=Math.floor(pg/5);gens=W[w].L[pg%5];d=Math.min(d,1)}
   const k=KOPT[L.l];
   let t,tries=0;
-  do{t=pick(gens)(d,k,TH[w])}while(t.say===L.prev&&tries++<8);
+  const th=L.guest[3].map(f=>[f]);
+  do{t=pick(gens)(d,k,th)}while(t.say===L.prev&&tries++<8);
   L.t=t;L.prev=t.say;L.miss=0;L.busy=false;
-  $('#stage').innerHTML=t.stage;
+  const st=$('#stage');
+  st.innerHTML=t.stage+`<div class="guest" id="guest">${L.guest[0]}</div>`;
+  if(st.querySelector('.eat'))setTimeout(()=>{if(L&&L.t===t)feed([...st.querySelectorAll('.eat')],true)},900);
   if(t.fmt==='build'){
     $('#ans').className='ans pile';
     $('#ans').innerHTML=Array.from({length:10},()=>`<button class="pb">${t.pile}</button>`).join('')+`<button class="opt chk" aria-label="Sjekk">${CHECK}</button>`;
@@ -600,8 +605,25 @@ function nextTask(){
   fitStage();renderProg();
   $('#bub').textContent=t.say;
   $('#tk').innerHTML=tiko('');
-  say(t.say);
+  say(L.i===0?`${L.guest[2]} er sulten! ${t.say}`:t.say);
 }
+/* food flies to the guest, who eats it */
+function feed(items,keep,cb){
+  const g=$('#guest');
+  if(!g||!items.length||RM){items.forEach(o=>keep?swap(o):o.style.visibility='hidden');if(cb)cb();return}
+  const gr=g.getBoundingClientRect(),tx=gr.left+gr.width/2,ty=gr.top+gr.height*.45;
+  items.forEach((o,i)=>{
+    const r=o.getBoundingClientRect(),c=document.createElement('span');
+    c.className='fly';c.textContent=o.textContent;
+    c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;font-size:${getComputedStyle(o).fontSize}`;
+    document.body.appendChild(c);
+    if(keep)swap(o);else o.style.visibility='hidden';
+    const an=c.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${tx-r.left-r.width/2}px,${ty-r.top-r.height/2}px) scale(.2)`,opacity:.5}],{duration:560,delay:i*110,easing:'cubic-bezier(.45,0,.7,1)',fill:'forwards'});
+    an.onfinish=()=>{c.remove();g.classList.remove('chomp');void g.offsetWidth;g.classList.add('chomp');sfx.nam()};
+  });
+  if(cb)setTimeout(cb,560+items.length*110+250);
+}
+function swap(o){o.classList.remove('eat');o.classList.add('gone')}
 function fitStage(){const st=$('#stage'),no=st.querySelectorAll('.grp>.ob').length;st.style.setProperty('--z',no>16?.5:no>12?.6:no>8?.72:no>5?.86:1)}
 function mood(m){$('#tk').innerHTML=tiko(m)}
 function countAlong(){
@@ -635,8 +657,13 @@ function good(btn){
   const h=L.hist.slice(-3);
   if(h.length===3&&h.every(x=>x))L.d=Math.min(2,L.d+1);
   else if(h.filter(x=>!x).length>=2)L.d=Math.max(0,L.d-1);
-  say(pick(PRAISE));L.i++;renderProg(true);
-  setTimeout(()=>{if(L&&L.t===t)nextTask()},1500);
+  say(`${pick(PRAISE)} Nam nam!`);L.i++;renderProg(true);
+  const st=$('#stage');
+  if(t.support&&!st.querySelector('.ob')){st.insertAdjacentHTML('beforeend',t.support);st.querySelectorAll('.eat').forEach(swap);fitStage()}
+  st.querySelectorAll('.ob.ph').forEach(o=>{o.classList.remove('ph');o.textContent=t.fill});
+  st.querySelectorAll('.eat').forEach(swap);
+  const food=[...st.querySelectorAll('.ob')].filter(o=>!o.classList.contains('gone'));
+  setTimeout(()=>feed(food,false,()=>setTimeout(()=>{if(L&&L.t===t)nextTask()},450)),350);
 }
 function answer(btn){
   if(!L||L.busy||btn.disabled)return;
@@ -648,7 +675,7 @@ function answer(btn){
   else{btn.disabled=true;btn.classList.add('no')}
   if(L.miss===1){say(build?(baskN()<t.ans?'Litt for få. Legg i flere!':'Litt for mange. Ta noen ut!'):pick(TRY));return}
   if(L.miss===2){
-    if(t.support&&!$('#stage .ob')){$('#stage').insertAdjacentHTML('beforeend',t.support);fitStage()}
+    if(t.support&&!$('#stage .ob')){$('#stage').insertAdjacentHTML('beforeend',t.support);$('#stage').querySelectorAll('.eat').forEach(swap);fitStage()}
     const counted=countAlong();
     const wrong=[...document.querySelectorAll('#ans .opt:not(:disabled)')].filter(b=>b!==right);
     if(!build&&!counted&&wrong.length>1){const w=pick(wrong);w.disabled=true;w.classList.add('no')}
@@ -665,16 +692,16 @@ function finishLevel(){
   const isNew=!S.stick.includes(g);if(isNew)S.stick.push(g);
   if(Date.now()-S.sess.t>45*60e3)S.sess.n=0;
   S.sess.n++;S.sess.t=Date.now();save();
-  const sk=STK[L.w][L.l],worldDone=L.l===4,gl=GOAL[L.w];
+  const sk=STK[L.w][L.l],worldDone=L.l===4;
   $('#dTk').innerHTML=tiko('happy');
-  $('#dGoal').innerHTML=`<b>${gl[1]}</b><span>${gl[0].repeat(6)}</span>`;
+  $('#dGoal').innerHTML=`<b>${sk[0]}</b><span>${sk[3].join(' ')}</span>`;
   $('#dT').textContent=worldDone?`Du klarte hele ${W[L.w].n.toLowerCase()}!`:st===3?'Fantastisk!':st===2?'Kjempebra!':'Godt jobbet!';
   $('#dStars').innerHTML=[1,2,3].map(i=>star(i<=st)).join('');
   [...$('#dStars').children].forEach((s,i)=>{s.style.animationDelay=(.25+i*.35)+'s';if(i<st)setTimeout(()=>sfx.star(i),250+i*350)});
   $('#dStk').innerHTML=`<b>${sk[0]}</b><span>${isNew?'Ny venn':'Venn'}: ${sk[1]}</span>`;
   show('doneS');sfx.win();
   setTimeout(()=>burst($('#dStars'),worldDone?36:16),400);
-  say(`${gl[2]} ${worldDone?`Du har reist gjennom hele ${W[L.w].n.toLowerCase()}.`:$('#dT').textContent} ${isNew?`Du fikk en ny venn: ${sk[1]}!`:''}`);
+  say(`${sk[2]} er god og mett! ${worldDone?`Du har reist gjennom hele ${W[L.w].n.toLowerCase()}.`:$('#dT').textContent} ${isNew?`Du fikk en ny venn: ${sk[1]}!`:''}`);
 }
 function showRest(){
   $('#rTk').innerHTML=tiko('sleep');show('restS');
