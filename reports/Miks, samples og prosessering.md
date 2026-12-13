@@ -207,3 +207,24 @@ SSL-sida (support.solidstatelogic.com) svarer 403 til automatiske henting. Derfo
   - Appen oversetter kurven fra smart:EQ 4 rett til knappene i Wes Prometheus-pluginen.
   - Den måler med rosa støy gjennom maskinen via ADAT og justerer til kurvene ligger nærmest hverandre.
   - Pultec-pluginen kan fortsatt brukes til å høre et grovt forslag uten maskinen.
+
+### Ozone Vintage + smart:EQ 4 → Prometheus, med blindtest (13.12)
+
+- **Ozone 10** har Vintage-modus i Master Assistant. Den stiller Vintage EQ, som er en Pultec EQP-1A/MEQ-5, sammen med Vintage Compressor og Vintage Limiter. Henrik tror han har Advanced. Det sjekkes i studio.
+- **Enighet:**
+  - Begge AI-ene lytter på det samme partiet.
+  - Appen måler Vintage EQ (alene) og smart:EQ 4 med rosa støy.
+  - Per område (bass, lav-mellom, presence, luft) gjelder:
+    - Begge går samme vei: det minste av de to brukes.
+    - Ellers: flatt.
+  - Resultatet tilpasses Prometheus-pluginen gjennom maskinen.
+- **Blindtest:**
+  - Fire filer tas opp gjennom maskinen:
+    - Prometheus stilt fra bare Ozone.
+    - Prometheus stilt fra bare smart:EQ 4.
+    - Prometheus stilt fra det de er enige om.
+    - Uten EQ.
+  - Filene har tilfeldige navn og like høyt nivå. Henrik velger best, og valget logges per låt, så den beste veien kan bli standard.
+- **Antakelse (ikke testet):** de to blir mest enige om bass og luft, siden smart:EQ 4 retter opp problemer og Ozone Vintage farger lyden.
+
+Kilder: [iZotope: Master Assistant](https://new.izotope.com/en/learn/how-to-use-master-assistant-in-ozone.html), [iZotope: Vintage-moduler](https://www.izotope.com/en/learn/4-uses-for-ozones-vintage-modules.html)
