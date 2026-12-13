@@ -170,3 +170,22 @@ Kilder:
 - Mix under 100 % gjøres på Dione, ikke med Dry/Wet i Live.
 
 SSL-sida (support.solidstatelogic.com) svarer 403 til automatiske henting. Derfor er autoBUS-veiledningen fortsatt bare lest via søk.
+
+### SSL autoBUS-manualen lest (PDF fra Henrik, v1.0.17, januar 2026)
+
+- **AI-en foreslår bare** Ratio, Threshold (+10 til −20 dB), Make-up, Attack og Release.
+- **Ikke med i forslaget:** INPUT, OUTPUT, EXT S/C, S/C HPF og MIX. Disse velger man selv.
+- **AI-knappene:**
+  - LEARN analyserer 10 s og lagrer analysen.
+  - AUTO setter forslaget straks analysen er ferdig.
+  - SET setter forslaget når du trykker.
+  - Audition lar deg høre forslaget før du trykker SET.
+  - RESET setter alt til minst mulig effekt.
+- **STYLE og PROFILE** kan byttes etter LEARN uten å analysere på nytt. Navnene står bare i et skjermbilde i manualen, så de må sjekkes i pluginen.
+- **Måling:** GR-meter i SSL-stil og GR-graf over tid.
+- **Annet:**
+  - Grønne ringer viser hvor du har flyttet deg bort fra forslaget.
+  - A/B, Undo og HQ/ECO.
+  - Testet i Ableton Live 11 og nyere.
+- **Står ikke i manualen:** om Ratio, Attack og Release har faste trinn. Det sjekkes i studio.
+- **Rettet i manualen:** Mix og sidechain-filter i tabellen står nå som «ikke foreslått». De er ditt valg, også på Dione.
