@@ -110,3 +110,37 @@ Kilde: begge manualene (RME Fireface UC kap. 24.1, 37.4; Cranborne 500ADAT s. 22
 - **Chain** går fra en plass til plassen til høyre. Det fungerer for mono. En stereomodul på to plasser (V/H) kan ikke chaines videre til en annen stereomodul, fordi venstre da ville gått inn i høyre. Dione → Prometheus må derfor gå innom Live mellom modulene, og det bruker 4 av 8 kanaler.
 - Om _Dione og _Prometheus er stereo og to plasser brede hver, er alle 8 plassene fulle. Det er ikke bekreftet.
 - Latens: RME sin digitale vei er ca. 3 samples. Det meste av forsinkelsen kommer fra AD/DA i 500ADAT og bufferen i Live, og den måles med en testtone.
+
+## SSL autoBUS → WesAudio _Dione (13.12)
+
+Kilder:
+- SSL autoBUS: [brukerveiledning](https://support.solidstatelogic.com/hc/en-gb/articles/33073500920861-SSL-autoBUS-User-Guide), [lansering](https://solidstatelogic.com/media/solid-state-logic-announces-launch-of-autoseries), [omtale](https://weraveyou.com/2026/02/ssl-autoseries-review/)
+- _Dione: [produktside](https://wesaudio.com/product/_dione/), [manual](https://wesaudio.com/uploads/manuals/WesAudio_dione_manual.pdf)
+- Disse vertene er sperret i denne økta. Manualene er derfor ikke lest direkte, bare via søkesammendrag.
+
+**autoBUS**
+- autoSeries ble lansert 8.1.2026 av SSL sammen med sonible. Den er modellert etter bus-kompressoren i SSL 4000 G.
+- LEARN analyserer 10 s lyd. Du velger PROFILE (Full Mix, Drum, Guitar, Vocal-buss …) og STYLE (Soft/Neutral/Strong).
+- AUTO/SET bruker analysen. Inngang, utgang og sidechain er ikke med i forslaget.
+- Kontroller: Threshold +10 til −20 dB, Ratio 1,5–10:1, Attack, Release (inkl. Auto), Make-up, sidechain-HPF og Mix.
+
+**_Dione**
+- Stereo VCA-buskompressor (THAT 2181) i ng500-format, med GCon-recall.
+- Ratio 1,5 / 2 / 4 / 10. Attack 0,1 / 0,3 / 1 / 3 / 10 / 30 ms. Release 0,1 / 0,3 / 0,6 / 0,9 / 1,2 s eller Auto.
+- Sidechain-HPF 60 / 90 / 150 Hz.
+- Ikke funnet: hvor mange plasser den er bred, og om den har mix.
+
+**Overføring**
+- Ratio, attack, release og HPF kopieres til nærmeste trinn.
+- Threshold kopieres ikke. Analog dBu og digital dBFS har ulik skala. I stedet spilles de samme 10 s gjennom Dione, og threshold justeres til dempingen er lik autoBUS.
+- Make-up justeres til lik loudness, så A/B blir ærlig.
+- Mix under 100 %: bruk Dry/Wet på External Audio Effect i Live.
+
+**Må testes i studio**
+- Kan Live lese autoBUS-parametrene (Configure)?
+- Har autoBUS faste trinn?
+- Hvordan er Dione koblet for recall?
+
+**I manualen**
+- Ny side «Sjekk i studio» med 24 punkter, lagret med haker.
+- Nytt steg «Fra autoBUS til Dione» i Miks og master.
