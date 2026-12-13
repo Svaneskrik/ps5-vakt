@@ -28,7 +28,7 @@ Kilder: [Claude-bloggen](https://claude.com/blog/improving-frontend-design-throu
 
 Den fargede venstrekanten er så kjent at utviklere lager egne pull requests for å fjerne den. En av dem kaller den det mest gjenkjennelige kjennetegnet på AI-lagde grensesnitt ([GitHub PR #10](https://github.com/NeoSlinkee/marshallprojects-website/pull/10)).
 
-Adrian Krebs gikk gjennom **1 590 nettsider lagt ut på Show HN** og sjekket dem mot 16 slike mønstre. Han fant at **22 % hadde fire eller flere**, og at 46 % var rene ([adriankrebs.ch](https://adriankrebs.ch/blog/design-slop/)). Tallene er hentet fra søkesammendrag, og andre omtaler oppgir andre utvalg. Bruk dem som en pekepinn.
+Adrian Krebs skåret landingssider lagt ut på Show HN mot en liste med slike mønstre. I versjonen som ble diskutert på Hacker News våren 2026, var utvalget **500 sider**: **21 % «heavy slop» (5+ mønstre)**, 46 % middels (2–4) og 33 % rene (0–1) ([adriankrebs.ch](https://adriankrebs.ch/blog/design-slop/); tallene sitert i [HN-tråden](https://news.ycombinator.com/item?id=47864393)). Søkesammendrag oppgir 1 590 sider, 16 mønstre og 22 % med fire eller flere. Det kan være en senere oppdatering, men selve innlegget kunne ikke åpnes. Bruk tallene som en pekepinn.
 
 ### De nye «smakfulle» klyngene
 
@@ -102,7 +102,7 @@ Fargene skal ligge fast som **4–6 navngitte hex-verdier** allerede i planen.
 
 Arbeid i to runder. Lag først en kort plan med fonter, palett og en skisse av oppsettet. Vurder den mot bestillingen. Bygg deretter, og si hva du endret og hvorfor ([skills #1293](https://github.com/anthropics/skills/commit/2235be7c60b551f5de82ade908fd3816455afcda)).
 
-En DESIGN.md-fil som agenten må følge, skal ifølge Vercel ha kuttet designfeilene til agentene med 57 %. Likevel måtte alle sidene som ble testet, rettes for hånd etterpå ([Vercel](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md)). Tallet kommer fra et søkesammendrag.
+Vercel testet sin design.md på seks sider (tre scenarioer, med og uten filen). Sidene med filen hadde 39 kjente feil, mot 91 uten, altså **57 % færre**. Vercel tar selv to forbehold: testen fanger bare feil de allerede har skrevet ned, og seks sider er for lite til å si noe om kvalitet. Alle seks sidene, med og uten filen, hadde minst én feil som var alvorlig nok til å stoppe publisering ([Vercel, 31.08.2026](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md)).
 
 ### Innhold og håndverk
 
@@ -161,7 +161,7 @@ Fra Linear er det **prosessen** som er verdt å låne, ikke overflaten. De gikk 
 
 Juridisk er UI-mønstre vanskelige å beskytte ([Wix Studio](https://wix.com/studio/blog/twitter-ui-copycats)). Etisk går grensen ved nesten 1:1-kopi av oppsett, tekst, ressurser eller kode. Det klassiske eksempelet er Curebit, som kopierte 37signals og til og med lenket direkte til bildene deres ([Creative Bloq](https://www.creativebloq.com/design/startup-slammed-copying-37signals-1126501)).
 
-Den store debatten i 2023–2026 handler likevel om at alt blir likt, ikke om tyveri. «Linear, Vercel, Resend … They all look like cousins who share a stylist» ([brainy.ink](https://brainy.ink/paper/why-every-saas-looks-the-same-2026)). Ingen av dem kopierte Linear direkte. De endte bare på det samme ([Rectangle](https://rectangle.substack.com/p/the-linear-effect)).
+Den store debatten i 2023–2026 handler likevel om at alt blir likt, ikke om tyveri. «Linear, Vercel, Resend … They all look like cousins who share a stylist» ([brainy.ink](https://brainy.ink/paper/why-every-saas-looks-the-same-2026)). Daryl Ginn skrev allerede i 2023: «I don't think any of these websites actually copied Linear». De ble bare «a little too inspired» og fulgte samme estetikk ([Rectangle](https://rectangle.substack.com/p/the-linear-effect)).
 
 ## De beste appene setter det viktigste først og låner en konvensjon fra den virkelige verden
 
@@ -179,7 +179,7 @@ Juryen til Apple Design Awards belønner om og om igjen ro og ett tydelig formå
 
 ### Verktøyapper
 
-**Linear** vil ha høy informasjonstetthet uten at det føles trangt. Navigasjonen trekker seg tilbake, og streker uttrykker hvordan ting henger sammen. Teamet merket at det ble «muddy» da paletten ble varmet for mye ([Linear](https://linear.app/now/behind-the-latest-design-refresh)).
+**Linear** vil ha høy informasjonstetthet uten at det føles trangt. Navigasjonen skal tre tilbake, og sidepanelet ble gjort «a few notches dimmer». Streker og skillelinjer uttrykker hvordan ting henger sammen. Paletten ble flyttet fra kjølig blågrå mot en varmere grå, men «go too warm, though, and the interface risks looking muddy» ([Linear, 12.03.2026](https://linear.app/now/behind-the-latest-design-refresh)).
 
 **Raycast** bygde nesten alt selv. Handlingslinjen viser hurtigtastene der man er, slik at brukeren lærer dem underveis ([Raycast](https://raycast.com/blog/a-fresh-look-and-feel)).
 
@@ -314,3 +314,5 @@ Til inspirasjon: lag et lite moodboard i Are.na eller Cosmos med **bilder fra di
 Kampen mot AI-preg kan ikke vinnes med en svarteliste. Hver flukt blir neste års klisjé, og det har allerede skjedd med krem og terrakotta. Det som varer, er **spesifisitet**. Et design som bare kunne tilhørt dette studioet, kan ikke forveksles med gjennomsnittet.
 
 For Studio Kjøtt betyr det å bytte ut en *stil* med et *system* hentet fra rommet selv. Signaltyper, kabelfarger, panelskrift og patchbay-stripen skal bære identiteten. Grensesnittet rundt skal være så konvensjonelt og stille at selve arbeidet i studioet får hovedrollen.
+
+*Kildesjekk 13.12.2026: Bekreftet mot originalkildene: Vercels Web Interface Guidelines (tabular-nums er MUST, konsentriske hjørner, ±1 px, typografiske anførselstegn), Vercels 57 %-tall (39 mot 91 feil på seks sider), Linears redesign-innlegg (LCH, visningstype for visningstype, Inter Display) og design-refresh (dempet navigasjon, tetthet, «muddy»), Emil Kowalskis «Developing taste», Rectangle-essayet og HN-trådene. Rettet: Krebs-tallene (originalversjonen hadde 500 sider: 21 % / 46 % / 33 %), presisert Vercels forbehold, Linear-sitatet om «muddy» og Rectangle-formuleringen. Ikke funnet: Krebs-innlegget selv (videresendes til et blokkert domene), og artiklene på UX Collective og Medium (stoppet av Cloudflare). Logg: research_notes/Design uten AI preg/kildesjekk.md.*
