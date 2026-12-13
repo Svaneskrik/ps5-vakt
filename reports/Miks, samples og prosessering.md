@@ -82,3 +82,19 @@ Målene er en rettesnor. Mange mastere lages for musikken, ikke for tallet.
 - **Splice:** stemmer det at «MK2» er Serpent Splice MkII? Har du én eller to, altså mono eller stereo?
 - **Cranborne:** er det 500ADAT? Hvordan er sporene rutet mot ADAT og mot patchbayen?
 - **Noni:** er Noni Machines bare navnet på biblioteket ditt, eller noe annet?
+
+## Oppdatering 13.12: 500ADAT uten patching
+
+Lært fra Cranborne-manualen og studionotatene fra oktober/november.
+
+- **I racket:** 2 × Cranborne kanalstripe, 2 × Serpent Splice 500 MkII, WesAudio _Prometheus (EQ) og _Dione (kompressor). Det er seks moduler i åtte plasser. Hvilken modul som står i hvilken plass er ikke kartlagt.
+- **Source-bryteren foran:** C.A.S.T. / ANLG / ADAT. Står den på ADAT, får plass n lyd fra RME ADAT ut n, og modulen sender tilbake på ADAT inn n. I Live er det en External Audio Effect, uten noen kabler. På RME er dette kanal 10+n.
+- **Chain** sender en plass videre til plassen til høyre. For Dione → Prometheus må Dione derfor stå til venstre.
+- **Stereo Link** virker bare på parene 1–2, 3–4, 5–6 og 7–8. To Splice i et slikt par blir én stereokompressor.
+- **Hinder 1:** i dag går det bare én ADAT-kabel, fra Cranborne til RME (overlevering 27.10). Uten en optisk kabel fra RME ADAT ut til Cranborne ADAT inn går det ikke.
+- **Hinder 2:** plassene tar også inn synthene: 1–2 Prophet-6, 3–4 Matriarch, 5–6 Euro og 7–8 Juno/TR. Når en plass står på ADAT, er synthen dens stille.
+- **Klokka er allerede riktig:** Cranborne er master på 48 kHz.
+- **Skissene er oppdatert:**
+  - **Prosessering:** kjeder for Splice, Dione → Prometheus, kanalstripe og pedalbrett. I racket kan du trykke på hver plass for å si hva som står der. Det står også hva som må sjekkes først.
+  - **Miks og master:** bussene og pluginene følger DAW-oppsettet ditt (Pro-Q 4, Flow + Console 1 sist, smart:comp 2 ducking, versjonsfiler med LES MEG).
+  - **Samples:** materialet går inn i Noni Loop Finder og bruker toneart fra Noni Key.
