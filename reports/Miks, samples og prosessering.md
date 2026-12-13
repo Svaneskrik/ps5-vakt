@@ -98,3 +98,15 @@ Lært fra Cranborne-manualen og studionotatene fra oktober/november.
   - **Prosessering:** kjeder for Splice, Dione → Prometheus, kanalstripe og pedalbrett. I racket kan du trykke på hver plass for å si hva som står der. Det står også hva som må sjekkes først.
   - **Miks og master:** bussene og pluginene følger DAW-oppsettet ditt (Pro-Q 4, Flow + Console 1 sist, smart:comp 2 ducking, versjonsfiler med LES MEG).
   - **Samples:** materialet går inn i Noni Loop Finder og bruker toneart fra Noni Key.
+
+## Fireface UC ↔ 500ADAT: ADAT-budsjettet
+
+Kilde: begge manualene (RME Fireface UC kap. 24.1, 37.4; Cranborne 500ADAT s. 22).
+
+- **Fireface UC** har én ADAT inn og én ADAT ut over TOSLINK. Det gir 8 kanaler hver vei på 44,1/48 kHz, 4 på 96 kHz (S/MUX) og 2 på 192 kHz.
+- I TotalMix kommer ADAT inn på In 11–18, og ADAT ut er AS 1–8. Den optiske utgangen kan være ADAT eller SPDIF, ikke begge.
+- **500ADAT** har 2 ADAT inn og 2 ADAT ut. På 48 kHz brukes bare port 1 (plass 1–8). Port 2 trengs bare for S/MUX på 96 kHz og høyere. UC har bare én port, så på 96 kHz får du bare plass 1–4. Bli på 48 kHz.
+- **Plass n = ADAT-kanal n begge veier.** Hver plass tar *enten* opp synthen sin (Source ANLG) *eller* prosesserer lyd fra Live (Source ADAT). Det finnes ikke flere kanaler enn 8 hver vei.
+- **Chain** går fra en plass til plassen til høyre. Det fungerer for mono. En stereomodul på to plasser (V/H) kan ikke chaines videre til en annen stereomodul, fordi venstre da ville gått inn i høyre. Dione → Prometheus må derfor gå innom Live mellom modulene, og det bruker 4 av 8 kanaler.
+- Om _Dione og _Prometheus er stereo og to plasser brede hver, er alle 8 plassene fulle. Det er ikke bekreftet.
+- Latens: RME sin digitale vei er ca. 3 samples. Det meste av forsinkelsen kommer fra AD/DA i 500ADAT og bufferen i Live, og den måles med en testtone.
