@@ -234,3 +234,10 @@ Kilder: [iZotope: Master Assistant](https://new.izotope.com/en/learn/how-to-use-
     - autoBUS
     - Dione med de samme innstillingene
     - Dione med THD MED
+
+### Plugin-skann av den andre Mac-en (13.12)
+
+Nytt punkt på «Sjekk i studio»:
+1. Kjør én Terminal-linje på hver Mac. Den lister AU, VST3, VST og AAX, både i /Library og i ~/Library, til en fil på skrivebordet. Den endrer ingenting.
+2. Legg listene i Dropbox: Studio kjøtt/plugins.
+3. Claude sammenligner listene og lager en nedlastingsliste for den nye Mac-en, med lenke og lisenstype.
