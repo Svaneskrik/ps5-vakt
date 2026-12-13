@@ -1,0 +1,84 @@
+# Miks og master, Samples og Prosessering
+
+Skisse og plan for Studio Kjøtt, 13. desember 2026. Skissene ligger i manualen under **Verktøy**, sammen med «Lever og del». Alle sidene viser eksempeldata. Kildene står i `research_notes/Stems og Dropbox/` (research_mixmaster, research_samples og research_prosessering).
+
+## Felles: hvem trykker i Live
+
+Hver side har valget **«Jeg selv, appen viser»** eller **«Appen styrer Live»**.
+
+Live har ingen funksjoner som andre programmer kan bruke til å eksportere, fryse, bounce eller lagre. Appen kan likevel trykke i menyene og på tastene for deg, via macOS sin tilgjengelighetsfunksjon. Det krever tilgang under Personvern og sikkerhet → Tilgjengelighet, og du bør ikke bruke Mac-en mens den gjør det.
+
+Opptak gjennom maskinvare skjer alltid i sanntid.
+
+## 1. Miks og master
+
+**Oppsettet** (det samme gjelder i Live og Pro Tools):
+- Stems går til bussene DRUMS, BASS, MUSIC, VOX og FX.
+- Bussene går til et eget MIX BUS-spor med EQ, Wes Audio, metning og eventuelt Splice.
+- Master har bare klipper, limiter og målere for LUFS og topp, med referanse-A/B til slutt.
+- PRINT-spor tar opp miks og master i sanntid.
+- Referansemiksen ligger mutet og brukes til å sjekke at stems summerer riktig.
+
+**Appen gjør dette:**
+- Velger buss ut fra ordene i filnavnet (kick, snare, bass, pad, vox). Det den ikke kjenner igjen, havner i MUSIC og merkes.
+- Setter trim ut fra målt nivå, rundt −18 dBFS inn i maskinvaren.
+- Bygger settet ved å kopiere spor fra en mal du lager selv i Live.
+- Navngir versjonene.
+
+**Wes Audio:**
+- GCon er bare styring over USB eller nettverk, ikke lyd. Lyden går via External Audio Effect.
+- Pluginen og External Audio Effect legges i samme rack, og innstillingene huskes i settet.
+- 500-modulene heter _Prometheus, _Hyperion, _Dione, _Rhea, _Mimas, _Pandora og _Phoebe.
+- **Sjekkes:** om recall for 500-moduler krever Wes sin egen _Titan-kasse. Er det slik, kan Cranborne 500ADAT kanskje ikke gi recall. Det står ikke sikkert i kildene.
+
+**Lydstyrkemål:**
+
+| Mål | Lydstyrke | Topp |
+|---|---|---|
+| Strømming | −14 LUFS | maks −1 dBTP |
+| Konkurranse | ca. −9 LUFS | maks −1 dBTP |
+| Klubb | −8 til −6 LUFS | maks −1 dBTP |
+
+Målene er en rettesnor. Mange mastere lages for musikken, ikke for tallet.
+
+## 2. Samples (Noni Machines)
+
+**Det viktigste vi fant:**
+- **Live 12 lagrer merkene (tags) i skjulte XMP-filer** (`Ableton Folder Info/…xmp`) i hver mappe. Appen kan skrive dem selv. Da kan du søke på «F-moll», «Juno» eller «Mørk» rett i Live sin nettleser, i en egen merkegruppe «Noni Machines». Formatet er ikke offisielt dokumentert, men et åpent verktøy (LiveTagger) gjør dette allerede. Det er tryggest å skrive med Live lukket.
+- **Live finner ikke toneart i lyd.** Appen må gjøre det selv, eller hente tonearten fra settet til jam-økten. Live merker likevel korte samples automatisk og finner lignende lyder («Show Similar Files») for samples under 60 sekunder.
+- **Loops som kuttes på hele takter** får riktig tempo av Live. Appen kan også lage ferdig warpede Live-klipp (`.alc`) og Drum Racks (`.adg`), som begge er gzippet XML.
+
+**Slik er skissen bygget:**
+1. Hvor fra: en jam-økt, en mappe med lyder, eller et spor fra et prosjekt.
+2. Forslag til kutt på hele takter. Loopene som går best rundt ligger øverst, og lyder du allerede har, blir merket.
+3. Merk tone, skala, stemming, tempo og stemning for alle valgte biter samtidig.
+4. Filnavn som `NM_Loop_Juno_Fmin_118_pad_01.wav`, sortert i `Noni Machines/Samples/{Loops,OneShots}/<maskin>/`, i tillegg til Drum Racks og klipp.
+5. «Finn i biblioteket»: søk som tar hensyn til toneart og til halvt eller dobbelt tempo, og dra resultatet rett inn i Live.
+
+## 3. Prosessering
+
+**Det viktigste vi fant:**
+- **Utstyr:** Wes Audio-modulene og Splice-kompressoren står i Cranborne 500ADAT. Da går kjeden trolig over ADAT: RME ADAT ut → Cranborne → modul → ADAT inn. Det må sjekkes i manualen til Cranborne. «Splice MkII» er sannsynligvis Serpent Audio Splice, en kompressor i 1176-stil.
+- **Live:** kompressorer, EQ og pedaler settes inn med External Audio Effect. Live kompenserer selv for lydkortets egen forsinkelse. Feltet «Hardware Latency» er bare for det ekstra utstyret legger til.
+- **Latens:** Live kan ikke måle latensen gjennom utstyret selv. Appen kan gjøre det. Den sender en klikk gjennom bare kabelen og så gjennom kjeden, og trekker det ene fra det andre. Samme måling gir nivå og fase. Målingen må gjøres på nytt når samplerate eller bufferstørrelse endres.
+- **Det mangler et program for dette:** vi fant ikke et eneste Mac-program som spiller en hel mappe med lyder gjennom maskinvare og tar dem opp igjen med riktig latens og hale. Folk etterspør det på Gearspace. Dette er den største muligheten blant alle fire verktøyene.
+- **Rundgang:** PRINT-spor skal stå med Monitor av, ellers blir det rundgang.
+
+**Slik er skissen bygget:**
+1. Hva skal gjennom: ett spor i Live, en mappe (uten Live), eller parallelt.
+2. Lagrede kjeder. Hver kjede har porter, latens, nivå, fase, MIDI-preset og bilde av knappene.
+3. Fil-liste med status, og navn som `Kick_01__Pedalbrett__2026-12-13.wav`.
+4. Plan med testtone på −20 dBFS først.
+
+## Andre oppsett som kan være verdt det
+
+- **Ta opp maskinene:** hver maskin spilles inn på riktig inngang, med MIDI fra Live, og blir til samples. Inngangene er allerede kartlagt i appen.
+- **Arkiver ferdige prosjekter:** samle, frys, stems og miks, og lagre til Dropbox og en ekstra disk.
+- **Lag lyd fra en patch:** en patch på Matriarch eller Euro spilles over flere toner og blir til et spillbart instrument (multisample i Sampler).
+
+## Det jeg trenger fra deg
+
+- **Wes Audio:** hvilke moduler du har, og hvilke spor de står i i Cranborne.
+- **Splice:** stemmer det at «MK2» er Serpent Splice MkII? Har du én eller to, altså mono eller stereo?
+- **Cranborne:** er det 500ADAT? Hvordan er sporene rutet mot ADAT og mot patchbayen?
+- **Noni:** er Noni Machines bare navnet på biblioteket ditt, eller noe annet?
