@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tikos tallreise</title>
-<meta name="claude:search" content="Et lekent mattespill for barn rundt seks år, laget for nettbrett. Barnet reiser med reveungen Tiko gjennom fem verdener (skog, hav, fjell, gård og verdensrommet) og løser én tellings- eller regneoppgave om gangen med store knapper og opplesing. Brett gir stjerner og klistremerker med dyr, uten tidspress, og spillet foreslår pause etter noen brett.">
+<meta name="claude:search" content="Et lekent mattespill for barn rundt seks år, laget for nettbrett. Barnet reiser med reveungen Tiko gjennom fem verdener (skog, hav, fjell, gård og verdensrommet) og løser ett regnestykke om gangen, pluss og minus opp til 20, vist med bilder og tierrammer, med store knapper og opplesing. Brett gir stjerner og klistremerker med dyr, uten tidspress, og spillet foreslår pause etter noen brett.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -116,7 +116,7 @@ h1,h2,p{margin:0}
 .tf .ob{font-size:1em}
 .ob.new{animation:drop .7s backwards .25s}
 @keyframes drop{from{transform:translateY(-60%);opacity:0}}
-.ob.gone{opacity:.2}
+.ob.gone{opacity:.45}
 .ob.cnt{transform:scale(1.12)}
 .ob.cnt::after{content:attr(data-c);position:absolute;top:-.1em;right:-.25em;font-size:max(.36em,18px);font-weight:700;background:var(--sun);color:var(--navy);border:2px solid var(--navy);border-radius:999px;min-width:1.5em;padding:0 .2em;line-height:1.35}
 .op{font-size:clamp(50px,10vmin,92px);font-weight:700;color:var(--blue)}
@@ -132,6 +132,12 @@ h1,h2,p{margin:0}
 .tf i{width:1em;height:1em;border-radius:.2em;background:#EEF2F8;position:relative;display:block}
 .tf i.f::before{content:'';position:absolute;top:.12em;left:.12em;right:.12em;bottom:.12em;border-radius:50%;background:var(--coral)}
 .tf i.x{visibility:hidden}
+.tf i.f2::before{content:'';position:absolute;top:.12em;left:.12em;right:.12em;bottom:.12em;border-radius:50%;background:var(--blue)}
+.tf i.f3::before{content:'';position:absolute;top:.12em;left:.12em;right:.12em;bottom:.12em;border-radius:50%;background:var(--ok)}
+.tf i.gone{opacity:.35}
+.ob.gone::before,.tf i.gone::after{content:'';position:absolute;left:0;right:0;top:46%;height:.11em;background:var(--navy);border-radius:9px;transform:rotate(-38deg);z-index:1}
+.stage .eq{order:-1}
+
 .tf i.cnt{background:#FFEFA8}
 .tf i.cnt::after{font-size:.42em;top:-.3em;right:-.3em;position:absolute}
 .opt .tf{font-size:clamp(15px,3.2vmin,26px);border-width:2px}
@@ -416,7 +422,6 @@ const STK=[
  [['🐔','Høne'],['🐷','Gris'],['🐄','Ku'],['🐴','Hest'],['🐱','Katt']],
  [['🚀','Rakett'],['🌙','Månen'],['🪐','Planet'],['☄️','Komet'],['👽','Romvesen']]
 ];
-const nm=(t,n)=>n===1?t[1]:t[2];
 const num=v=>({v,h:`<b class="num">${v}</b>`});
 function nopts(a,k,d,lo,hi){
   const off=d===2?[-2,-1,1,2]:d===1?[-3,-2,-1,1,2,3]:[-4,-3,-2,2,3,4];
@@ -427,57 +432,52 @@ function nopts(a,k,d,lo,hi){
 }
 const grp=(n,e,cls)=>`<div class="grp" style="--c:${Math.min(n,5)}">${Array.from({length:n},()=>`<span class="ob ${cls||''}">${e}</span>`).join('')}</div>`;
 const gone=(n,g,e)=>`<div class="grp" style="--c:${Math.min(n,5)}">${Array.from({length:n},(_,i)=>`<span class="ob${i>=n-g?' gone':''}">${e}</span>`).join('')}</div>`;
-function frame(f,mark,tot){tot=tot||10;return `<div class="tf">${Array.from({length:10},(_,i)=>i>=tot?'<i class="x"></i>':i<f?`<i class="f${mark==='f'?' ob':''}"></i>`:`<i class="e${mark==='e'?' ob':''}"></i>`).join('')}</div>`}
-const DP={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-const dots=n=>n<=6?`<div class="dice">${Array.from({length:9},(_,i)=>DP[n].includes(i)?'<i></i>':'<s></s>').join('')}</div>`:frame(n);
-const line=(seq,m)=>`<div class="nl">${seq.map((v,i)=>i===m?'<span class="nb q ob" data-n="">?</span>':`<span class="nb ob" data-n="${v}">${v}</span>`).join('')}</div>`;
-const plusOrMinus=p=>p?'pluss':'minus';
-
+/* ten-frames: n cells shown, filled up to whole frames of 10; cls(i) gives each cell's classes */
+function tfs(n,cls){
+  const tot=Math.max(10,Math.ceil(n/10)*10);let h='';
+  for(let s=0;s<tot;s+=10)h+='<div class="tf">'+Array.from({length:10},(_,j)=>{const i=s+j;return `<i class="${i<n?cls(i):'x'}"></i>`}).join('')+'</div>';
+  return `<div class="row">${h}</div>`;
+}
+const Q='<u>?</u>';
+const OPW={'+':'pluss','−':'minus'};
+/* one arithmetic task: a op b = c, with the unknown at 'a', 'b' or 'c' */
+function mk(a,op,b,unk,th,d,pic,k){
+  const c=op==='+'?a+b:a-b,ans=unk==='c'?c:unk==='b'?b:a,t=pick(th);
+  let p;
+  if(unk==='c'){
+    if(op==='+')p=c<=10?`<div class="row">${grp(a,t[0])}<span class="op">+</span>${grp(b,t[0],'new')}</div>`:tfs(20,i=>i<a?'f ob':i<c?'f2 ob':'e');
+    else p=a<=10?gone(a,b,t[0]):tfs(20,i=>i<a?'f ob'+(i>=c?' gone':''):'e');
+  }else if(unk==='b')p=tfs(c,i=>i<a?'f':'e ob');
+  else p=tfs(c,i=>i<a?'e ob':'f2');
+  const eq=`<div class="eq">${unk==='a'?Q:a} ${op} ${unk==='b'?Q:b} = ${unk==='c'?Q:c}</div>`;
+  const say=unk==='c'?`Hva er ${a} ${OPW[op]} ${b}?`:unk==='b'?`${a} pluss hvor mange blir ${c}?`:`Hvor mange pluss ${b} blir ${c}?`;
+  return{say,stage:eq+(pic?p:''),support:pic?'':p,opts:nopts(ans,k,d,0,20).map(num),ans};
+}
+const top=(lo,hi,d)=>Math.max(lo,hi-(2-d));
 const G={
- count:max=>(d,k,th)=>{const hi=Math.max(3,max-(2-d)*Math.ceil(max/5));const n=R(1,hi);const t=pick(th);
-   return{say:`Hvor mange ${t[2]} ser du?`,stage:grp(n,t[0]),opts:nopts(n,k,d,1,hi+1).map(num),ans:n}},
- dots:max=>(d,k)=>{const n=R(1,d===0?Math.min(4,max):max);
-   return{say:`Hvilken har ${n} prikker?`,stage:`<b class="big">${n}</b>`,opts:nopts(n,k,d,1,max).map(v=>({v,h:dots(v)})),ans:n,hintSay:`Tell prikkene. Vi leter etter ${n}.`}},
- after:(d,k)=>{const n=R(1,[5,8,9][d]);
-   return{say:`Hvilket tall kommer etter ${n}?`,stage:line([n-2,n-1,n,n+1].filter(x=>x>=0),[n-2,n-1,n,n+1].filter(x=>x>=0).length-1),opts:nopts(n+1,k,d,0,10).map(num),ans:n+1}},
- before:(d,k)=>{const n=R(2,[5,8,10][d]);
-   return{say:`Hvilket tall kommer før ${n}?`,stage:line([n-1,n,n+1,n+2],0),opts:nopts(n-1,k,d,0,10).map(num),ans:n-1,hintSay:`Tell baklengs: ${n+2}, ${n+1}, ${n} ...`}},
- gap:(d,k)=>{const a=R(0,[3,5,6][d]),m=R(1,3),seq=[a,a+1,a+2,a+3,a+4];
-   return{say:'Hvilket tall mangler?',stage:line(seq,m),opts:nopts(seq[m],k,d,0,10).map(num),ans:seq[m]}},
- cmp:most=>(d,k,th)=>{const hi=[6,8,9][d],gap=[3,2,1][d];let a,b,i=0;do{a=R(1,hi);b=R(1,hi)}while((a===b||Math.abs(a-b)<gap)&&i++<50);if(a===b)b=a+gap;const t=pick(th);
-   return{big:1,say:`Hvor er det ${most?'flest':'færrest'} ${t[2]}?`,opts:[{v:0,h:grp(a,t[0])},{v:1,h:grp(b,t[0])}],ans:(most?a>b:a<b)?0:1,ansSay:'Den som lyser'}},
- big:(d,k)=>{const most=d===0||Math.random()<.6,s=new Set(),hi=d===0?6:10;while(s.size<Math.min(k,3))s.add(R(0,hi));const a=[...s];
-   return{big:1,say:`Hvilket tall er ${most?'størst':'minst'}?`,opts:a.map(v=>({v,h:`<b class="num">${v}</b>${d<2?dots(v):''}`})),ans:most?Math.max(...a):Math.min(...a)}},
- one:(d,k,th)=>{const more=Math.random()<.5,n=more?R(1,[4,6,9][d]):R(2,[5,7,10][d]),t=pick(th),ans=more?n+1:n-1;
-   return{say:more?`Her er ${n} ${nm(t,n)}. Én til kommer. Hvor mange blir det?`:`Her er ${n} ${nm(t,n)}. Én går sin vei. Hvor mange er igjen?`,
-     stage:more?grp(n,t[0])+'<span class="op">+</span>'+grp(1,t[0],'new'):gone(n,1,t[0]),opts:nopts(ans,k,d,0,11).map(num),ans}},
- add:(max,eq)=>(d,k,th)=>{const m=d===0?Math.min(max,5):max,a=R(1,m-1),b=R(1,m-a),t=pick(th);
-   return{say:eq?`Hva er ${a} pluss ${b}?`:`Her er ${a} ${nm(t,a)}. ${b} til kommer. Hvor mange er det nå?`,
-     stage:(eq?`<div class="eq">${a} + ${b} = ?</div>`:'')+grp(a,t[0])+'<span class="op">+</span>'+grp(b,t[0],'new'),opts:nopts(a+b,k,d,0,max+2).map(num),ans:a+b}},
- sub:(max,eq)=>(d,k,th)=>{const m=d===0?Math.min(max,5):max,T=R(2,m),b=R(1,T-1),t=pick(th);
-   return{say:eq?`Hva er ${T} minus ${b}?`:`Det var ${T} ${nm(t,T)}. ${b} gikk sin vei. Hvor mange er igjen?`,
-     stage:(eq?`<div class="eq">${T} − ${b} = ?</div>`:'')+gone(T,b,t[0]),opts:nopts(T-b,k,d,0,max).map(num),ans:T-b}},
- make10:(d,k)=>{const f=R([5,3,1][d],9);
-   return{say:'Hvor mange mangler for å få 10?',stage:frame(f,'e'),opts:nopts(10-f,k,d,1,9).map(num),ans:10-f,hintSay:'Tell de tomme rutene.'}},
- teen:(d,k)=>{const n=R(1,[4,7,9][d]);
-   return{say:'Hvor mange prikker er det til sammen?',stage:`<div class="row">${frame(10)}${frame(n,'f')}</div>`,opts:nopts(10+n,k,d,10,20).map(num),ans:10+n,from:10}},
- tenPlus:(d,k)=>{const n=R(1,[5,8,9][d]);
-   return{say:`Hva er 10 pluss ${n}?`,stage:`<div class="eq">10 + ${n} = ?</div>`+(d<2?`<div class="row">${frame(10)}${frame(n,'f')}</div>`:''),opts:nopts(10+n,k,d,10,20).map(num),ans:10+n,from:10,hintSay:'Ti, og så teller vi videre.'}},
- eq:(d,k,th)=>{const m=[5,8,10][d],p=Math.random()<.55,t=pick(th);let a,b,ans;
-   if(p){a=R(1,m-1);b=R(1,m-a);ans=a+b}else{a=R(2,m);b=R(1,a-1);ans=a-b}
-   return{say:`Hva er ${a} ${plusOrMinus(p)} ${b}?`,stage:`<div class="eq">${a} ${p?'+':'−'} ${b} = ?</div>`+(d<2?(p?grp(a,t[0])+'<span class="op">+</span>'+grp(b,t[0]):gone(a,b,t[0])):''),opts:nopts(ans,k,d,0,10).map(num),ans,hintSay:'Bruk fingrene og tell!'}},
- miss:(d,k)=>{const c=R(3,[6,8,10][d]),a=R(1,c-1);
-   return{say:`${a} pluss hvor mange blir ${c}?`,stage:`<div class="eq">${a} + <u>?</u> = ${c}</div>`+frame(a,'e',c),opts:nopts(c-a,k,d,1,9).map(num),ans:c-a,hintSay:'Tell de tomme rutene.'}}
+ add:(lo,hi,pic)=>(d,k,th)=>{const s=R(lo,top(lo,hi,d)),a=R(1,s-1);return mk(a,'+',s-a,'c',th,d,pic||d===0,k)},
+ sub:(lo,hi,pic)=>(d,k,th)=>{const a=R(lo,top(lo,hi,d)),b=R(1,a-1);return mk(a,'−',b,'c',th,d,pic||d===0,k)},
+ dbl:(d,k,th)=>{const a=R(2,[5,7,9][d]),near=Math.random()<.4;return mk(a,'+',near?a+1:a,'c',th,d,d===0,k)},
+ miss:hi=>(d,k,th)=>{const c=R(4,top(5,hi,d)),a=R(1,c-1);return mk(a,'+',c-a,Math.random()<.7?'b':'a',th,d,d<2,k)},
+ ten:(d,k,th)=>mk(10,'+',R(1,9),'c',th,d,d<2,k),
+ cross:(hi,pic)=>(d,k,th)=>{const H=Math.max(12,top(12,hi,d));let a,b;do{a=R(2,9);b=R(2,9)}while(a+b<=10||a+b>H);return mk(a,'+',b,'c',th,d,pic||d<2,k)},
+ teenSub:(d,k,th)=>{const a=R(11,19),b=Math.random()<.5?a-10:R(1,a-11||1);return mk(a,'−',b,'c',th,d,d<2,k)},
+ crossSub:(d,k,th)=>{const a=R(11,top(11,18,d)),b=R(a-9,9);return mk(a,'−',b,'c',th,d,d<2,k)},
+ three:(d,k)=>{const a=R(1,5),b=R(1,5),c=R(1,[3,5,6][d]),s=a+b+c;
+   const p=tfs(20,i=>i<a?'f ob':i<a+b?'f2 ob':i<s?'f3 ob':'e');
+   return{say:`Hva er ${a} pluss ${b} pluss ${c}?`,stage:`<div class="eq">${a} + ${b} + ${c} = ${Q}</div>`+(d<2?p:''),support:d<2?'':p,opts:nopts(s,k,d,0,20).map(num),ans:s}}
 };
+/* a + ? = 10 */
+G.make10=(d,k,th)=>{const a=R(1,9);return mk(a,'+',10-a,'b',th,d,true,k)};
 
 const W=[
- {n:'Skogen',L:[[G.count(3)],[G.count(5)],[G.count(7)],[G.count(10)],[G.count(10),G.dots(6)]]},
- {n:'Havet',L:[[G.dots(5)],[G.after],[G.before],[G.gap],[G.after,G.before,G.gap,G.dots(10)]]},
- {n:'Fjellet',L:[[G.cmp(1)],[G.cmp(0)],[G.big],[G.one],[G.cmp(1),G.cmp(0),G.big,G.one]]},
- {n:'Gården',L:[[G.add(5)],[G.sub(5)],[G.add(10)],[G.make10],[G.add(10,1),G.sub(10,1),G.make10]]},
- {n:'Verdensrommet',L:[[G.teen],[G.tenPlus],[G.eq],[G.miss],[G.teen,G.tenPlus,G.eq,G.miss]]}
+ {n:'Skogen',L:[[G.add(4,7,1)],[G.add(5,9,1)],[G.add(6,10,1)],[G.dbl],[G.add(5,10),G.dbl]]},
+ {n:'Havet',L:[[G.sub(4,7,1)],[G.sub(5,9,1)],[G.sub(6,10,1)],[G.sub(4,10)],[G.add(5,10),G.sub(5,10)]]},
+ {n:'Fjellet',L:[[G.make10],[G.miss(8)],[G.miss(10)],[G.miss(10),G.make10],[G.add(6,10),G.sub(6,10),G.miss(10),G.make10]]},
+ {n:'Gården',L:[[G.ten],[G.cross(13,1)],[G.cross(16)],[G.teenSub],[G.cross(18),G.teenSub,G.ten]]},
+ {n:'Verdensrommet',L:[[G.add(11,18)],[G.crossSub],[G.three],[G.miss(20)],[G.cross(18),G.crossSub,G.three,G.miss(20)]]}
 ];
-const KOPT=[2,3,3,3,4];
+const KOPT=[3,3,3,3,4];
 const PRAISE=['Bra!','Supert!','Det klarte du!','Flott!','Ja, riktig!','Så flink du er!','Kjempebra!'];
 const TRY=['Nesten! Prøv igjen.','Hmm, prøv en gang til.','Ikke helt. Prøv igjen!'];
 const TOTAL=25;
@@ -546,7 +546,7 @@ function nextTask(){
   if(L.i>=L.n)return finishLevel();
   let gens=W[L.w].L[L.l],w=L.w,d=L.d;
   if(L.i===3&&L.g>0){const pg=L.g-1;w=Math.floor(pg/5);gens=W[w].L[pg%5];d=Math.min(d,1)}
-  let k=KOPT[L.l];if(L.d===0)k=Math.max(2,k-1);
+  const k=KOPT[L.l];
   let t,tries=0;
   do{t=pick(gens)(d,k,TH[w])}while(t.say===L.prev&&tries++<8);
   L.t=t;L.prev=t.say;L.miss=0;L.busy=false;
@@ -554,13 +554,13 @@ function nextTask(){
   const st=$('#stage');
   st.innerHTML=t.stage?t.stage+(t.big?`<div class="bigopts">${opts}</div>`:''):(t.big?`<div class="bigopts">${opts}</div>`:'');
   $('#ans').innerHTML=t.big?'':opts;
-  const no=st.querySelectorAll('.grp>.ob').length;
-  st.style.setProperty('--z',no>14?.55:no>9?.68:no>5?.84:1);
+  fitStage();
   $('#prog').innerHTML=Array.from({length:L.n},(_,i)=>`<i class="${i<L.i?'d':''}${i===L.i?' c':''}"></i>`).join('');
   $('#bub').textContent=t.say;
   $('#tk').innerHTML=tiko('');
   say(t.say);
 }
+function fitStage(){const st=$('#stage'),no=st.querySelectorAll('.grp>.ob').length,tf=st.querySelectorAll('.tf').length;st.style.setProperty('--z',tf>1?.8:no>14?.55:no>9?.68:no>5?.84:1)}
 function mood(m){$('#tk').innerHTML=tiko(m)}
 function countAlong(){
   const t=L.t,st=$('#stage');
@@ -594,6 +594,7 @@ function answer(btn){
   const right=left.find(b=>b.dataset.v===String(t.ans));
   if(L.miss===1){say(pick(TRY));return}
   if(L.miss===2){
+    if(t.support&&!$('#stage .ob')){$('#stage').insertAdjacentHTML('beforeend',t.support);fitStage()}
     const counted=countAlong();
     const wrong=left.filter(b=>b!==right);
     if(!counted&&wrong.length>1){const w=pick(wrong);w.disabled=true;w.classList.add('no')}
