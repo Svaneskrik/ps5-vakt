@@ -26,7 +26,7 @@ Listene fra 2024–2025 ligner hverandre mye. De går igjen:
 
 Kilder: [Claude-bloggen](https://claude.com/blog/improving-frontend-design-through-skills) og [signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design).
 
-Den farget venstrekanten er så kjent at utviklere lager egne pull requests for å fjerne den. En av dem kaller den det mest gjenkjennelige kjennetegnet på AI-lagde grensesnitt ([GitHub PR #10](https://github.com/NeoSlinkee/marshallprojects-website/pull/10)).
+Den fargede venstrekanten er så kjent at utviklere lager egne pull requests for å fjerne den. En av dem kaller den det mest gjenkjennelige kjennetegnet på AI-lagde grensesnitt ([GitHub PR #10](https://github.com/NeoSlinkee/marshallprojects-website/pull/10)).
 
 Adrian Krebs gikk gjennom **1 590 nettsider lagt ut på Show HN** og sjekket dem mot 16 slike mønstre. Han fant at **22 % hadde fire eller flere**, og at 46 % var rene ([adriankrebs.ch](https://adriankrebs.ch/blog/design-slop/)). Tallene er hentet fra søkesammendrag, og andre omtaler oppgir andre utvalg. Bruk dem som en pekepinn.
 
@@ -175,7 +175,7 @@ Juryen til Apple Design Awards belønner om og om igjen ro og ett tydelig formå
 
 **Crouton** (2024) lar kokken holde blikket på kjøkkenbenken og ikke på skjermen. Det er en direkte parallell til oppskriftene i Studio Kjøtt ([Apple Newsroom](https://www.apple.com/newsroom/2024/06/apple-announces-winners-of-the-2024-apple-design-awards)).
 
-**Things** vant blant annet fordi teamet «prioritized restraint» og prioriterte tilbakeholdenhet ([App Store](https://apps.apple.com/us/story/id1462498106)).
+**Things** har vunnet to ganger, og Apple fremhever at teamet «prioritized restraint» ([App Store](https://apps.apple.com/us/story/id1462498106)).
 
 ### Verktøyapper
 
