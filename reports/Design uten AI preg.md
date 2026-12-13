@@ -205,6 +205,43 @@ Kildene støtter ikke ideen om «én aksentfarge» direkte. De peker heller mot 
 
 Usikkerhet: Elektron, Bitwig, NI og UA-appen ble ikke undersøkt. Rangeringene bygger på priser, anmeldelser og forum, ikke på en undersøkelse.
 
+## YouTube: én video er verdt tiden, resten sier det samme som tekstene
+
+YouTube og nettsidene som oppsummerer videoer var stengt i nettverket her. Bare én video kunne sjekkes fullt ut. De andre er funnet via søk, og innholdet er hentet fra omtaler.
+
+### Se denne først
+
+**Apple: «Principles of great design»**, WWDC26, sesjon 250, cirka 17 minutter ([Apple](https://developer.apple.com/videos/play/wwdc2026/250)).
+
+- Den har åtte prinsipper: formål, kontroll, ansvar, gjenkjennelighet, fleksibilitet, enkelhet, håndverk og glede.
+- «When we say simple, we don't mean minimal.» Enkelt betyr ikke minst mulig.
+- «Things that look the same should behave the same.» Det som ser likt ut, skal virke likt.
+- «Delight is the sum of the consideration you put into your product.»
+- Den eldre søstervideoen er «Essential Design Principles» fra WWDC17 ([Apple](https://developer.apple.com/videos/play/wwdc2017/802/)).
+
+### Funnet, men ikke sett
+
+- **«Stop Building AI Slop Websites (Do This Instead)»** ([YouTube](https://www.youtube.com/watch?v=uPIIJDmq5OU)). Den har et kapittel som heter «Why Every AI Website Looks Identical». Den handler om markedsføringssider, så den er mindre nyttig for en app.
+- **Theo (t3.gg) sammenligner AI-modeller på frontend** ([YouTube](https://www.youtube.com/watch?v=UdlHggARfCw)). Uten hjelp ga modellen lilla gradienter og like oppsett. En designbeskrivelse i markdown forbedret resultatet tydelig. Den nøyaktige tittelen er ikke bekreftet.
+- **Bare titler funnet:** «Design Experts Review Vibe Coded Websites» (Y Combinator) og «Missing layer: design taste in AI agents» (AI Engineer World's Fair 2026). Også Dive Club-episodene med Thiago Costa om smak (feb. 2025) og Sara Vienna om å skille seg ut i en AI-verden, og Tommy Geocos serie «This Is Taste».
+
+### Det videoene og tekstene er enige om
+
+- AI-design er et snitt av treningsdataene, og derfor ser alt likt ut.
+- Det som hjelper mest, er en bevisst valgt font, én aksentfarge og en liten typeskala.
+- Gi AI-en en «ikke»-liste med eksakte verdier. Modeller følger «ikke gjør X» bedre enn «gjør det elegant».
+- Gi den ekte referanser, og avslutt med en runde der du fjerner pynt.
+
+### Musikkutstyr
+
+Ingen videoer ble bekreftet. Intervjuer og artikler sier dette:
+
+- **Teenage Engineering:** begrensninger de setter selv, «så lite design som mulig», og at man skal leke først.
+- **Ableton Push:** det kontekstuelle grensesnittet kalles «iterativt, ikke løst», og brukertesting står sentralt.
+- **FabFilter:** den store skjermen er selve kontrollen. Sound On Sound skriver at Pro-Q 4 «has inspired numerous imitations».
+
+Vil du lete selv, start i Figma sitt Config-arkiv, Ableton Loop-kanalen og foredragene fra ADE (Amsterdam Dance Event).
+
 ## Studio Kjøtt ligger farlig nær krem-og-terrakotta-klyngen
 
 ### Ærlig diagnose
