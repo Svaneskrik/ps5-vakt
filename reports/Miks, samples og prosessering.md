@@ -203,3 +203,7 @@ SSL-sida (support.solidstatelogic.com) svarer 403 til automatiske henting. Derfo
   - Pultec EQP-1A: LF 20/30/60/100 Hz, HF-løft 3/4/5/8/10/12/16 kHz, HF-kutt 5/10/20 kHz.
   - Prometheus: LF 20/30/60/100/120/250 Hz, HF-løft 2–16 kHz med Q, HF-kutt 4/8/12/20 kHz.
 - **Begrensning:** bare brede trekk kan overføres, ikke smale hakk.
+- **Rettet samme dag:** Pultec-leddet er tatt ut.
+  - Appen oversetter kurven fra smart:EQ 4 rett til knappene i Wes Prometheus-pluginen.
+  - Den måler med rosa støy gjennom maskinen via ADAT og justerer til kurvene ligger nærmest hverandre.
+  - Pultec-pluginen kan fortsatt brukes til å høre et grovt forslag uten maskinen.
