@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pennskole</title>
+<meta name="claude:search" content="Pennskole er en læringsapp for tegneplate med penn, med fem trinn fra første strek til Photoshop, True Grit-pensler og Illustrator. Du gjør øvelser på et lerret som måler trykk, tilt og presisjon og gir poeng, og krysser av sjekklister for programmene. Blått toppfelt med live trykkmåler, hvitt tegneark og rosa aksent, i risograf-stil. Ligner et treningsprogram eller en kursplattform for digital tegning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111316);--ink:light-dark(#121212,#f1f2f4);--mute:light-dark(#5b6270,#a4aab4);--line:light-dark(#e2e5ea,#2b2f37);--panel:light-dark(#f2f4f7,#1a1d23);--paper:light-dark(#ffffff,#15171b);--blue:light-dark(#0047bb,#3a78ff);--hb:light-dark(#0047bb,#0b2766);--acc:#ff48b0;--ok:light-dark(#0a7a45,#3ccf88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+a{color:var(--blue)}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code,kbd{font:600 14px/1.2 ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+button,.btn{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.pri,.btn.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text]{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+
+/* topp */
+.top{background:var(--hb);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.top p{margin:10px 0 0;max-width:46ch;color:#dfe8ff}
+.live{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.live svg{width:64px;height:64px}
+.meter{height:16px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc)}
+.nums{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px;color:#dfe8ff}
+.nums b{color:#fff;font-weight:600}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* faner */
+.tabs{border-bottom:1px solid var(--line);padding-block:0}
+.tabs .wrap{display:flex;gap:4px}
+.tabs a{flex:none;padding:14px 14px 12px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--acc)}
+
+/* plan */
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.stage{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:16px;padding:16px}
+.stage small{color:var(--mute);display:block;margin-top:6px;font-size:14px}
+.bar{height:8px;border-radius:999px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar.acc i{background:var(--acc)}
+@media(max-width:900px){.stages{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.stages{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:32px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* leksjonsliste */
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:20px}
+.lesson{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--paper)}
+.lesson:hover{border-color:var(--ink)}
+.lesson small{color:var(--mute);font-size:14px}
+.lesson .st{margin-top:auto;font-size:14px;font-weight:600;color:var(--mute)}
+.lesson .st.done{color:var(--ok)}
+.lead{color:var(--mute);max-width:70ch;margin:10px 0 0}
+
+/* øvelse */
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:18px}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}}
+.stagebox{position:relative;height:clamp(340px,60vh,660px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border-radius:16px;padding:16px}
+.big{font:800 48px/1 Archivo,Inter,sans-serif}
+.big small{font-size:18px;color:var(--mute);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li b{color:var(--mute);font-weight:600;flex:none}
+.list li b.ok{color:var(--ok)}
+.msg{font-size:15px;margin:8px 0 0}
+.prompt{font:800 clamp(30px,4vw,44px)/1.1 Archivo,Inter,sans-serif}
+.flash{color:var(--acc)}
+label.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+label.chk input{width:22px;height:22px;accent-color:var(--blue)}
+
+/* lesestoff */
+.steps{list-style:none;padding:0;margin:18px 0 0;max-width:78ch}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps input{width:24px;height:24px;margin-top:2px;accent-color:var(--blue);cursor:pointer}
+.steps li.on > div{color:var(--mute)}
+.note{background:var(--panel);border-radius:16px;padding:16px 18px;max-width:78ch;margin-top:20px}
+.note p{margin:6px 0 0}
+.fields{display:grid;gap:12px;max-width:78ch;margin-top:20px}
+.fields label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+#cols{position:absolute;visibility:hidden;pointer-events:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Pennskole</h1>
+      <p>Fra første strek til Photoshop og True Grit, for Intuos Pro og Pro Pen 2. Pennen måles mens du øver.</p>
+    </div>
+    <div class="live" aria-live="off">
+      <svg viewBox="-32 -32 64 64" aria-label="Tilt">
+        <circle r="29" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+        <circle r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+        <line id="tiltLine" x1="0" y1="0" x2="0" y2="0" stroke="#ff48b0" stroke-width="4" stroke-linecap="round"/>
+        <circle id="tiltDot" r="5" fill="#fff"/>
+      </svg>
+      <div>
+        <div class="meter"><i id="pMeter"></i></div>
+        <div class="nums">
+          <span>Trykk <b id="pNum">0.00</b></span>
+          <span>Tilt <b id="tNum">0°, 0°</b></span>
+          <span>Type <b id="typeNum">ingen ennå</b></span>
+          <span>Knapper <b id="bNum">0</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="band tabs scroll" aria-label="Trinn"><div class="wrap" id="tabs"></div></nav>
+<main class="band"><div class="wrap" id="view"></div></main>
+<div id="cols"><span class="c-ink" style="color:var(--ink)"></span><span class="c-mute" style="color:var(--mute)"></span><span class="c-blue" style="color:var(--blue)"></span><span class="c-line" style="color:var(--line)"></span><span class="c-paper" style="color:var(--paper)"></span><span class="c-acc" style="color:var(--acc)"></span></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0;
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+/* ---------- lagring ---------- */
+const KEY = 'pennskole.v1';
+let S = { best: {}, log: [], ticks: {}, fields: {} };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function record(id, score) {
+  score = Math.round(score);
+  S.best[id] = Math.max(S.best[id] ?? 0, score);
+  S.log.push({ id, score, t: Date.now() });
+  if (S.log.length > 2000) S.log = S.log.slice(-2000);
+  save();
+}
+
+/* ---------- innhold ---------- */
+const STAGES = [
+  { id: 't1', name: 'Pennen', time: '1–2 uker, 15 min om dagen',
+    intro: 'Uten Adobe. Her lærer hånden at et punkt på tavla er et fast punkt på skjermen, og at trykk er et verktøy. Alle øvelsene gir poeng, og målet er 60 eller mer på hver.',
+    lessons: [
+      { id: 'sjekk', kind: 'ex', title: 'Utstyrssjekk', goal: 'Se at nettleseren får trykk, tilt og knapper fra pennen.' },
+      { id: 'treff', kind: 'ex', title: 'Treff målet', goal: 'Lær kartleggingen: treff 12 mål, gjerne med pekeren skjult.' },
+      { id: 'linjer', kind: 'ex', title: 'Rette linjer', goal: 'Trekk rolige linjer fra punkt til punkt, 8 runder.' },
+      { id: 'sirkler', kind: 'ex', title: 'Sirkler', goal: 'Følg hjelpesirkelen, og tegn deretter frihånd.' },
+      { id: 'trapp', kind: 'ex', title: 'Trykktrappa', goal: 'Hold 5 trykknivåer. Gir råd om «Tip Feel».' },
+      { id: 'taper', kind: 'ex', title: 'Tynn–tykk–tynn', goal: 'Blekkstreken: lett start, kraftig midte, lett slutt.' },
+      { id: 'skygge', kind: 'ex', title: 'Skyggelegging', goal: 'Skraver fra lyst til mørkt med trykket alene.' },
+      { id: 'knapper', kind: 'ex', title: 'Knapper og tilt', goal: 'Sylinderknappene, viskelæret, sveving og tilt.' },
+      { id: 'taster', kind: 'ex', title: 'Tastequiz', goal: 'ExpressKeys og Touch Ring med Photoshop-oppsettet.' }
+    ] },
+  { id: 't2', name: 'Photoshop', time: '1–2 uker',
+    intro: 'Bare det du trenger for å tegne. Ha Photoshop oppe ved siden av og kryss av mens du gjør hvert steg.',
+    lessons: [
+      { id: 'ps-tavle', kind: 'read', title: 'Sett opp tavla', goal: 'Wacom Center: kartlegging, trykk, ExpressKeys og Touch Ring.' },
+      { id: 'ps-lerret', kind: 'read', title: 'Første lerret og lag', goal: 'Nytt dokument, lag, lagre.' },
+      { id: 'ps-pensel', kind: 'read', title: 'Penselen og trykket', goal: 'Størrelse, opasitet, flyt og Pen Pressure.' },
+      { id: 'ps-nav', kind: 'read', title: 'Zoom, panorer, roter', goal: 'Flytt deg rundt uten å slippe pennen.' },
+      { id: 'ps-farge', kind: 'read', title: 'Farger og viskelær', goal: 'Pipette, fargevelger, viskelær og angre.' },
+      { id: 'ps-lag', kind: 'read', title: 'Lag som arbeidsflyt', goal: 'Skisse, strek og skygge på hvert sitt lag.' },
+      { id: 'ps-feil', kind: 'read', title: 'Når trykket slutter å virke', goal: 'Feilsøking i fem steg.' }
+    ] },
+  { id: 't3', name: 'True Grit', time: '2 uker',
+    intro: 'Endless-pakken har svært mange sett. Fellen er å prøve alt på en gang. Du starter med fem pensler, én per type, og låser opp flere etter hvert.',
+    lessons: [
+      { id: 'tg-import', kind: 'read', title: 'Få penslene inn', goal: 'Importer, ordne i grupper og les guidene.' },
+      { id: 'tg-fem', kind: 'read', title: 'Velg startfem', goal: 'Én blekk, én skygge, én tekstur, én halvtone, én blyant.' },
+      { id: 'tg-blekk', kind: 'read', title: 'Blekkstrek', goal: 'Tynn–tykk–tynn med ekte blekkpensel.' },
+      { id: 'tg-skygge', kind: 'read', title: 'Skygge med korn', goal: 'Bygg mørke gradvis med en shader-pensel.' },
+      { id: 'tg-tekstur', kind: 'read', title: 'Tekstur og halvtone', goal: 'Slitasje, prikker og blandingsmodus.' },
+      { id: 'tg-palett', kind: 'read', title: 'Begrenset palett', goal: '3–4 farger, slik True Grit-stilen gjør.' }
+    ] },
+  { id: 't4', name: 'Prosjekter', time: '2–4 uker',
+    intro: 'Fem små bilder. Hvert har en sjekkliste, og hvert bruker det du har lært før.',
+    lessons: [
+      { id: 'p-foto', kind: 'read', title: 'Tegn over et foto', goal: 'Strek over et fotografi på eget lag.' },
+      { id: 'p-former', kind: 'read', title: 'Kule og kube', goal: 'Lys fra én retning, skygge med korn.' },
+      { id: 'p-frukt', kind: 'read', title: 'Fruktskål', goal: 'Skisse, strek og skygge på uregelmessige former.' },
+      { id: 'p-plakat', kind: 'read', title: 'Liten plakat', goal: 'Tre farger, tekstur og tekst.' },
+      { id: 'p-eget', kind: 'read', title: 'Eget motiv', goal: 'Alt sammen, fra idé til eksport.' }
+    ] },
+  { id: 't5', name: 'Illustrator', time: 'Når Photoshop sitter',
+    intro: 'Vektor er en annen måte å tenke på: streker er kurver du kan endre etterpå. Ta dette når trinn 2–4 sitter.',
+    lessons: [
+      { id: 'ai-vektor', kind: 'read', title: 'Piksler og vektor', goal: 'Hva som er forskjellen, og når du bruker hva.' },
+      { id: 'ai-pensel', kind: 'read', title: 'Pensler med trykk', goal: 'Paintbrush, Blob Brush og Width-verktøyet.' },
+      { id: 'ai-tg', kind: 'read', title: 'True Grit i Illustrator', goal: 'Penselbibliotekene fra pakken.' },
+      { id: 'ai-trace', kind: 'read', title: 'Fra skisse til vektor', goal: 'Image Trace på en Photoshop-tegning.' }
+    ] }
+];
+
+const READ = {
+  'ps-tavle': {
+    steps: [
+      'Åpne <b>Wacom Center</b> og velg Intuos Pro. Ser du ikke tavla: se leksjonen «Når trykket slutter å virke».',
+      '<b>Kartlegging:</b> velg hele skjermen (eller én skjerm hvis du har flere) og slå på <b>«Tving proporsjoner»</b>. Uten det blir sirkler ovale, spesielt på brede skjermer.',
+      '<b>Penn → Tip Feel:</b> flytt glidebryteren etter rådet du fikk i Trykktrappa. Mykere gjør det lettere å nå mørke toner.',
+      '<b>ExpressKeys</b> i profilen «Alle andre», etter tabellen under. Da virker de både i Photoshop og i Tastequizen.',
+      '<b>Touch Ring:</b> modus 1 penselstørrelse, 2 zoom, 3 rotér lerret, 4 bytt lag. Midtknappen bytter modus.',
+      '<b>Pennknapper:</b> nedre = høyreklikk (åpner penselmenyen i Photoshop), øvre = modifikator ⌥ (pipette).',
+      'Gå tilbake til <a href="#taster">Tastequizen</a> og bestå den med minst 80.'
+    ],
+    table: true
+  },
+  'ps-lerret': {
+    steps: [
+      '<b>Fil → Ny</b> (<kbd>⌘N</kbd>). Velg A4, 300 ppi (2480 × 3508 piksler), hvit bakgrunn.',
+      'Åpne <b>Vindu → Lag</b>. Bakgrunnslaget er låst, og det skal du ikke tegne på.',
+      'Lag et nytt lag: <kbd>⇧⌘N</kbd>. Dobbeltklikk på navnet og kall det «Skisse».',
+      'Tegn noe enkelt med penselen (<kbd>B</kbd>). Slå laget av og på med øyet for å se at det er adskilt.',
+      'Lagre som <b>.psd</b> (<kbd>⌘S</kbd>). Det er arbeidsfilen som beholder lagene.',
+      'Eksporter en kopi: <b>Fil → Eksporter → Eksporter som</b> (<kbd>⌥⇧⌘W</kbd>), PNG.'
+    ]
+  },
+  'ps-pensel': {
+    steps: [
+      'Velg penselen (<kbd>B</kbd>). Endre størrelse med <kbd>[</kbd> <kbd>]</kbd> eller Touch Ring modus 1.',
+      'Hardhet: <kbd>⇧[</kbd> <kbd>⇧]</kbd>. Myk pensel for skygge, hard for strek.',
+      'Opasitet med talltastene: <kbd>1</kbd> = 10 %, <kbd>5</kbd> = 50 %, <kbd>0</kbd> = 100 %. Flyt med <kbd>⇧</kbd> + tall.',
+      'Åpne <b>Vindu → Penselinnstillinger</b>. Under <b>Shape Dynamics</b>: Size Jitter → Control: <b>Pen Pressure</b>.',
+      'Under <b>Transfer</b>: Opacity Jitter → Control: <b>Pen Pressure</b>. Prøv en strek med lett og hardt trykk.',
+      'Se de to knappene med penn-ikon i verktøylinjen øverst. De slår trykk for størrelse og opasitet av og på, og overstyrer penselinnstillingen.',
+      'Øvelse: fyll en side med 20 tynn–tykk–tynn-streker.'
+    ]
+  },
+  'ps-nav': {
+    steps: [
+      'Zoom: Touch Ring modus 2, eller <kbd>⌘+</kbd> og <kbd>⌘−</kbd>. Tilpass til skjermen: <kbd>⌘0</kbd>.',
+      'Hånd: hold ExpressKey 6 (mellomrom) og dra med pennen.',
+      'Rotér lerret: Touch Ring modus 3, eller hold <kbd>R</kbd> og dra. Tilbake til normalt: Esc i verktøyet eller «Tilbakestill visning» øverst.',
+      'Skjul paneler for mer plass: <kbd>Tab</kbd> (ExpressKey 8).',
+      'Øvelse: tegn en lang kurve, roter lerretet så hånden kommer i en naturlig bue, og fortsett kurven.'
+    ]
+  },
+  'ps-farge': {
+    steps: [
+      '<kbd>D</kbd> gir svart og hvitt, <kbd>X</kbd> bytter forgrunn og bakgrunn.',
+      'Pipette: hold <kbd>⌥</kbd> (ExpressKey 5 eller øvre pennknapp) og klikk på en farge i bildet.',
+      'Fargevelger rett ved pennen: hold <kbd>⌃⌥⌘</kbd> og klikk-dra på lerretet.',
+      'Viskelær: <kbd>E</kbd> (ExpressKey 4), eller snu pennen og bruk viskelæret bak. Det bruker samme trykkinnstillinger.',
+      'Angre: <kbd>⌘Z</kbd> flere ganger. Gjør om: <kbd>⇧⌘Z</kbd>. Hele historikken: Vindu → Historikk.'
+    ]
+  },
+  'ps-lag': {
+    steps: [
+      'Lag tre lag: «Skisse», «Strek» og «Skygge». Skisselaget settes til 30 % opasitet.',
+      'Skisser løst, tegn så ren strek på «Strek» over skissen. Slå av skissen når du er ferdig.',
+      'Lås gjennomsiktige piksler på et lag (<kbd>/</kbd>). Da maler du bare der det allerede er farge.',
+      'Klippemaske: legg «Skygge» over en form og trykk <kbd>⌥⌘G</kbd>. Skyggen holder seg innenfor formen.',
+      'Bytt lag med Touch Ring modus 4 (<kbd>⌥[</kbd> og <kbd>⌥]</kbd>).'
+    ]
+  },
+  'ps-feil': {
+    steps: [
+      'Sjekk at Wacom Center ser tavla. Hvis ikke: trekk ut og sett inn kabelen, eller koble til Bluetooth på nytt.',
+      'Systeminnstillinger → Personvern og sikkerhet → <b>Tilgjengelighet</b>: Wacom-komponentene skal være slått på. Sjekk også «Filer og mapper» og «Automatisering».',
+      'I Photoshop: velg en annen pensel og tilbake, og sjekk Penselinnstillinger → Shape Dynamics → Pen Pressure.',
+      'Kjør <a href="#sjekk">Utstyrssjekk</a> her. Virker trykket i nettleseren, men ikke i Photoshop, er feilen i Photoshop. Virker det ingen steder, er feilen i driveren.',
+      'Fortsatt feil: avinstaller og installer driveren på nytt fra wacom.com, og gi tillatelsene innen 30 minutter. macOS 26 krever driver 6.4.11 eller nyere.'
+    ]
+  },
+  'tg-import': {
+    steps: [
+      'Last ned settene fra True Grit-kontoen din og pakk ut. Photoshop-pensler er filer som slutter på <code>.abr</code>.',
+      'Start med <b>ett</b> sett. I Photoshop: <b>Vindu → Pensler</b>, menyen øverst til høyre → <b>Importer pensler</b>, og velg .abr-filen. Dobbeltklikk på filen virker også.',
+      'Hvert sett havner som en egen gruppe. Gi gruppen et kort navn.',
+      'Les PDF-guiden som følger med settet. Den forklarer hvordan penslene er tenkt brukt og hvordan de tilpasses.',
+      'Ikke importer hele pakken ennå. Først når startfem sitter.'
+    ]
+  },
+  'tg-fem': {
+    steps: [
+      'Velg én pensel av hver type. Prøv 3–4 kandidater per type på et testlag, og skriv navnet på vinneren i feltene under.',
+      'Lag en egen penselgruppe «Startfem» og dra de fem inn i den.',
+      'Lag et testark: én rad med hver pensel, lett og hardt trykk. Lagre det som referanse.',
+      'Én ny pensel i uka etter at trinn 3 er ferdig.'
+    ],
+    fields: [
+      ['blekk', 'Blekk (for eksempel fra The Rusty Nib)'],
+      ['skygge', 'Skygge (for eksempel fra Grain Shader)'],
+      ['tekstur', 'Tekstur og slitasje'],
+      ['halvtone', 'Halvtone eller prikker'],
+      ['blyant', 'Blyant eller skisse']
+    ]
+  },
+  'tg-blekk': {
+    steps: [
+      'Nytt lag «Strek». Velg blekkpenselen fra startfem, svart, 100 % opasitet.',
+      'Gjør <a href="#taper">Tynn–tykk–tynn</a> i appen først som oppvarming.',
+      'Fyll en side med kurver: lett inn, kraftig i midten, lett ut. Trekk raskt. Sakte streker blir skjelvne.',
+      'Tegn over en enkel form (kopp, blad) med varierende strek: tykkere i skyggesiden, tynnere mot lyset.'
+    ]
+  },
+  'tg-skygge': {
+    steps: [
+      'Tegn en sirkel og fyll den med en lys farge på eget lag.',
+      'Nytt lag over, klippemaske (<kbd>⌥⌘G</kbd>), og sett blandingsmodus til <b>Multiply</b>.',
+      'Velg shader-penselen fra startfem. Disse blir mørkere jo hardere du trykker.',
+      'Bygg skyggen i flere lette strøk i stedet for ett hardt. Lys fra øvre venstre, mørkest nede til høyre.',
+      'Gjør <a href="#skygge">Skyggelegging</a> i appen hvis det er vanskelig å styre trykket.'
+    ]
+  },
+  'tg-tekstur': {
+    steps: [
+      'Nytt lag over hele bildet, Multiply, 40–70 % opasitet.',
+      'Stemple tekstur-penselen et par ganger i stedet for å male. Mindre er mer.',
+      'Halvtone: bruk halvtonepenselen i skyggene i stedet for en jevn grå. Det gir trykksakpreget.',
+      'Prøv blandingsmodusene Screen (lyser opp) og Overlay (kontrast) på samme lag og se forskjellen.'
+    ]
+  },
+  'tg-palett': {
+    steps: [
+      'Velg 3–4 farger: en mørk, en lys og en eller to aksenter. Lagre dem i Vindu → Fargeprøver som en egen gruppe.',
+      'Tegn en enkel form kun med disse fargene. Skygge gjøres med mørk farge og tekstur, ikke nye farger.',
+      'Legg til papirtekstur på et lag øverst for å samle bildet.'
+    ]
+  },
+  'p-foto': {
+    steps: [
+      'Ta et bilde av en kopp eller en frukt. Dra fotoet inn i et nytt A4-dokument.',
+      'Sett fotolaget til 30 % opasitet og lås det.',
+      'Nytt lag «Strek»: tegn over konturene med blekkpenselen. Varier tykkelsen.',
+      'Skjul fotoet. Ser streken ut som en tegning på egen hånd?',
+      'Eksporter PNG og lagre PSD.'
+    ]
+  },
+  'p-former': {
+    steps: [
+      'Tegn en sirkel og en kube med rett strek (klikk, hold <kbd>⇧</kbd>, klikk for rette linjer).',
+      'Bestem lyset: øvre venstre. Marker lyseste punkt og skyggesiden.',
+      'Skygge med korn-penselen på klippemaske-lag, Multiply.',
+      'Kastet skygge på bakken, mørkest nærmest formen.'
+    ]
+  },
+  'p-frukt': {
+    steps: [
+      'Skisse på lav opasitet: skål og 3–4 frukter som overlapper.',
+      'Ren strek på eget lag. Uregelmessige kurver er god trening for hånd-øye-koordinasjonen.',
+      'Farge med begrenset palett, skygge med korn, tekstur til slutt.'
+    ]
+  },
+  'p-plakat': {
+    steps: [
+      'Format: A3 eller 50 × 70. Tre farger.',
+      'Én figur fra et tidligere prosjekt som hovedmotiv.',
+      'Tekst med tekstverktøyet (<kbd>T</kbd>). Legg tekstur over teksten også, med klippemaske.',
+      'Halvtone i bakgrunnen og papirtekstur øverst.'
+    ]
+  },
+  'p-eget': {
+    steps: [
+      'Velg et motiv du bryr deg om. Lag tre små skisser, og velg den beste.',
+      'Gjennomfør: skisse, strek, farge, skygge, tekstur.',
+      'Eksporter for skjerm (PNG) og trykk (TIFF eller PDF, 300 ppi).'
+    ]
+  },
+  'ai-vektor': {
+    steps: [
+      'Photoshop = piksler: perfekt for tekstur og maling, men blir uskarpt når det forstørres.',
+      'Illustrator = vektor: kurver som kan skaleres uendelig, og som kan endres etterpå. Brukes til logoer, ikoner og rene former.',
+      'Åpne Illustrator, lag et nytt A4-dokument og tegn en form med penselverktøyet. Bytt til direkte markering (<kbd>A</kbd>) og flytt et punkt.'
+    ]
+  },
+  'ai-pensel': {
+    steps: [
+      'Dobbeltklikk på <b>Paintbrush</b> (<kbd>B</kbd>) og sett Fidelity mot «Smooth» for rolige streker.',
+      'For trykk: Vindu → Pensler, lag en ny <b>Calligraphic Brush</b> og sett Size til <b>Pressure</b> med en variasjon.',
+      '<b>Blob Brush</b> (<kbd>⇧B</kbd>) tegner fylte former som smelter sammen. Fint til blekkstil.',
+      '<b>Width-verktøyet</b> (<kbd>⇧W</kbd>): dra i en strek for å gjøre den tykkere der du vil. Tynn–tykk–tynn i etterkant.'
+    ]
+  },
+  'ai-tg': {
+    steps: [
+      'Sjekk hvilke sett i pakken som har Illustrator-filer (ofte .ai-penselbibliotek).',
+      'Vindu → Penselbiblioteker → Andre bibliotek, og åpne filen. Penslene vises i et eget panel.',
+      'Tegn en strek, og klikk på en True Grit-pensel for å bytte utseende. Streken er fortsatt en redigerbar kurve.'
+    ]
+  },
+  'ai-trace': {
+    steps: [
+      'Åpne en strektegning fra Photoshop (PNG) i Illustrator.',
+      'Marker bildet → Bildespor (Image Trace) → «Black and White Logo». Juster terskelen.',
+      'Klikk «Expand». Nå er tegningen vektor og kan skaleres og fargelegges fritt.'
+    ]
+  }
+};
+
+const KEYS_TABLE = [
+  ['Tast 1', 'Angre', '⌘Z'], ['Tast 2', 'Gjør om', '⇧⌘Z'], ['Tast 3', 'Pensel', 'B'], ['Tast 4', 'Viskelær', 'E'],
+  ['Touch Ring 1', 'Penselstørrelse', '[ og ]'], ['Touch Ring 2', 'Zoom', 'innebygd'], ['Touch Ring 3', 'Rotér lerret', 'innebygd'], ['Touch Ring 4', 'Bytt lag', '⌥[ og ⌥]'],
+  ['Tast 5', 'Pipette', '⌥ (modifikator)'], ['Tast 6', 'Hånd', 'mellomrom'], ['Tast 7', 'Rotér visning', 'R'], ['Tast 8', 'Skjul paneler', 'Tab'],
+  ['Penn, nedre knapp', 'Penselmeny', 'høyreklikk'], ['Penn, øvre knapp', 'Pipette', '⌥']
+];
+
+const ALL = STAGES.flatMap(s => s.lessons.map(l => Object.assign(l, { stage: s.id })));
+const byId = id => ALL.find(l => l.id === id);
+const isDone = l => l.kind === 'ex' ? (S.best[l.id] ?? 0) >= 60 : (READ[l.id]?.steps || []).every((_, i) => S.ticks[l.id + ':' + i]);
+const stagePct = s => Math.round(100 * s.lessons.filter(isDone).length / s.lessons.length);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- live pennemåler ---------- */
+const live = { p: 0, tx: 0, ty: 0, type: '', b: 0 };
+function pressureOf(e) {
+  if (e.pointerType === 'mouse') return e.buttons ? 0.5 : 0;
+  return e.pressure || 0;
+}
+function updateLive(e) {
+  live.p = pressureOf(e); live.tx = e.tiltX || 0; live.ty = e.tiltY || 0; live.type = e.pointerType; live.b = e.buttons;
+  $('pMeter').style.width = (live.p * 100).toFixed(1) + '%';
+  $('pNum').textContent = live.p.toFixed(2);
+  $('tNum').textContent = Math.round(live.tx) + '°, ' + Math.round(live.ty) + '°';
+  $('typeNum').textContent = { pen: 'penn', mouse: 'mus', touch: 'touch' }[e.pointerType] || e.pointerType;
+  $('bNum').textContent = e.buttons;
+  const x = live.tx / 60 * 26, y = live.ty / 60 * 26;
+  $('tiltLine').setAttribute('x2', x.toFixed(1)); $('tiltLine').setAttribute('y2', y.toFixed(1));
+  $('tiltDot').setAttribute('cx', x.toFixed(1)); $('tiltDot').setAttribute('cy', y.toFixed(1));
+}
+for (const t of ['pointermove', 'pointerdown', 'pointerup']) document.addEventListener(t, updateLive, true);
+
+/* ---------- farger til canvas ---------- */
+let C = {};
+function readColors() {
+  for (const k of ['ink', 'mute', 'blue', 'line', 'paper', 'acc']) C[k] = getComputedStyle(document.querySelector('.c-' + k)).color;
+}
+readColors();
+const mo = new MutationObserver(() => { readColors(); ex?.draw(); });
+mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); ex?.draw(); });
+
+/* ---------- canvas-motor ---------- */
+let ex = null, cv = null, g = null, W = 0, H = 0, raf = 0, keyHandler = null, cvRO = null, penDown = false;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function strokeInk(pts, opts = {}) {
+  const base = opts.w ?? 10, col = opts.col ?? C.ink;
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col;
+  if (pts.length === 1) {
+    g.fillStyle = col; g.beginPath(); g.arc(pts[0].x, pts[0].y, Math.max(1, base * (0.08 + pts[0].p)) / 2, 0, 7); g.fill(); return;
+  }
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    g.globalAlpha = opts.alpha ? clamp(b.p, 0.04, 1) * opts.alpha : 1;
+    g.lineWidth = Math.max(1, base * (0.08 + (a.p + b.p) / 2));
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+function ring(x, y, r, col, w = 2, dash) {
+  g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+}
+function dot(x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+function text(s, x, y, col, size = 15, align = 'left') {
+  g.fillStyle = col; g.font = '600 ' + size + 'px Inter, system-ui, sans-serif'; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y);
+}
+function clear() { g.clearRect(0, 0, W, H); }
+
+function ptOf(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top, p: pressureOf(e), tx: e.tiltX || 0, ty: e.tiltY || 0, b: e.buttons, type: e.pointerType, t: e.timeStamp };
+}
+function mountCanvas() {
+  cv = $('cv'); g = cv.getContext('2d');
+  const box = cv.parentElement;
+  const size = () => {
+    const dpr = devicePixelRatio || 1;
+    W = box.clientWidth; H = box.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ex?.layout?.(); ex?.draw();
+  };
+  size();
+  cvRO = new ResizeObserver(size); cvRO.observe(box);
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    penDown = true; ex?.down?.(ptOf(e), e); ex?.draw();
+  });
+  cv.addEventListener('pointermove', e => {
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const c of (list.length ? list : [e])) ex?.move?.(ptOf(c), c, penDown);
+    ex?.draw();
+  });
+  const up = e => { if (!penDown) return; penDown = false; ex?.up?.(ptOf(e), e); ex?.draw(); };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  const loop = t => { ex?.frame?.(t); raf = requestAnimationFrame(loop); };
+  raf = requestAnimationFrame(loop);
+}
+function unmount() {
+  cancelAnimationFrame(raf); raf = 0;
+  cvRO?.disconnect(); cvRO = null;
+  if (keyHandler) { removeEventListener('keydown', keyHandler, true); keyHandler = null; }
+  clearTimeout(advanceTimer);
+  ex = null; cv = null; g = null; penDown = false;
+}
+let advanceTimer = 0;
+const side = html => { $('side').innerHTML = html; };
+const scoreCard = (id, score, sub) =>
+  `<div class="card"><div class="big">${score == null ? '–' : Math.round(score)}<small> poeng</small></div>
+   <p class="msg">${sub || ''}</p><p class="msg" style="color:var(--mute)">Beste: ${S.best[id] ?? '–'}</p></div>`;
+
+/* ---------- øvelser ---------- */
+const EX = {};
+
+EX.sjekk = () => {
+  const seen = { pen: false, press: false, tilt: false, hover: false, b2: false, b4: false, eraser: false };
+  const ps = new Set(); let strokes = [], cur = null, mouseOnly = false;
+  const labels = [['pen', 'Pennen gjenkjennes som penn'], ['press', 'Trykket varierer'], ['tilt', 'Tilt registreres'], ['hover', 'Sveving over tavla'], ['b2', 'Nedre knapp (høyreklikk)'], ['b4', 'Øvre knapp'], ['eraser', 'Viskelæret bak']];
+  const panel = () => {
+    const n = Object.values(seen).filter(Boolean).length;
+    const sc = Math.round(n / 7 * 100);
+    if (n && sc > (S.best.sjekk ?? -1)) record('sjekk', sc);
+    let warn = '';
+    if (mouseOnly && !seen.pen) warn = '<p class="msg flash">Nettleseren melder «mus», ikke «penn». Prøv Chrome eller Safari, og sjekk at Wacom-driveren har tilgang under Personvern og sikkerhet → Tilgjengelighet.</p>';
+    else if (seen.pen && !seen.press && ps.size > 2) warn = '<p class="msg flash">Pennen ses, men trykket er flatt. Sjekk Wacom-driveren og prøv en annen nettleser.</p>';
+    side(scoreCard('sjekk', sc, n + ' av 7 funnet') + `<div class="card"><ul class="list">${labels.map(([k, t]) => `<li>${t}<b class="${seen[k] ? 'ok' : ''}">${seen[k] ? 'Ja' : 'Ikke ennå'}</b></li>`).join('')}</ul>${warn}
+      <p class="msg" style="color:var(--mute)">Registreres ikke en knapp? I Wacom Center kan du midlertidig sette den til «Høyreklikk» eller «Midtklikk» for å teste. Viskelæret ses bare i noen nettlesere.</p></div>
+      <button id="clr">Tøm arket</button>`);
+    $('clr').onclick = () => { strokes = []; ex.draw(); };
+  };
+  const note = (p, e) => {
+    if (e.pointerType === 'pen') seen.pen = true; else if (e.pointerType === 'mouse') mouseOnly = true;
+    if (e.pointerType === 'pen' && e.buttons) { ps.add(Math.round(p.p * 100)); if ([...ps].some(v => v > 2 && v < 98 && v !== 50)) seen.press = true; }
+    if (Math.abs(p.tx) > 3 || Math.abs(p.ty) > 3) seen.tilt = true;
+    if (e.pointerType === 'pen' && e.buttons === 0) seen.hover = true;
+    if (e.buttons & 2) seen.b2 = true;
+    if (e.buttons & 4) seen.b4 = true;
+    if ((e.buttons & 32) || e.button === 5) seen.eraser = true;
+  };
+  let last = '';
+  return {
+    start: panel,
+    down(p, e) { note(p, e); cur = [p]; strokes.push(cur); },
+    move(p, e, d) { note(p, e); if (d && cur) cur.push(p); const k = JSON.stringify(seen); if (k !== last) { last = k; panel(); } },
+    up() { cur = null; panel(); },
+    draw() {
+      clear(); text('Tegn fritt. Trykk hardt og lett, hold pennen skrått, prøv knappene og viskelæret.', 16, 22, C.mute, 14);
+      for (const s of strokes) strokeInk(s, { w: 14, col: s[0].b & 2 ? C.acc : C.ink });
+    }
+  };
+};
+
+EX.treff = () => {
+  const N = 12, R = 24; let tg = [], i = 0, t0 = 0, res = [], hits = [];
+  const newRun = () => { tg = Array.from({ length: N }, () => ({ x: rnd(0.08, 0.92), y: rnd(0.12, 0.9) })); i = 0; res = []; hits = []; t0 = performance.now(); panel(); };
+  const panel = (fin) => {
+    const sc = res.length ? avg(res.map(r => clamp(1 - r.d / (2 * R), 0, 1))) * 100 : null;
+    const tid = res.length ? (avg(res.map(r => r.t)) / 1000).toFixed(2) + ' s per mål' : '';
+    side(scoreCard('treff', sc, fin ? 'Ferdig. ' + tid : `Mål ${Math.min(i + 1, N)} av ${N}. ${tid}`) +
+      `<div class="card"><label class="chk"><input type="checkbox" id="blind" ${cv.style.cursor === 'none' ? 'checked' : ''}> Blindmodus: skjul pekeren</label>
+      <p class="msg">Se på skjermen, ikke hånden. I blindmodus må du stole på at punktet på tavla er det samme punktet på skjermen.</p></div>
+      <button class="pri" id="again">Ny runde</button>`);
+    $('blind').onchange = e => { cv.style.cursor = e.target.checked ? 'none' : ''; };
+    $('again').onclick = newRun;
+  };
+  const px = o => ({ x: o.x * W, y: o.y * H });
+  return {
+    start: newRun,
+    down(p) {
+      if (i >= N) return;
+      const c = px(tg[i]); const d = dist(p, c);
+      res.push({ d, t: performance.now() - t0 }); hits.push({ ...p, ok: d <= R });
+      i++; t0 = performance.now();
+      if (i >= N) { record('treff', avg(res.map(r => clamp(1 - r.d / (2 * R), 0, 1))) * 100); panel(true); } else panel();
+    },
+    draw() {
+      clear();
+      for (const h of hits) dot(h.x, h.y, 4, h.ok ? C.blue : C.acc);
+      if (i < N) {
+        const c = px(tg[i]);
+        ring(c.x, c.y, R, C.ink, 3); ring(c.x, c.y, R * 2, C.line, 2); dot(c.x, c.y, 3, C.ink);
+      } else text('Ferdig! Trykk «Ny runde» for å prøve igjen.', W / 2, H / 2, C.ink, 18, 'center');
+    }
+  };
+};
+
+function segDist(p, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy || 1;
+  const t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / L, 0, 1);
+  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+}
+
+EX.linjer = () => {
+  const N = 8; let round = 0, A, B, cur = null, shown = null, scores = [];
+  const pick = () => {
+    for (let k = 0; k < 50; k++) {
+      A = { x: rnd(0.08, 0.92), y: rnd(0.12, 0.9) }; B = { x: rnd(0.08, 0.92), y: rnd(0.12, 0.9) };
+      if (Math.hypot((A.x - B.x) * W, (A.y - B.y) * H) > 0.45 * Math.max(W, H)) break;
+    }
+  };
+  const px = o => ({ x: o.x * W, y: o.y * H });
+  const panel = (msg) => {
+    side(scoreCard('linjer', scores.length ? avg(scores) : null, msg || `Runde ${Math.min(round + 1, N)} av ${N}`) +
+      `<div class="card"><p class="msg">Start på det ene punktet og trekk til det andre i én rolig bevegelse. Beveg fra albuen, ikke bare fingrene. Raske streker blir rettere enn sakte.</p></div><button class="pri" id="again">Start på nytt</button>`);
+    $('again').onclick = () => { round = 0; scores = []; shown = null; cur = null; pick(); panel(); ex.draw(); };
+  };
+  return {
+    start() { pick(); panel(); },
+    layout() { cur = null; },
+    down(p) { if (round >= N) return; shown = null; cur = [p]; },
+    move(p, e, d) { if (d && cur) cur.push(p); },
+    up() {
+      if (!cur || cur.length < 5) { cur = null; return; }
+      const a = px(A), b = px(B);
+      const dev = avg(cur.map(p => segDist(p, a, b)));
+      const f = cur[0], l = cur[cur.length - 1];
+      const end = Math.min(dist(f, a) + dist(l, b), dist(f, b) + dist(l, a)) / 2;
+      const sc = clamp(100 - dev * 5 - end * 1, 0, 100);
+      scores.push(sc); shown = { pts: cur, a, b }; cur = null; round++;
+      const msg = `Avvik ${dev.toFixed(1)} px, endepunkt ${end.toFixed(0)} px → ${Math.round(sc)}`;
+      if (round >= N) { record('linjer', avg(scores)); panel('Ferdig. ' + msg); }
+      else { panel(msg); clearTimeout(advanceTimer); advanceTimer = setTimeout(() => { if (!ex) return; pick(); shown = null; ex.draw(); }, 900); }
+    },
+    draw() {
+      clear();
+      if (round >= N && !shown) { text('Ferdig! Trykk «Start på nytt».', W / 2, H / 2, C.ink, 18, 'center'); return; }
+      if (shown) {
+        g.strokeStyle = C.acc; g.lineWidth = 2; g.beginPath(); g.moveTo(shown.a.x, shown.a.y); g.lineTo(shown.b.x, shown.b.y); g.stroke();
+        strokeInk(shown.pts, { w: 6 });
+      } else {
+        const a = px(A), b = px(B); dot(a.x, a.y, 7, C.blue); dot(b.x, b.y, 7, C.blue); ring(a.x, a.y, 14, C.line); ring(b.x, b.y, 14, C.line);
+        if (cur) strokeInk(cur, { w: 6 });
+      }
+    }
+  };
+};
+
+EX.sirkler = () => {
+  const N = 6; let round = 0, c, r, cur = null, shown = null, scores = [];
+  const pick = () => { const m = Math.min(W, H); r = rnd(0.18, 0.34) * m; c = { x: rnd(r + 20, W - r - 20), y: rnd(r + 20, H - r - 20) }; };
+  const panel = (msg) => {
+    side(scoreCard('sirkler', scores.length ? avg(scores) : null, msg || `Runde ${Math.min(round + 1, N)} av ${N}` + (round >= 3 ? ' – frihånd' : ' – med hjelpesirkel')) +
+      `<div class="card"><p class="msg">Runde 1–3 har hjelpesirkel. I runde 4–6 ser du bare midtpunktet og ett punkt på sirkelen. Tegn i én bevegelse og lukk sirkelen. Prøv gjerne å «svive» rundt én gang i lufta før du setter ned pennen.</p></div><button class="pri" id="again">Start på nytt</button>`);
+    $('again').onclick = () => { round = 0; scores = []; shown = null; cur = null; pick(); panel(); ex.draw(); };
+  };
+  return {
+    start() { pick(); panel(); },
+    layout() { if (!shown) { cur = null; pick(); } },
+    down(p) { if (round >= N) return; shown = null; cur = [p]; },
+    move(p, e, d) { if (d && cur) cur.push(p); },
+    up() {
+      if (!cur || cur.length < 8) { cur = null; return; }
+      const dev = avg(cur.map(p => Math.abs(dist(p, c) - r)));
+      const bins = new Set(cur.map(p => Math.floor(((Math.atan2(p.y - c.y, p.x - c.x) + Math.PI) / (2 * Math.PI)) * 36) % 36));
+      const cov = bins.size / 36;
+      const sc = clamp(100 - dev * 4, 0, 100) * Math.min(1, cov / 0.9);
+      scores.push(sc); shown = { pts: cur, c, r }; cur = null; round++;
+      const msg = `Avvik ${dev.toFixed(1)} px, ${Math.round(cov * 100)} % av runden → ${Math.round(sc)}`;
+      if (round >= N) { record('sirkler', avg(scores)); panel('Ferdig. ' + msg); }
+      else { panel(msg); clearTimeout(advanceTimer); advanceTimer = setTimeout(() => { if (!ex) return; pick(); shown = null; ex.draw(); }, 1000); }
+    },
+    draw() {
+      clear();
+      if (round >= N && !shown) { text('Ferdig! Trykk «Start på nytt».', W / 2, H / 2, C.ink, 18, 'center'); return; }
+      if (shown) { ring(shown.c.x, shown.c.y, shown.r, C.acc, 2); strokeInk(shown.pts, { w: 6 }); return; }
+      dot(c.x, c.y, 4, C.blue);
+      if (round < 3) ring(c.x, c.y, r, C.line, 3, [8, 8]); else { dot(c.x + r, c.y, 5, C.blue); g.strokeStyle = C.line; g.setLineDash([4, 6]); g.beginPath(); g.moveTo(c.x, c.y); g.lineTo(c.x + r, c.y); g.stroke(); g.setLineDash([]); }
+      if (cur) strokeInk(cur, { w: 6 });
+    }
+  };
+};
+
+EX.trapp = () => {
+  const T = [0.15, 0.35, 0.55, 0.75, 0.9], TOL = 0.07, names = ['Veldig lett', 'Lett', 'Middels', 'Hardt', 'Veldig hardt'];
+  let step = 0, hold = 0, last = 0, stepStart = 0, times = [], p = 0, down = false, strokes = [], cur = null, maxP = 0;
+  const reset = () => { step = 0; hold = 0; times = []; strokes = []; maxP = 0; stepStart = performance.now(); panel(); };
+  const advice = () => {
+    if (times.length < T.length) return '';
+    const easy = times[0], hard = times[4];
+    if (hard > 5000 || maxP < 0.9) return '<b>Råd:</b> du må presse for å nå de mørkeste nivåene. Gjør «Tip Feel» i Wacom Center <b>mykere</b> (mot «Soft»).';
+    if (easy > 5000) return '<b>Råd:</b> det er vanskelig å holde et lett trykk. Gjør «Tip Feel» litt <b>fastere</b> (mot «Firm»).';
+    return '<b>Råd:</b> trykkinnstillingen passer deg. La «Tip Feel» stå.';
+  };
+  const stepScore = t => clamp(100 - Math.max(0, t - 1000) / 100, 0, 100);
+  const panel = () => {
+    const sc = times.length ? avg(times.map(stepScore)) : null;
+    side(scoreCard('trapp', sc, step < T.length ? `Nivå ${step + 1} av 5: ${names[step]}` : 'Ferdig. ' + times.map(t => (t / 1000).toFixed(1) + ' s').join(' · ')) +
+      `<div class="card"><p class="msg">Sett pennen ned hvor som helst og hold trykket inne i det rosa feltet i ett sekund. Når du treffer, fylles ringen.</p>${advice() ? '<p class="msg">' + advice() + '</p>' : ''}</div><button class="pri" id="again">Start på nytt</button>`);
+    $('again').onclick = () => { reset(); ex.draw(); };
+  };
+  return {
+    start: reset,
+    down(pt) { down = true; p = pt.p; cur = [pt]; strokes.push(cur); if (strokes.length > 30) strokes.shift(); },
+    move(pt, e, d) { if (d) { p = pt.p; maxP = Math.max(maxP, p); cur?.push(pt); } },
+    up() { down = false; p = 0; cur = null; },
+    frame(t) {
+      const dt = last ? t - last : 0; last = t;
+      if (step >= T.length) return;
+      if (down && Math.abs(p - T[step]) <= TOL) hold += dt; else hold = 0;
+      if (hold >= 1000) {
+        times.push(performance.now() - stepStart); step++; hold = 0; stepStart = performance.now();
+        if (step >= T.length) record('trapp', avg(times.map(stepScore)));
+        panel();
+      }
+      ex.draw();
+    },
+    draw() {
+      clear();
+      for (const s of strokes) strokeInk(s, { w: 26, alpha: 0.35 });
+      const mx = W - 90, top = 30, h = H - 60;
+      g.fillStyle = C.line; g.fillRect(mx, top, 44, h);
+      if (step < T.length) { const tc = T[step]; g.fillStyle = C.acc; g.globalAlpha = 0.35; g.fillRect(mx - 8, top + h * (1 - tc - TOL), 60, h * TOL * 2); g.globalAlpha = 1; }
+      T.forEach((v, k) => { g.fillStyle = k < step ? C.blue : C.mute; g.fillRect(mx - 14, top + h * (1 - v) - 1, 10, 2); });
+      g.fillStyle = C.ink; g.fillRect(mx + 6, top + h * (1 - p), 32, h * p);
+      const cx = (W - 110) / 2, cy = H / 2, R = Math.min(70, H / 4);
+      if (step < T.length) {
+        text(names[step], cx, cy - R - 30, C.ink, 22, 'center');
+        ring(cx, cy, R, C.line, 10);
+        g.strokeStyle = C.acc; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, hold / 1000)); g.stroke();
+        text(p.toFixed(2), cx, cy, C.ink, 26, 'center');
+      } else text('Ferdig!', cx, cy, C.ink, 26, 'center');
+    }
+  };
+};
+
+EX.taper = () => {
+  const N = 5, prof = t => 0.12 + 0.78 * Math.sin(Math.PI * t), MAXW = 34;
+  let round = 0, y = 0.5, cur = null, shown = null, scores = [];
+  const x0 = () => W * 0.12, x1 = () => W * 0.88;
+  const panel = msg => {
+    side(scoreCard('taper', scores.length ? avg(scores) : null, msg || `Runde ${Math.min(round + 1, N)} av ${N}`) +
+      `<div class="card"><p class="msg">Trekk fra venstre strek til høyre i én bevegelse. Start lett, trykk hardest på midten og slipp opp mot slutten. Den grå formen viser målet.</p></div><button class="pri" id="again">Start på nytt</button>`);
+    $('again').onclick = () => { round = 0; scores = []; shown = null; cur = null; y = rnd(0.3, 0.7); panel(); ex.draw(); };
+  };
+  const ghost = (yy) => {
+    g.fillStyle = C.line; g.beginPath();
+    for (let k = 0; k <= 60; k++) { const t = k / 60, x = x0() + t * (x1() - x0()); g.lineTo(x, yy - (0.08 + prof(t)) * MAXW / 2); }
+    for (let k = 60; k >= 0; k--) { const t = k / 60, x = x0() + t * (x1() - x0()); g.lineTo(x, yy + (0.08 + prof(t)) * MAXW / 2); }
+    g.fill();
+    g.fillStyle = C.blue; g.fillRect(x0() - 2, yy - 30, 4, 60); g.fillRect(x1() - 2, yy - 30, 4, 60);
+  };
+  return {
+    start() { y = rnd(0.3, 0.7); panel(); },
+    layout() { cur = null; },
+    down(p) { if (round >= N) return; shown = null; cur = [p]; },
+    move(p, e, d) { if (d && cur) cur.push(p); },
+    up() {
+      if (!cur || cur.length < 8) { cur = null; return; }
+      const bins = Array.from({ length: 20 }, () => []);
+      for (const p of cur) { const t = (p.x - x0()) / (x1() - x0()); if (t >= 0 && t <= 1) bins[Math.min(19, Math.floor(t * 20))].push(p.p); }
+      const used = bins.map((b, k) => b.length ? Math.abs(avg(b) - prof((k + 0.5) / 20)) : null).filter(v => v != null);
+      const err = avg(used), cov = used.length / 20;
+      const sc = clamp(100 - err * 250, 0, 100) * cov;
+      scores.push(sc); shown = { pts: cur, y: y * H }; cur = null; round++;
+      const msg = `Avvik fra formen ${(err * 100).toFixed(0)} %, dekning ${Math.round(cov * 100)} % → ${Math.round(sc)}`;
+      if (round >= N) { record('taper', avg(scores)); panel('Ferdig. ' + msg); }
+      else { panel(msg); clearTimeout(advanceTimer); advanceTimer = setTimeout(() => { if (!ex) return; y = rnd(0.3, 0.7); shown = null; ex.draw(); }, 1100); }
+    },
+    draw() {
+      clear();
+      if (round >= N && !shown) { text('Ferdig! Trykk «Start på nytt».', W / 2, H / 2, C.ink, 18, 'center'); return; }
+      ghost(shown ? shown.y : y * H);
+      if (shown) strokeInk(shown.pts, { w: MAXW }); else if (cur) strokeInk(cur, { w: MAXW });
+    }
+  };
+};
+
+EX.skygge = () => {
+  let pts = [], strokes = [], cur = null, result = null;
+  const R = () => ({ x: W * 0.08, y: H * 0.2, w: W * 0.84, h: H * 0.7 });
+  const panel = () => {
+    side(scoreCard('skygge', result?.sc ?? null, result ? `Sammenheng lyst → mørkt ${(result.corr * 100).toFixed(0)} %, dekning ${Math.round(result.cov * 100)} %` : 'Fyll feltet, og trykk «Ferdig».') +
+      `<div class="card"><p class="msg">Skraver frem og tilbake over hele feltet. Helt lett til venstre, gradvis hardere mot høyre, som stripen over feltet. Bare trykket styrer hvor mørkt det blir.</p></div>
+      <div class="row"><button class="pri" id="done">Ferdig</button><button id="again">Tøm</button></div>`);
+    $('done').onclick = finish;
+    $('again').onclick = () => { pts = []; strokes = []; result = null; panel(); ex.draw(); };
+  };
+  const finish = () => {
+    const r = R(), ins = pts.filter(p => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h && p.p > 0);
+    if (ins.length < 20) { result = { sc: 0, corr: 0, cov: 0 }; panel(); return; }
+    const xs = ins.map(p => p.x), ps = ins.map(p => p.p), mx = avg(xs), mp = avg(ps);
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let k = 0; k < ins.length; k++) { const a = xs[k] - mx, b = ps[k] - mp; sxy += a * b; sxx += a * a; syy += b * b; }
+    const corr = sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0;
+    const cells = new Set(ins.map(p => Math.floor((p.x - r.x) / r.w * 12) + ',' + Math.floor((p.y - r.y) / r.h * 6)));
+    const cov = Math.min(1, cells.size / 72);
+    const sc = 60 * Math.max(0, corr) + 40 * cov;
+    result = { sc, corr, cov }; record('skygge', sc); panel();
+  };
+  return {
+    start: panel,
+    layout() { pts = []; strokes = []; },
+    down(p) { cur = [p]; strokes.push(cur); pts.push(p); },
+    move(p, e, d) { if (d && cur) { cur.push(p); pts.push(p); } },
+    up() { cur = null; },
+    draw() {
+      clear(); const r = R();
+      const gr = g.createLinearGradient(r.x, 0, r.x + r.w, 0); gr.addColorStop(0, C.paper); gr.addColorStop(1, C.ink);
+      g.fillStyle = gr; g.fillRect(r.x, r.y - 34, r.w, 14);
+      g.strokeStyle = C.line; g.lineWidth = 2; g.strokeRect(r.x, r.y, r.w, r.h);
+      for (const s of strokes) strokeInk(s, { w: 12, alpha: 0.6 });
+    }
+  };
+};
+
+EX.knapper = () => {
+  const tasks = [['tip', 'Tegn med spissen'], ['hover', 'Sveve over tavla uten å røre'], ['b2', 'Nedre knapp + spissen'], ['b4', 'Øvre knapp + spissen'], ['eraser', 'Snu pennen og bruk viskelæret'], ['tilt', 'Hold pennen skrått (over 35°)']];
+  const done = {}; let strokes = [], cur = null;
+  const panel = () => {
+    const n = tasks.filter(([k]) => done[k]).length, sc = n / tasks.length * 100;
+    if (sc > (S.best.knapper ?? -1)) record('knapper', sc);
+    side(scoreCard('knapper', sc, n + ' av ' + tasks.length) + `<div class="card"><ul class="list">${tasks.map(([k, t]) => `<li>${t}<b class="${done[k] ? 'ok' : ''}">${done[k] ? 'Ja' : 'Ikke ennå'}</b></li>`).join('')}</ul>
+      <p class="msg" style="color:var(--mute)">Tilt-skiven i toppfeltet viser hvilken vei pennen heller. Er en knapp satt til tastetrykk eller panorering i Wacom Center, ser ikke nettleseren den.</p></div>`);
+  };
+  const note = (p, e) => {
+    let ch = false; const set = k => { if (!done[k]) { done[k] = ch = true; } };
+    if (e.pointerType === 'pen' && e.buttons === 0) set('hover');
+    if (e.buttons & 1 && e.pointerType === 'pen' && !(e.buttons & 32)) set('tip');
+    if (e.buttons & 2) set('b2');
+    if (e.buttons & 4) set('b4');
+    if ((e.buttons & 32) || e.button === 5) set('eraser');
+    if (Math.hypot(p.tx, p.ty) >= 35) set('tilt');
+    if (ch) panel();
+  };
+  return {
+    start: panel,
+    down(p, e) { note(p, e); cur = [p]; strokes.push(cur); },
+    move(p, e, d) { note(p, e); if (d && cur) cur.push(p); },
+    up() { cur = null; },
+    draw() {
+      clear(); text('Prøv hver ting i listen. Nedre knapp tegner rosa, viskelæret visker.', 16, 22, C.mute, 14);
+      for (const s of strokes) {
+        const er = s[0].b & 32;
+        strokeInk(s, { w: er ? 40 : 12, col: er ? C.paper : (s[0].b & 2 ? C.acc : (s[0].b & 4 ? C.blue : C.ink)) });
+      }
+    }
+  };
+};
+
+const QUIZ = [
+  ['Angre', '⌘Z', e => e.code === 'KeyZ' && (e.metaKey || e.ctrlKey) && !e.shiftKey],
+  ['Gjør om', '⇧⌘Z', e => e.code === 'KeyZ' && (e.metaKey || e.ctrlKey) && e.shiftKey],
+  ['Pensel', 'B', e => e.code === 'KeyB' && !e.metaKey],
+  ['Viskelær', 'E', e => e.code === 'KeyE' && !e.metaKey],
+  ['Mindre pensel (Touch Ring)', '[', e => e.code === 'BracketLeft' && !e.altKey],
+  ['Større pensel (Touch Ring)', ']', e => e.code === 'BracketRight' && !e.altKey],
+  ['Pipette', '⌥', e => e.key === 'Alt'],
+  ['Hånd', 'mellomrom', e => e.code === 'Space'],
+  ['Rotér visning', 'R', e => e.code === 'KeyR' && !e.metaKey],
+  ['Skjul paneler', 'Tab', e => e.code === 'Tab']
+];
+function comboName(e) {
+  const m = (e.ctrlKey ? '⌃' : '') + (e.altKey && e.key !== 'Alt' ? '⌥' : '') + (e.shiftKey && e.key !== 'Shift' ? '⇧' : '') + (e.metaKey && e.key !== 'Meta' ? '⌘' : '');
+  const k = { Alt: '⌥', Shift: '⇧', Meta: '⌘', Control: '⌃', ' ': 'mellomrom', Tab: 'Tab' }[e.key] || (e.code.startsWith('Key') ? e.code.slice(3) : e.code === 'BracketLeft' ? '[' : e.code === 'BracketRight' ? ']' : e.key);
+  return m + k;
+}
+EX.taster = () => {
+  let order = [], i = 0, firstTry = true, right = 0, t0 = 0, times = [], lastKey = '–', flash = '';
+  const newRun = () => { order = QUIZ.map((q, k) => k).sort(() => Math.random() - 0.5); i = 0; right = 0; times = []; firstTry = true; flash = ''; t0 = performance.now(); panel(); };
+  const panel = () => {
+    const sc = i ? right / i * 100 : null, fin = i >= order.length;
+    side(scoreCard('taster', sc, fin ? `Ferdig. ${(avg(times) / 1000).toFixed(1)} s i snitt` : `Oppgave ${i + 1} av ${order.length}`) +
+      `<div class="card"><p class="msg">Siste tast: <b>${esc(lastKey)}</b></p><p class="msg" style="color:var(--mute)">Feil tast? Sjekk oppsettet i tabellen under og i Wacom Center.</p></div><button class="pri" id="again">Ny runde</button>`);
+    $('again').onclick = () => { newRun(); ex.draw(); };
+  };
+  return {
+    start() {
+      newRun();
+      keyHandler = e => {
+        if (!ex) return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea') return;
+        lastKey = comboName(e);
+        if (i < order.length && !e.repeat) {
+          const q = QUIZ[order[i]];
+          const isMod = ['Meta', 'Shift', 'Control'].includes(e.key) || (e.key === 'Alt' && q[1] !== '⌥');
+          if (q[2](e)) { e.preventDefault(); if (firstTry) right++; times.push(performance.now() - t0); i++; firstTry = true; flash = ''; t0 = performance.now(); if (i >= order.length) record('taster', right / order.length * 100); }
+          else if (!isMod) { firstTry = false; flash = 'Feil: fikk ' + lastKey + ', skulle hatt ' + q[1]; if (QUIZ.some(x => x[2](e))) e.preventDefault(); }
+        }
+        panel(); ex.draw();
+      };
+      addEventListener('keydown', keyHandler, true);
+    },
+    draw() {
+      clear();
+      if (i >= order.length) { text('Ferdig! ' + right + ' av ' + order.length + ' riktig på første forsøk.', W / 2, H / 2, C.ink, 20, 'center'); return; }
+      const q = QUIZ[order[i]];
+      text('Bruk ExpressKey eller Touch Ring for:', W / 2, H / 2 - 60, C.mute, 16, 'center');
+      g.font = '800 ' + Math.min(52, W / 10) + 'px Archivo, Inter, sans-serif'; g.fillStyle = C.ink; g.textAlign = 'center'; g.fillText(q[0], W / 2, H / 2);
+      if (flash) text(flash, W / 2, H / 2 + 60, C.acc, 16, 'center');
+    }
+  };
+};
+
+/* ---------- visninger ---------- */
+function keysTable() {
+  return `<div class="scroll" style="margin-top:20px;max-width:78ch"><table class="stack"><thead><tr><th>Kontroll</th><th>Funksjon</th><th>Sender</th></tr></thead><tbody>${KEYS_TABLE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><kbd>${r[2]}</kbd></td></tr>`).join('')}</tbody></table></div>`;
+}
+function tabs(cur) {
+  const items = [['plan', 'Plan']].concat(STAGES.map((s, k) => [s.id, (k + 1) + '. ' + s.name]));
+  $('tabs').innerHTML = items.map(([id, n]) => `<a href="#${id}" ${id === cur ? 'aria-current="page"' : ''}>${n}</a>`).join('');
+}
+function planView() {
+  tabs('plan');
+  const today = ['treff', 'linjer', 'sirkler', 'trapp'];
+  const rows = ALL.filter(l => l.kind === 'ex');
+  const tries = id => S.log.filter(x => x.id === id).length;
+  const next = ALL.find(l => !isDone(l));
+  $('view').innerHTML = `
+    <h2>Fem trinn fra første strek til egne bilder</h2>
+    <p class="lead">Ta ett trinn om gangen. Trinn 1 gjøres her i appen. Fra trinn 2 har du Photoshop oppe ved siden av og krysser av mens du går.${next ? ` Neste: <a href="#${next.id}">${esc(next.title)}</a>.` : ''}</p>
+    <div class="stages">${STAGES.map((s, k) => `<a class="stage" href="#${s.id}"><h3>${k + 1}. ${s.name}</h3><small>${s.time}</small><div class="bar"><i style="width:${stagePct(s)}%"></i></div><small>${stagePct(s)} % ferdig</small></a>`).join('')}</div>
+    <div class="two">
+      <section><h3>Dagens økt, 15 minutter</h3>
+        <ul class="list" style="margin-top:10px">${today.map(id => `<li><a href="#${id}">${byId(id).title}</a><b>3 min</b></li>`).join('')}<li><a href="#sjekk">Fri tegning</a><b>3 min</b></li></ul>
+        <p class="msg" style="color:var(--mute)">Hver dag i trinn 1. Fortsett med oppvarmingen også når du er i Photoshop.</p></section>
+      <section><h3>Poeng i trinn 1</h3>
+        <div class="scroll"><table><thead><tr><th>Øvelse</th><th>Beste</th><th>Forsøk</th></tr></thead><tbody>${rows.map(l => `<tr><td><a href="#${l.id}">${l.title}</a></td><td class="n">${S.best[l.id] ?? '–'}</td><td class="n">${tries(l.id)}</td></tr>`).join('')}</tbody></table></div></section>
+    </div>`;
+}
+function stageView(s) {
+  tabs(s.id);
+  const k = STAGES.indexOf(s);
+  $('view').innerHTML = `<h2>${k + 1}. ${s.name}</h2><p class="lead">${s.intro}</p>
+    <div class="bar acc" style="max-width:420px;margin-top:16px"><i style="width:${stagePct(s)}%"></i></div>
+    <div class="lessons">${s.lessons.map(l => {
+      const d = isDone(l), b = S.best[l.id];
+      const st = l.kind === 'ex' ? (b == null ? 'Ikke prøvd' : `Beste ${b}` + (d ? ' – bestått' : ' – mål 60')) : (d ? 'Ferdig' : `${(READ[l.id].steps || []).filter((_, i) => S.ticks[l.id + ':' + i]).length} av ${READ[l.id].steps.length} steg`);
+      return `<a class="lesson" href="#${l.id}"><h3>${l.title}</h3><small>${l.goal}</small><span class="st ${d ? 'done' : ''}">${st}</span></a>`;
+    }).join('')}</div>`;
+}
+function neighbors(l) {
+  const s = STAGES.find(x => x.id === l.stage), k = s.lessons.indexOf(l);
+  return { s, prev: s.lessons[k - 1], next: s.lessons[k + 1] || STAGES[STAGES.indexOf(s) + 1]?.lessons[0] };
+}
+function navHtml(l) {
+  const { s, prev, next } = neighbors(l);
+  return `<div class="nav"><a class="btn" href="#${s.id}">Til ${s.name}</a>${prev ? `<a class="btn" href="#${prev.id}">Forrige: ${prev.title}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">Neste: ${next.title}</a>` : ''}</div>`;
+}
+function exView(l) {
+  const { s } = neighbors(l);
+  tabs(s.id);
+  $('view').innerHTML = `<div class="crumb">${STAGES.indexOf(s) + 1}. ${s.name}</div><h2>${l.title}</h2><p class="lead">${l.goal}</p>
+    <div class="ex"><div class="stagebox"><canvas id="cv" aria-label="Tegneflate for øvelsen"></canvas></div><aside class="side" id="side"></aside></div>
+    ${l.id === 'taster' ? '<h3 style="margin-top:28px">Oppsettet quizen forventer</h3><p class="lead">Legg det i Wacom Center under «Alle andre», så virker tastene både her og i Photoshop. Hvis hånden slipper med en gang i Photoshop, velg Wacoms egen «Panorer/rull» for tast 6 i stedet.</p>' + keysTable() : ''}
+    ${navHtml(l)}`;
+  mountCanvas();
+  ex = EX[l.id]();
+  ex.start();
+  ex.draw();
+}
+function readView(l) {
+  const { s } = neighbors(l), R = READ[l.id];
+  tabs(s.id);
+  $('view').innerHTML = `<div class="crumb">${STAGES.indexOf(s) + 1}. ${s.name}</div><h2>${l.title}</h2><p class="lead">${l.goal}</p>
+    <ul class="steps">${R.steps.map((t, i) => { const on = !!S.ticks[l.id + ':' + i]; return `<li class="${on ? 'on' : ''}"><input type="checkbox" id="st-${l.id}-${i}" data-k="${l.id}:${i}" ${on ? 'checked' : ''} aria-label="Steg ${i + 1} gjort"><div>${t}</div></li>`; }).join('')}</ul>
+    ${R.fields ? `<div class="fields">${R.fields.map(([k, lab]) => `<label>${lab}<input type="text" id="f-${k}" data-f="${k}" value="${esc(S.fields[k] || '')}" placeholder="Navn på penselen"></label>`).join('')}</div>` : ''}
+    ${R.table ? keysTable() : ''}
+    ${navHtml(l)}`;
+  $('view').querySelectorAll('[data-k]').forEach(c => c.onchange = () => { S.ticks[c.dataset.k] = c.checked; c.closest('li').className = c.checked ? 'on' : ''; save(); });
+  $('view').querySelectorAll('[data-f]').forEach(c => c.oninput = () => { S.fields[c.dataset.f] = c.value; save(); });
+}
+function route() {
+  unmount();
+  const id = location.hash.slice(1) || 'plan';
+  const s = STAGES.find(x => x.id === id), l = byId(id);
+  if (s) stageView(s); else if (l) (l.kind === 'ex' ? exView : readView)(l); else planView();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
