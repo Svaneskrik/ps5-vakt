@@ -118,6 +118,41 @@
         return null;
     }
 
+    // Leser navnene på penslene i en .abr-fil (ABR 6+: «Nm  TEXT» + lengde + UTF-16BE).
+    function abrNavn(f) {
+        f.encoding = "BINARY";
+        if (!f.open("r")) return [];
+        var s = f.read();
+        f.close();
+        var ut = [], sett = {}, i = 0, nokkel = "Nm  TEXT";
+        while ((i = s.indexOf(nokkel, i)) >= 0) {
+            var p = i + 8;
+            var n = ((s.charCodeAt(p) << 24) | (s.charCodeAt(p + 1) << 16) | (s.charCodeAt(p + 2) << 8) | s.charCodeAt(p + 3));
+            p += 4;
+            if (n > 0 && n < 300) {
+                var t = "";
+                for (var k = 0; k < n; k++) {
+                    var cc = (s.charCodeAt(p + 2 * k) << 8) | s.charCodeAt(p + 2 * k + 1);
+                    if (cc === 0) break;
+                    t += String.fromCharCode(cc);
+                }
+                if (t && !sett[t]) { sett[t] = true; ut.push(t); }
+            }
+            i = p;
+        }
+        return ut;
+    }
+    function iPhotoshop(navn, finnes) {
+        var ut = [];
+        for (var i = 0; i < navn.length; i++) if (finnes[navn[i]]) ut.push(navn[i]);
+        return ut;
+    }
+    function somSett(liste) {
+        var o = {};
+        for (var i = 0; i < liste.length; i++) o[liste[i]] = true;
+        return o;
+    }
+
     // ---------- 1. øvelsesfiler ----------
     function leggInnMal(doc, o) {
         var f = new File(ARK + "/" + o.fil);
@@ -137,24 +172,36 @@
         if (fil.exists) { rapport.hoppet.push(o.navn); return; }
         var doc = app.documents.add(UnitValue(2480, "px"), UnitValue(3508, "px"), 300, o.navn,
             NewDocumentMode.RGB, DocumentFill.WHITE);
+        var steg = "start";
         try {
-            if (!o.malOverst) leggInnMal(doc, o);
+            if (!o.malOverst) { steg = "legge inn mal"; leggInnMal(doc, o); }
+            // Husk lagene selv i stedet for å slå opp på navn eller plass i listen.
+            var lagRef = {}, overst = null;
             for (var i = 0; i < o.lag.length; i++) {
                 var s = o.lag[i];
+                steg = "lage laget " + s[0];
                 var l = doc.artLayers.add();
                 l.name = s[0];
                 if (s[1] && s[1] !== 100) l.opacity = s[1];
                 if (s[2] === "M") l.blendMode = BlendMode.MULTIPLY;
                 if (s[3]) l.grouped = true;
+                lagRef[s[0]] = l;
+                overst = l;
             }
-            if (o.malOverst) { doc.activeLayer = doc.layers[0]; leggInnMal(doc, o); }
-            doc.activeLayer = doc.artLayers.getByName(o.aktiv);
+            if (o.malOverst) {
+                steg = "legge inn mal øverst";
+                doc.activeLayer = overst;
+                leggInnMal(doc, o);
+            }
+            steg = "velge laget " + o.aktiv;
+            if (lagRef[o.aktiv]) doc.activeLayer = lagRef[o.aktiv];
+            steg = "lagre";
             var valg = new PhotoshopSaveOptions();
             valg.layers = true;
             doc.saveAs(fil, valg, false, Extension.LOWERCASE);
             rapport.laget.push(o.navn);
         } catch (e) {
-            rapport.feil.push(o.navn + ": " + e.message);
+            rapport.feil.push(o.navn + " (" + steg + "): " + e.message + (e.line ? " [linje " + e.line + "]" : ""));
         }
         doc.close(SaveOptions.DONOTSAVECHANGES);
     }
@@ -184,13 +231,23 @@
             var abr = velgAbr(alle, kat.sok);
             if (!abr) { linjer.push(kat.navn + ": fant ingen av " + kat.sok.join(", ")); continue; }
             try {
-                var for_ = penselNavn(), finnes = {};
-                for (var i = 0; i < for_.length; i++) finnes[for_[i]] = true;
-                app.load(abr);
-                var etter = penselNavn(), nye = [];
-                for (var j = 0; j < etter.length; j++) if (!finnes[etter[j]]) nye.push(etter[j]);
-                opp[kat.id] = { sett: abr.displayName.replace(/\.abr$/i, ""), pensler: nye };
-                linjer.push(kat.navn + ": " + opp[kat.id].sett + " (" + nye.length + " pensler)");
+                var settNavn = abr.displayName.replace(/\.abr$/i, "");
+                var iFila = abrNavn(abr);
+                var for_ = penselNavn(), finnes = somSett(for_);
+                var funnet = iPhotoshop(iFila, finnes), hva = "fantes allerede i Photoshop";
+                if (!funnet.length) {
+                    // Settet er ikke importert: last det inn.
+                    app.load(abr);
+                    var etter = penselNavn();
+                    funnet = iPhotoshop(iFila, somSett(etter));
+                    if (!funnet.length) {
+                        // Klarte ikke å lese navnene i fila: bruk de nye navnene i Photoshop.
+                        for (var j = 0; j < etter.length; j++) if (!finnes[etter[j]]) funnet.push(etter[j]);
+                    }
+                    hva = "importert nå";
+                }
+                opp[kat.id] = { sett: settNavn, pensler: funnet };
+                linjer.push(kat.navn + ": " + settNavn + " – " + hva + " (" + funnet.length + " pensler)");
             } catch (e) {
                 linjer.push(kat.navn + ": feil ved import – " + e.message);
             }
