@@ -175,6 +175,7 @@ const STAGES = [
   { id: 't2', name: 'Photoshop', time: '1–2 uker',
     intro: 'Bare det du trenger for å tegne. Ha Photoshop oppe ved siden av og kryss av mens du gjør hvert steg.',
     lessons: [
+      { id: 'ps-filer', kind: 'read', title: 'Hent øvelsesfilene', goal: 'Kjør skriptet som lager ferdige Photoshop-filer for trinn 2 og 3.' },
       { id: 'ps-tavle', kind: 'read', title: 'Sett opp tavla', goal: 'Wacom Center: kartlegging, trykk, ExpressKeys og Touch Ring.' },
       { id: 'ps-lerret', kind: 'read', title: 'Første lerret og lag', goal: 'Nytt dokument, lag, lagre.' },
       { id: 'ps-pensel', kind: 'read', title: 'Penselen og trykket', goal: 'Størrelse, opasitet, flyt og Pen Pressure.' },
@@ -213,6 +214,15 @@ const STAGES = [
 ];
 
 const READ = {
+  'ps-filer': {
+    steps: [
+      'Hent mappen <code>wacom/maler/photoshop</code> til Macen. Den inneholder <code>Lag-ovingsfiler.jsx</code> og mappen <code>ark</code>, og de må ligge sammen.',
+      'I Photoshop: <b>Fil → Skript → Bla gjennom …</b> og velg <code>Lag-ovingsfiler.jsx</code>.',
+      'Skriptet lager 11 filer i <b>Dokumenter/Pennskole</b> og åpner den første. Filer som finnes fra før blir ikke overskrevet, så tegningene dine er trygge.',
+      'Hver fil har et låst lag «Mal» med oppgaven øverst på arket, og ferdige lag å tegne på (riktig opasitet, Multiply og klippemaske der det trengs).',
+      'Vil du starte en øvelse helt på nytt: flytt den gamle fila ut av mappen og kjør skriptet igjen.'
+    ]
+  },
   'ps-tavle': {
     steps: [
       'Åpne <b>Wacom Center</b> og velg Intuos Pro. Ser du ikke tavla: se leksjonen «Når trykket slutter å virke».',
@@ -226,6 +236,7 @@ const READ = {
     table: true
   },
   'ps-lerret': {
+    fil: '2-1 Første lerret og lag',
     steps: [
       '<b>Fil → Ny</b> (<kbd>⌘N</kbd>). Velg A4, 300 ppi (2480 × 3508 piksler), hvit bakgrunn.',
       'Åpne <b>Vindu → Lag</b>. Bakgrunnslaget er låst, og det skal du ikke tegne på.',
@@ -236,6 +247,7 @@ const READ = {
     ]
   },
   'ps-pensel': {
+    fil: '2-2 Penselen og trykket',
     steps: [
       'Velg penselen (<kbd>B</kbd>). Endre størrelse med <kbd>[</kbd> <kbd>]</kbd> eller Touch Ring modus 1.',
       'Hardhet: <kbd>⇧[</kbd> <kbd>⇧]</kbd>. Myk pensel for skygge, hard for strek.',
@@ -247,6 +259,7 @@ const READ = {
     ]
   },
   'ps-nav': {
+    fil: '2-3 Zoom, panorer og roter',
     steps: [
       'Zoom: Touch Ring modus 2, eller <kbd>⌘+</kbd> og <kbd>⌘−</kbd>. Tilpass til skjermen: <kbd>⌘0</kbd>.',
       'Hånd: hold ExpressKey 6 (mellomrom) og dra med pennen.',
@@ -256,6 +269,7 @@ const READ = {
     ]
   },
   'ps-farge': {
+    fil: '2-4 Farger og viskelær',
     steps: [
       '<kbd>D</kbd> gir svart og hvitt, <kbd>X</kbd> bytter forgrunn og bakgrunn.',
       'Pipette: hold <kbd>⌥</kbd> (ExpressKey 5 eller øvre pennknapp) og klikk på en farge i bildet.',
@@ -265,6 +279,7 @@ const READ = {
     ]
   },
   'ps-lag': {
+    fil: '2-5 Lag som arbeidsflyt',
     steps: [
       'Lag tre lag: «Skisse», «Strek» og «Skygge». Skisselaget settes til 30 % opasitet.',
       'Skisser løst, tegn så ren strek på «Strek» over skissen. Slå av skissen når du er ferdig.',
@@ -292,6 +307,7 @@ const READ = {
     ]
   },
   'tg-fem': {
+    fil: '3-1 Testark for startfem',
     steps: [
       'Velg én pensel av hver type. Prøv 3–4 kandidater per type på et testlag, og skriv navnet på vinneren i feltene under.',
       'Lag en egen penselgruppe «Startfem» og dra de fem inn i den.',
@@ -307,6 +323,7 @@ const READ = {
     ]
   },
   'tg-blekk': {
+    fil: '3-2 Blekkstrek',
     steps: [
       'Nytt lag «Strek». Velg blekkpenselen fra startfem, svart, 100 % opasitet.',
       'Gjør <a href="#taper">Tynn–tykk–tynn</a> i appen først som oppvarming.',
@@ -315,6 +332,7 @@ const READ = {
     ]
   },
   'tg-skygge': {
+    fil: '3-3 Tonetrapp og 3-4 Skygge med korn - kule og kube',
     steps: [
       'Tegn en sirkel og fyll den med en lys farge på eget lag.',
       'Nytt lag over, klippemaske (<kbd>⌥⌘G</kbd>), og sett blandingsmodus til <b>Multiply</b>.',
@@ -324,6 +342,7 @@ const READ = {
     ]
   },
   'tg-tekstur': {
+    fil: '3-5 Tekstur og halvtone',
     steps: [
       'Nytt lag over hele bildet, Multiply, 40–70 % opasitet.',
       'Stemple tekstur-penselen et par ganger i stedet for å male. Mindre er mer.',
@@ -332,6 +351,7 @@ const READ = {
     ]
   },
   'tg-palett': {
+    fil: '3-6 Begrenset palett',
     steps: [
       'Velg 3–4 farger: en mørk, en lys og en eller to aksenter. Lagre dem i Vindu → Fargeprøver som en egen gruppe.',
       'Tegn en enkel form kun med disse fargene. Skygge gjøres med mørk farge og tekstur, ikke nye farger.',
@@ -967,6 +987,7 @@ function readView(l) {
   const { s } = neighbors(l), R = READ[l.id];
   tabs(s.id);
   $('view').innerHTML = `<div class="crumb">${STAGES.indexOf(s) + 1}. ${s.name}</div><h2>${l.title}</h2><p class="lead">${l.goal}</p>
+    ${R.fil ? `<div class="note"><b>Øvelsesfil:</b> ${R.fil} (.psd) i Dokumenter/Pennskole.<p>Oppgaven står øverst på arket, og lagene er klare. Mangler fila: se <a href="#ps-filer">Hent øvelsesfilene</a>.</p></div>` : ''}
     <ul class="steps">${R.steps.map((t, i) => { const on = !!S.ticks[l.id + ':' + i]; return `<li class="${on ? 'on' : ''}"><input type="checkbox" id="st-${l.id}-${i}" data-k="${l.id}:${i}" ${on ? 'checked' : ''} aria-label="Steg ${i + 1} gjort"><div>${t}</div></li>`; }).join('')}</ul>
     ${R.fields ? `<div class="fields">${R.fields.map(([k, lab]) => `<label>${lab}<input type="text" id="f-${k}" data-f="${k}" value="${esc(S.fields[k] || '')}" placeholder="Navn på penselen"></label>`).join('')}</div>` : ''}
     ${R.table ? keysTable() : ''}
