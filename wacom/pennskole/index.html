@@ -216,11 +216,12 @@ const STAGES = [
 const READ = {
   'ps-filer': {
     steps: [
-      'Hent mappen <code>wacom/maler/photoshop</code> til Macen. Den inneholder <code>Lag-ovingsfiler.jsx</code> og mappen <code>ark</code>, og de må ligge sammen.',
-      'I Photoshop: <b>Fil → Skript → Bla gjennom …</b> og velg <code>Lag-ovingsfiler.jsx</code>.',
-      'Skriptet lager 11 filer i <b>Dokumenter/Pennskole</b> og åpner den første. Filer som finnes fra før blir ikke overskrevet, så tegningene dine er trygge.',
+      'Hent mappen <code>wacom/maler/photoshop</code> til Macen. Den inneholder <code>Pennskole.jsx</code> og mappen <code>ark</code>, og de må ligge sammen.',
+      'I Photoshop: <b>Fil → Skript → Bla gjennom …</b> og velg <code>Pennskole.jsx</code>. En meny åpnes.',
+      'Trykk <b>«1. Lag øvelsesfilene»</b>. Skriptet lager 11 filer i <b>Dokumenter/Pennskole</b>. Filer som finnes fra før blir ikke overskrevet, så tegningene dine er trygge.',
       'Hver fil har et låst lag «Mal» med oppgaven øverst på arket, og ferdige lag å tegne på (riktig opasitet, Multiply og klippemaske der det trengs).',
-      'Vil du starte en øvelse helt på nytt: flytt den gamle fila ut av mappen og kjør skriptet igjen.'
+      'Heretter: kjør skriptet, velg øvelse og pensel under «Øv», og trykk <b>«Åpne øvelsen»</b>. Fila åpnes med penselen valgt.',
+      'Vil du starte en øvelse helt på nytt: flytt den gamle fila ut av mappen og lag filene igjen.'
     ]
   },
   'ps-tavle': {
@@ -299,27 +300,27 @@ const READ = {
   },
   'tg-import': {
     steps: [
-      'Last ned settene fra True Grit-kontoen din og pakk ut. Photoshop-pensler er filer som slutter på <code>.abr</code>.',
-      'Start med <b>ett</b> sett. I Photoshop: <b>Vindu → Pensler</b>, menyen øverst til høyre → <b>Importer pensler</b>, og velg .abr-filen. Dobbeltklikk på filen virker også.',
-      'Hvert sett havner som en egen gruppe. Gi gruppen et kort navn.',
-      'Les PDF-guiden som følger med settet. Den forklarer hvordan penslene er tenkt brukt og hvordan de tilpasses.',
-      'Ikke importer hele pakken ennå. Først når startfem sitter.'
+      'Pakken er allerede lastet ned og pakket ut på disken <b>BIBLIOTEK</b>, i mappen <code>True Grit/Adobe</code>. Koble til disken.',
+      'Kjør <code>Pennskole.jsx</code> og trykk <b>«2. Importer startfem fra BIBLIOTEK»</b>. Skriptet henter fem sett: The Rusty Nib (blekk), GrainShader (skygge), MixedGrit (tekstur), BeatTones (halvtone) og KolorMarc (blyant og tusj).',
+      'Settene havner nederst i <b>Vindu → Pensler</b>, hvert som egen gruppe. Det står i meldingen hvor mange pensler hvert sett ga.',
+      'Les PDF-guiden som følger med hvert sett (ligger i samme mappe på BIBLIOTEK). Den forklarer hvordan penslene er tenkt brukt.',
+      'Ikke importer resten av pakken ennå. Den har 37 sett, og de venter til startfem sitter. Et enkelt sett importeres for hånd: Pensler-panelets meny → Importer pensler.'
     ]
   },
   'tg-fem': {
     fil: '3-1 Testark for startfem',
     steps: [
-      'Velg én pensel av hver type. Prøv 3–4 kandidater per type på et testlag, og skriv navnet på vinneren i feltene under.',
+      'Åpne øvelse 3-1 via Pennskole-skriptet. Prøv 3–4 pensler fra hvert sett på sin rad, og skriv navnet på favoritten i feltene under. Favorittene velger du i «Pensel»-listen når du åpner øvelser.',
       'Lag en egen penselgruppe «Startfem» og dra de fem inn i den.',
       'Lag et testark: én rad med hver pensel, lett og hardt trykk. Lagre det som referanse.',
       'Én ny pensel i uka etter at trinn 3 er ferdig.'
     ],
     fields: [
-      ['blekk', 'Blekk (for eksempel fra The Rusty Nib)'],
-      ['skygge', 'Skygge (for eksempel fra Grain Shader)'],
-      ['tekstur', 'Tekstur og slitasje'],
-      ['halvtone', 'Halvtone eller prikker'],
-      ['blyant', 'Blyant eller skisse']
+      ['blekk', 'Blekk (fra The Rusty Nib)'],
+      ['skygge', 'Skygge (fra GrainShader)'],
+      ['tekstur', 'Tekstur og slitasje (fra MixedGrit)'],
+      ['halvtone', 'Halvtone eller prikker (fra BeatTones)'],
+      ['blyant', 'Blyant og tusj (fra KolorMarc)']
     ]
   },
   'tg-blekk': {
