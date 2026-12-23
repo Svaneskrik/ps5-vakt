@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Tikos tallreise</title>
+<meta name="claude:search" content="Et prisvinner-inspirert mattespill for barn rundt seks år på iPad. Barnet reiser med reveungen Tiko gjennom åtte øyer og mater sultne dyr ved å regne med mat på tierrammer: se fort, tiervenner, dobling, tallinja, tierovergang, minus til 20, penger og tiere. Dyrene flytter inn på engen der de kan klappes. Ingen reklame, tidspress eller avhengighetsfeller, med naturlig pause etter en tur.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tallreise">
+<meta name="theme-color" content="#BDE8FF">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="art-chars.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<section class="scr" id="titleS">
+  <div class="bg" id="tBg"></div>
+  <div class="safe">
+    <div class="chw tk" id="tTk"></div>
+    <h1 class="logo"><small>Tikos</small><b id="logoB"></b></h1>
+    <button class="go pulse" id="start" aria-label="Spill"></button>
+  </div>
+</section>
+
+<section class="scr" id="mapS">
+  <div id="map"></div>
+  <div class="mbar">
+    <div class="pill" id="starCount"></div>
+    <button class="ib" id="engB" aria-label="Engen"></button>
+    <button class="ib" id="kitB" aria-label="Lekekjøkken"></button>
+    <div class="sp"></div>
+    <button class="ib" id="gear" aria-label="For voksne: hold inne"></button>
+  </div>
+</section>
+
+<section class="scr" id="playS">
+  <div class="bg" id="pBg"></div>
+  <div class="safe">
+    <div class="tbar">
+      <button class="ib" id="pHome" aria-label="Kart"></button>
+      <div class="prog" id="prog"></div>
+      <button class="ib" id="pSpk" aria-label="Hør igjen"></button>
+    </div>
+    <div class="arena">
+      <div class="gA"><div class="order" id="order"></div><div class="chw" id="guest"></div></div>
+      <div class="board" id="board"></div>
+    </div>
+    <div id="ans"></div>
+  </div>
+  <div class="helper" id="helper"></div>
+</section>
+
+<section class="scr" id="doneS">
+  <div class="bg" id="dBg"></div>
+  <div class="rays"></div>
+  <div class="safe">
+    <div class="dcard">
+      <div class="chw" id="dCh"></div>
+      <h2 id="dT"></h2>
+      <div class="dst" id="dSt"></div>
+      <div id="dGift"></div>
+      <div class="drow">
+        <button class="big w" id="dMap" aria-label="Kart"></button>
+        <button class="big ok" id="dNext" aria-label="Neste"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="kveldS">
+  <div class="bg" id="kBg"></div>
+  <div class="safe">
+    <div class="chw tk" id="kTk"></div>
+    <h2 id="kT">Nå er Tiko trøtt. Vi ses i morgen!</h2>
+    <div class="drow">
+      <button class="big w" id="kEng" aria-label="Engen"></button>
+    </div>
+    <button class="adult" id="kGo">Voksen: hold inne for å spille mer</button>
+  </div>
+</section>
+
+<section class="scr" id="engS">
+  <div class="bg" id="eBg"></div>
+  <div class="field" id="field"></div>
+  <div class="safe" style="pointer-events:none">
+    <div class="tbar" style="pointer-events:auto"><button class="ib" id="eHome" aria-label="Kart"></button><div class="sp" style="flex:1"></div></div>
+  </div>
+  <div id="eMsg"></div>
+  <div id="hatBox"></div>
+</section>
+
+<section class="scr" id="kitS">
+  <div class="bg" id="kiBg"></div>
+  <div class="safe">
+    <div class="tbar"><button class="ib" id="kiHome" aria-label="Kart"></button><div style="flex:1;display:flex;justify-content:center"><div class="ksum" id="kSum"></div></div><button class="ib" id="kiFood" aria-label="Bytt mat"></button></div>
+    <div class="arena">
+      <div class="gA"><div class="chw" id="kCh"></div></div>
+      <div class="board" id="kBoard"></div>
+    </div>
+    <div id="kAns" style="display:flex;justify-content:center;gap:18px;padding-top:10px;flex-wrap:wrap"></div>
+  </div>
+</section>
+
+<div class="modal" id="par"><div class="panel" id="parP"></div></div>
+<div id="fx"></div>
+
+<script src="art-chars.js"></script>
+<script src="art-world.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
