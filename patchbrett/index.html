@@ -53,6 +53,7 @@ svg#board{display:block;margin:0 auto;touch-action:manipulation;user-select:none
 <div class="top">
   <select id="psel" aria-label="Patch"></select>
   <button class="ib" id="pmenu" aria-label="Patch-valg">⋯</button>
+  <span id="cloud" hidden aria-label="Lagring" style="font-size:17px;opacity:.35;transition:opacity .3s">☁︎</span>
   <span class="sp"></span>
   <button class="ib" id="zo" aria-label="Zoom ut">−</button>
   <button class="ib" id="zi" aria-label="Zoom inn">+</button>
@@ -84,6 +85,7 @@ const M={ // bilde, HP, navn
 const CASES=[
  {id:'a',hp:104,rows:[[1,['midi1u','stereo1u']],[3,['pam','metro','marbles','steppy','scales','a199','maths']],[3,['plaits','elements','ona1','ona2','filter8','zadar','doepferadsr','befacoadsr']]]},
  {id:'p',hp:62,rows:[[1,[]],[3,['magneto','fourplay','b2600vco']]]}];
+const JK={"plaits":[[0.1018,0.7517,"Model","i"],[0.2982,0.755,"Timbre CV","i"],[0.4912,0.7533,"FM","i"],[0.6842,0.7517,"Morph CV","i"],[0.8737,0.7517,"Harmonics CV","i"],[0.1158,0.8633,"Trig","i"],[0.2982,0.8667,"Level","i"],[0.4947,0.8633,"V/Oct","i"],[0.6772,0.86,"Out","o"],[0.8737,0.8633,"Aux","o"]],"maths":[[0.0781,0.11,"1 Signal inn","i"],[0.1793,0.1083,"1 Trig","i"],[0.3228,0.11,"2 Signal inn","i"],[0.6772,0.1083,"3 Signal inn","i"],[0.8186,0.1217,"4 Trig","i"],[0.9262,0.11,"4 Signal inn","i"],[0.0633,0.4467,"1 Rise CV","i"],[0.0865,0.5367,"1 Both CV","i"],[0.1245,0.6217,"1 Cycle","i"],[0.9346,0.4517,"4 Rise CV","i"],[0.9072,0.535,"4 Both CV","i"],[0.8692,0.62,"4 Cycle","i"],[0.2764,0.7583,"1 Ut","o"],[0.384,0.7683,"2 Ut","o"],[0.4937,0.7633,"SUM","o"],[0.6013,0.765,"3 Ut","o"],[0.7152,0.7617,"4 Ut","o"],[0.2764,0.8833,"EOR","o"],[0.3776,0.8867,"1 Unity","o"],[0.4979,0.885,"OR","o"],[0.6013,0.8817,"4 Unity","o"],[0.7173,0.8867,"EOC","o"]],"metro":[[0.0459,0.115,"Aux A","i"],[0.1352,0.115,"Gate","o"],[0.2258,0.115,"Pitch","o"],[0.3151,0.1183,"Sync","o"],[0.4057,0.115,"Aux B","i"],[0.1365,0.2167,"Reset","i"],[0.2258,0.2167,"Clk inn","i"],[0.3164,0.2167,"Clk ut","o"]],"elements":[[0.0571,0.495,"V/Oct","i"],[0.1253,0.505,"FM","i"],[0.0546,0.625,"Gate","i"],[0.129,0.625,"Strength","i"],[0.0521,0.7467,"Ext In Blow","i"],[0.129,0.7417,"Ext In Strike","i"],[0.0546,0.8633,"Out L","o"],[0.1253,0.86,"Out R","o"],[0.2146,0.86,"Bow Timbre CV","i"],[0.2928,0.8667,"Flow CV","i"],[0.3697,0.8583,"Blow Timbre CV","i"],[0.4454,0.8633,"Mallet CV","i"],[0.5186,0.865,"Strike Timbre CV","i"],[0.6365,0.8583,"Damping CV","i"],[0.7022,0.8667,"Geometry CV","i"],[0.7829,0.865,"Position CV","i"],[0.8561,0.865,"Brightness CV","i"],[0.933,0.865,"Space CV","i"]],"marbles":[[0.0867,0.64,"t Bias CV","i"],[0.8876,0.63,"X Bias CV","i"],[0.0937,0.75,"t Clock","i"],[0.2295,0.7517,"Rate CV","i"],[0.3607,0.7517,"Jitter CV","i"],[0.4895,0.7533,"Deja Vu CV","i"],[0.6183,0.7533,"Steps CV","i"],[0.7564,0.7517,"Spread CV","i"],[0.8923,0.7517,"X Clock","i"],[0.096,0.8633,"t1","o"],[0.2225,0.87,"t2","o"],[0.3607,0.87,"t3","o"],[0.4918,0.8717,"Y","o"],[0.6206,0.8667,"X1","o"],[0.7635,0.8633,"X2","o"],[0.8899,0.8717,"X3","o"]],"pam":[[0.1263,0.1517,"Clock","i"],[0.3684,0.1517,"Run","i"],[0.6263,0.1517,"Tempo","i"],[0.1158,0.7067,"Ut 1","o"],[0.3684,0.7083,"Ut 2","o"],[0.6211,0.71,"Ut 3","o"],[0.8789,0.71,"Ut 4","o"],[0.1105,0.8367,"Ut 5","o"],[0.3684,0.8417,"Ut 6","o"],[0.6211,0.8417,"Ut 7","o"],[0.8579,0.8433,"Ut 8","o"]],"steppy":[[0.1737,0.1167,"Clk","i"],[0.1684,0.25,"Reset","i"],[0.4947,0.115,"Out A","o"],[0.8158,0.1167,"Out B","o"],[0.4947,0.2483,"Out C","o"],[0.8158,0.2483,"Out D","o"]],"scales":[[0.1684,0.1183,"Out A","o"],[0.4737,0.1217,"Trig ut","o"],[0.8263,0.12,"Out B","o"],[0.1632,0.22,"Pitch","i"],[0.5105,0.2217,"Trig inn","i"],[0.8211,0.2183,"Shift","i"]],"a199":[[0.1421,0.3417,"Audio inn","i"],[0.1421,0.485,"Ext. feedback inn","i"],[0.1842,0.6483,"Reverb ut","o"],[0.1474,0.82,"Mix ut","o"]],"ona":[[0.1316,0.6383,"FM","i"],[0.3737,0.64,"Oct","i"],[0.6263,0.64,"Sync","i"],[0.8579,0.6417,"PW","i"],[0.1368,0.74,"Kontakt 1","x"],[0.3789,0.7417,"Kontakt 2","x"],[0.6211,0.7483,"Inn 2","i"],[0.8789,0.7367,"Inn 4","i"],[0.1105,0.845,"Sinus","o"],[0.3526,0.84,"Trekant","o"],[0.6211,0.84,"Sag","o"],[0.8789,0.835,"Firkant","o"]],"doepferadsr":[[0.1737,0.185,"Gate","i"],[0.1684,0.3383,"Retrig","i"],[0.1737,0.5,"Ut","o"],[0.1316,0.6533,"Ut 2","o"],[0.1684,0.8117,"Invertert ut","o"]],"filter8":[[0.0737,0.495,"V/Oct","i"],[0.2491,0.4967,"Exp FM","i"],[0.7474,0.4983,"Lin FM","i"],[0.5018,0.5533,"Res CV","i"],[0.0772,0.7567,"Inn","i"],[0.9088,0.7633,"Hold","i"],[0.2456,0.7117,"LP1","o"],[0.414,0.7117,"LP2","o"],[0.5825,0.71,"LP3","o"],[0.7474,0.7117,"LP4","o"],[0.0772,0.87,"Inn 2","i"],[0.2491,0.87,"HP","o"],[0.4316,0.87,"BP+N","o"],[0.5965,0.8767,"PS","o"],[0.7544,0.8733,"BP4","o"],[0.9123,0.87,"Ping","i"]],"zadar":[[0.1224,0.6533,"Trig A","i"],[0.3755,0.65,"Trig B","i"],[0.6287,0.65,"Trig C","i"],[0.8734,0.6467,"Trig D","i"],[0.1224,0.7683,"Asgn A","i"],[0.3966,0.7483,"Asgn B","i"],[0.6329,0.7617,"Asgn C","i"],[0.903,0.7483,"Asgn D","i"],[0.1181,0.8667,"Out A","o"],[0.3544,0.8583,"Out B","o"],[0.6076,0.8583,"Out C","o"],[0.8776,0.8667,"Out D","o"]],"befacoadsr":[[0.1264,0.1283,"Gate","i"],[0.387,0.125,"Trig","i"],[0.8659,0.13,"Ut","o"],[0.1303,0.89,"A CV","i"],[0.3218,0.81,"D CV","i"],[0.6667,0.81,"S CV","i"],[0.8659,0.8917,"R CV","i"]],"magneto":[[0.0422,0.1283,"Left In","i"],[0.0361,0.2467,"Right In","i"],[0.0407,0.3733,"Left Out","o"],[0.0407,0.495,"Right Out","o"],[0.0407,0.6167,"Send","o"],[0.0407,0.74,"Return","i"],[0.0407,0.8617,"Clk In","i"],[0.1566,0.8583,"Rec Gate","i"],[0.256,0.86,"Shift","i"],[0.3524,0.86,"∞","i"],[0.4488,0.86,"Reverse","i"],[0.5467,0.8583,"Play","i"],[0.6446,0.86,"Pause","i"],[0.741,0.86,"Tap","i"],[0.8389,0.8617,"Spring","i"],[0.9563,0.1267,"Speed CV","i"],[0.9563,0.2517,"Wet CV","i"],[0.9518,0.3733,"Repeats CV","i"],[0.9548,0.495,"Clk 1 Out","o"],[0.9608,0.6133,"Clk 2 Out","o"],[0.9548,0.7383,"Clk 3 Out","o"],[0.9548,0.8617,"Clk 4 Out","o"]],"fourplay":[[0.1193,0.2033,"CV 1","i"],[0.1193,0.3733,"CV 2","i"],[0.1193,0.54,"CV 3","i"],[0.1193,0.7083,"CV 4","i"],[0.1754,0.8,"In 1","i"],[0.3895,0.8017,"In 2","i"],[0.607,0.8017,"In 3","i"],[0.8211,0.8017,"In 4","i"],[0.1754,0.885,"Out 1","o"],[0.3895,0.885,"Out 2","o"],[0.607,0.885,"Out 3","o"],[0.8211,0.885,"4 / Mix","o"]],"b2600vco":[[0.6553,0.3183,"Tri","o"],[0.8105,0.3183,"Saw","o"],[0.6526,0.4167,"Sine","o"],[0.8132,0.4183,"Pulse","o"],[0.1816,0.875,"Kybd CV","i"],[0.3395,0.875,"FM1 CV","i"],[0.4974,0.8767,"FM2 CV","i"],[0.6553,0.875,"FM3 CV","i"],[0.8105,0.875,"PWM CV","i"]],"midi1u":[[0.1085,0.3368,"Pitch","o"],[0.2874,0.3632,"Mod","o"],[0.4897,0.3316,"Gate","o"],[0.7478,0.3368,"Clk","o"],[0.1056,0.6474,"Vel","o"],[0.2991,0.6421,"CC","o"],[0.4927,0.6474,"Trig","o"],[0.7478,0.6368,"Rst","o"]],"stereo1u":[[0.159,0.3263,"L","i"],[0.1692,0.6368,"R","i"]],"es9":[[0.1211,0.1433,"Ut 1","o"],[0.1211,0.245,"Ut 2","o"],[0.1211,0.3483,"Ut 3","o"],[0.1211,0.4517,"Ut 4","o"],[0.1263,0.5383,"Ut 5","o"],[0.1211,0.6567,"Ut 6","o"],[0.1184,0.7583,"Ut 7","o"],[0.1237,0.86,"Ut 8","o"],[0.3342,0.145,"Inn 1","i"],[0.3447,0.245,"Inn 2","i"],[0.3474,0.3467,"Inn 3","i"],[0.3421,0.45,"Inn 4","i"],[0.3447,0.5517,"Inn 5","i"],[0.3447,0.655,"Inn 6","i"],[0.3553,0.755,"Inn 7","i"],[0.3447,0.8583,"Inn 8","i"],[0.5684,0.3483,"Inn 9","i"],[0.5684,0.45,"Inn 10","i"],[0.5684,0.5533,"Inn 11","i"],[0.5684,0.655,"Inn 12","i"],[0.5658,0.7583,"Inn 13","i"],[0.5658,0.86,"Inn 14","i"]]};
 const COLS=['#e5484d','#f5a524','#ffd43b','#30a46c','#0091ff','#8e4ec6','#f76b15','#e2e0da'];
 
 /* geometri */
@@ -105,16 +107,43 @@ function layout(){
 }
 
 /* tilstand */
-let S; try{S=JSON.parse(localStorage.getItem('kjott-patchbrett-v1'))}catch(e){}
-if(!S||!S.list){S={cur:'Patch 1',list:{'Patch 1':[]},col:0};
-  try{const old=JSON.parse(localStorage.getItem('kjott-patch-v1'));if(old&&old.list){for(const [n,L] of Object.entries(old.list))S.list[n]=L.map(c=>({a:c.a,b:c.b,c:COLS.indexOf(c.c)>=0?c.c:COLS[0]}));S.cur=old.cur}}catch(e){}}
-const save=()=>{try{localStorage.setItem('kjott-patchbrett-v1',JSON.stringify(S))}catch(e){}};
-const cur=()=>S.list[S.cur]||(S.list[S.cur]=[]);
+let S; try{S=JSON.parse(localStorage.getItem('kjott-patchbrett-v2'))}catch(e){}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+if(!S||!S.P){S={P:{},col:0};let old=null;
+  try{old=JSON.parse(localStorage.getItem('kjott-patchbrett-v1'))||JSON.parse(localStorage.getItem('kjott-patch-v1'))}catch(e){}
+  if(old&&old.list)for(const [n,L] of Object.entries(old.list)){const id=nid();S.P[id]={name:n,cables:L.map(c=>({a:c.a,b:c.b,c:COLS.indexOf(c.c)>=0?c.c:COLS[0]})),upd:Date.now()};if(n===old.cur)S.cur=id}
+  if(!Object.keys(S.P).length){const id=nid();S.P[id]={name:'Patch 1',cables:[],upd:Date.now()}}
+  if(!S.P[S.cur])S.cur=Object.keys(S.P)[0];}
+const P=()=>S.P[S.cur]||(S.P[S.cur]={name:'Patch 1',cables:[],upd:Date.now()});
+const cur=()=>P().cables;
+const pname=()=>P().name;
+const save=()=>{try{localStorage.setItem('kjott-patchbrett-v2',JSON.stringify(S))}catch(e){}};
+const touch=(id=S.cur)=>{if(S.P[id]){S.P[id].upd=Date.now();save();push(id)}};
+/* nettlagring: følger kontoen mellom mobil og Mac */
+let DB=null,BASE=null;const pt_=new Map();
+function push(id){if(!DB)return;clearTimeout(pt_.get(id));pt_.set(id,setTimeout(()=>{const p=S.P[id];
+  (p?DB.doc(BASE+'/'+id).set({name:p.name,cables:p.cables,upd:p.upd}):DB.doc(BASE+'/'+id).delete()).then(()=>{if(p){p.synced=1;save()}cloud(1)}).catch(()=>cloud(0))},500))}
+function cloud(ok){const e=document.getElementById('cloud');if(!e)return;e.hidden=false;e.style.opacity=ok?1:.35;e.title=ok?'Lagret på kontoen din':'Ikke lagret på nett ennå'}
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;
+  DB=db;BASE='data/users/'+id+'/patches';cloud(0);
+  db.collection(BASE).onSnapshot(q=>{let ch=0;const seen=new Set();
+    for(const d of q.docs){const r=d.data();seen.add(d.id);const l=S.P[d.id];
+      if(!l||(r.upd||0)>(l.upd||0)){S.P[d.id]={name:r.name,cables:JSON.parse(JSON.stringify(r.cables||[])),upd:r.upd||0,synced:1};ch=1}}
+    if(!(q.metadata&&q.metadata.fromCache)){
+      for(const [k,l] of Object.entries(S.P)){if(!seen.has(k)){if(l.synced){delete S.P[k];ch=1}else push(k)}}
+      if(!Object.keys(S.P).length){const k=nid();S.P[k]={name:'Patch 1',cables:[],upd:Date.now()};push(k)}
+      cloud(1)}
+    if(!S.P[S.cur])S.cur=Object.keys(S.P)[0];
+    if(ch){save();psel();if(!pend)draw()}},()=>cloud(0));
+}catch(e){}})();
 let pend=null, sel=-1, zoom=1;
 
 /* tegning */
 const svg=document.getElementById('board'), NS='http://www.w3.org/2000/svg';
-const pt=e=>{const p=POS[e.m];return p?[p.x+e.x*p.w,p.y+e.y*p.h]:null};
+const jk=e=>{const L=JK[e.m];if(!L)return null;if(e.j==null){let b=0,bd=9;L.forEach((q,i)=>{const d=Math.hypot(q[0]-e.x,(q[1]-e.y)*2);if(d<bd){bd=d;b=i}});e.j=b}return L[e.j]};
+const pt=e=>{const p=POS[e.m],q=jk(e);return p&&q?[p.x+q[0]*p.w,p.y+q[1]*p.h]:null};
+const used=()=>{const u={};for(const c of cur()){u[c.a.m+'.'+c.a.j]=(u[c.a.m+'.'+c.a.j]||0)+1;u[c.b.m+'.'+c.b.j]=(u[c.b.m+'.'+c.b.j]||0)+1}return u};
+function nearJack(k,qx,qy){const p=POS[k],L=JK[k]||[];let b=-1,bd=1e9;L.forEach((q,i)=>{const d=Math.hypot(p.x+q[0]*p.w-qx,p.y+q[1]*p.h-qy);if(d<bd){bd=d;b=i}});return bd<34/Math.max(1,zoom**.5)?b:-1}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f)));return `rgb(${m(r)},${m(g)},${m(b)})`}
 function curve(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);const sag=Math.min(180,26+d*.42);
   return `M${a[0]},${a[1]} C${a[0]+(b[0]-a[0])*.12},${a[1]+sag} ${b[0]-(b[0]-a[0])*.12},${b[1]+sag} ${b[0]},${b[1]}`}
@@ -151,6 +180,7 @@ function draw(){
       ${sel===i?`<path d="${d}" stroke="#fff" stroke-width="12" fill="none" opacity=".18" stroke-linecap="round"/>`:''}</g>`;
     pl+=`<g opacity="${dim?.45:1}">${plug(a,c.c)}${plug(b,c.c)}</g>`;});
   o+=sh+cb+pl;
+  if(pend){const u=used(),pt0=jk(pend)[3];for(const k in POS)(JK[k]||[]).forEach((q,i)=>{if(k===pend.m&&i===pend.j)return;const t=q[3];const ok=(pt0==='x'||t==='x'||t!==pt0)&&!(t==='i'&&u[k+'.'+i]);if(!ok)return;const P=POS[k];o+=`<circle cx="${P.x+q[0]*P.w}" cy="${P.y+q[1]*P.h}" r="12" fill="none" stroke="${COLS[S.col]}" stroke-width="2.4" opacity=".85"/>`});}
   if(pend){const p=pt(pend);o+=`<circle class="pend" cx="${p[0]}" cy="${p[1]}" r="11" fill="none" stroke="${COLS[S.col]}" stroke-width="3"/>${plug(p,COLS[S.col])}`}
   svg.setAttribute('viewBox',`-14 -14 ${W+28} ${H+40}`);
   svg.innerHTML=o; size();
@@ -161,42 +191,50 @@ function size(){const avail=Math.max(280,innerWidth-20);const fit=Math.min(avail
 
 /* UI */
 function sws(){document.getElementById('sws').innerHTML=COLS.map((c,i)=>`<button class="sw${i===S.col?' on':''}" style="background:${c}" data-c="${i}" aria-label="Kabelfarge ${i+1}"></button>`).join('')}
-function psel(){const s=document.getElementById('psel');s.innerHTML=Object.keys(S.list).map(n=>`<option${n===S.cur?' selected':''}>${esc(n)}</option>`).join('')}
+function psel(){const s=document.getElementById('psel');s.innerHTML=Object.entries(S.P).sort((a,b)=>a[1].name.localeCompare(b[1].name,'no',{numeric:true})).map(([k,p])=>`<option value="${esc(k)}"${k===S.cur?' selected':''}>${esc(p.name)}</option>`).join('')}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)}
 function sheet(html){document.getElementById('sbody').innerHTML=html;document.getElementById('sheet').classList.add('open');document.getElementById('scrim').classList.add('on')}
 function shut(){document.getElementById('sheet').classList.remove('open');document.getElementById('scrim').classList.remove('on');if(sel>=0){sel=-1;draw()}}
-const nm=e=>M[e.m]?M[e.m][2]:e.m;
+const nm=e=>(M[e.m]?M[e.m][2]:e.m)+(jk(e)?' '+jk(e)[2]:'');
 
 svg.addEventListener('click',e=>{
+  const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  let k=null;for(const kk in POS){const P=POS[kk];if(q.x>=P.x&&q.x<=P.x+P.w&&q.y>=P.y&&q.y<=P.y+P.h){k=kk;break}}
+  const jj=k?nearJack(k,q.x,q.y):-1;
   const cg=e.target.closest('.cable');
-  if(cg&&!pend){sel=+cg.dataset.i;draw();const c=cur()[sel];
+  if(cg&&!pend&&jj<0){sel=+cg.dataset.i;draw();const c=cur()[sel];
     sheet(`<h2>Kabel</h2><div class="row"><span class="dot" style="background:${c.c}"></span><div class="t">${esc(nm(c.a))} → ${esc(nm(c.b))}</div></div>
-      <div class="acts" style="margin-top:4px">${COLS.map((k,i)=>`<button class="sw${k===c.c?' on':''}" style="background:${k}" data-recol="${i}" aria-label="Farge ${i+1}"></button>`).join('')}</div>
+      <div class="acts" style="margin-top:4px">${COLS.map((kc,i)=>`<button class="sw${kc===c.c?' on':''}" style="background:${kc}" data-recol="${i}" aria-label="Farge ${i+1}"></button>`).join('')}</div>
       <div class="acts"><button class="btn red" data-rm>Fjern kabelen</button><button class="btn" data-close>Ferdig</button></div>`);return}
-  const im=e.target.closest('image[data-m]'); if(!im){ if(pend){pend=null;draw()} return}
-  const k=im.dataset.m,p=POS[k],m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
-  const ep={m:k,x:+((q.x-p.x)/p.w).toFixed(4),y:+((q.y-p.y)/p.h).toFixed(4)};
-  if(!pend){pend=ep;draw();return}
-  if(pend.m===ep.m&&Math.abs(pend.x-ep.x)*p.w<8&&Math.abs(pend.y-ep.y)*p.h<8){pend=null;draw();return}
-  cur().push({a:pend,b:ep,c:COLS[S.col]});pend=null;S.col=(S.col+1)%COLS.length;save();sws();draw();
+  if(!k){ if(pend){pend=null;draw()} return}
+  const j=nearJack(k,q.x,q.y); if(j<0){toast('Trykk på en kontakt');return}
+  const ep={m:k,j}, t=JK[k][j][3], u=used();
+  if(!pend){ if(t==='i'&&u[k+'.'+j]){toast('Inngangen er allerede i bruk');return} pend=ep;draw();toast(M[k][2]+' · '+JK[k][j][2]);return}
+  if(pend.m===k&&pend.j===j){pend=null;draw();return}
+  const t0=JK[pend.m][pend.j][3];
+  if(t0!=='x'&&t!=='x'&&t0===t){toast(t==='o'?'Ut til ut går ikke: velg en inngang':'Inn til inn går ikke: velg en utgang');return}
+  if(t==='i'&&u[k+'.'+j]){toast('Inngangen er allerede i bruk');return}
+  let a=pend,b=ep; if(t0==='i'||t==='o'){a=ep;b=pend}
+  cur().push({a,b,c:COLS[S.col]});pend=null;S.col=(S.col+1)%COLS.length;touch();sws();draw();
   if(navigator.vibrate)navigator.vibrate(8);
 });
 document.getElementById('sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.col=+b.dataset.c;save();sws();if(pend)draw()};
-document.getElementById('undo').onclick=()=>{if(pend){pend=null;draw();return}const L=cur();if(!L.length)return;L.pop();save();draw();toast('Siste kabel fjernet')};
+document.getElementById('undo').onclick=()=>{if(pend){pend=null;draw();return}const L=cur();if(!L.length)return;L.pop();touch();draw();toast('Siste kabel fjernet')};
 document.getElementById('list').onclick=()=>{const L=cur();
-  sheet(`<h2>${esc(S.cur)} · ${L.length} kabler</h2>`+(L.length?L.map((c,i)=>`<div class="row"><span class="dot" style="background:${c.c}"></span><div class="t">${esc(nm(c.a))} → ${esc(nm(c.b))}</div><button class="btn" data-del="${i}" aria-label="Fjern">✕</button></div>`).join(''):'<p style="color:var(--mut)">Trykk på en kontakt, så på en annen.</p>'));};
+  sheet(`<h2>${esc(pname())} · ${L.length} kabler</h2>`+(L.length?L.map((c,i)=>`<div class="row"><span class="dot" style="background:${c.c}"></span><div class="t">${esc(nm(c.a))} → ${esc(nm(c.b))}</div><button class="btn" data-del="${i}" aria-label="Fjern">✕</button></div>`).join(''):'<p style="color:var(--mut)">Trykk på en kontakt, så på en annen.</p>'));};
 document.getElementById('sheet').onclick=e=>{const t=e.target;
   if(t.closest('[data-close]'))return shut();
-  if(t.closest('[data-rm]')){cur().splice(sel,1);sel=-1;save();shut();draw();return}
-  const rc=t.closest('[data-recol]');if(rc){cur()[sel].c=COLS[+rc.dataset.recol];save();draw();shut();return}
-  const d=t.closest('[data-del]');if(d){cur().splice(+d.dataset.del,1);save();draw();document.getElementById('list').click();return}
+  if(t.closest('[data-rm]')){cur().splice(sel,1);sel=-1;touch();shut();draw();return}
+  const rc=t.closest('[data-recol]');if(rc){cur()[sel].c=COLS[+rc.dataset.recol];touch();draw();shut();return}
+  const d=t.closest('[data-del]');if(d){cur().splice(+d.dataset.del,1);touch();draw();document.getElementById('list').click();return}
   const a=t.closest('[data-pa]');if(!a)return;const act=a.dataset.pa;
-  if(act==='new'){let n=1;while(S.list['Patch '+n])n++;S.cur='Patch '+n;S.list[S.cur]=[];}
-  if(act==='dup'){let n=S.cur+' kopi';while(S.list[n])n+=' ';S.list[n]=JSON.parse(JSON.stringify(cur()));S.cur=n;}
-  if(act==='ren'){const n=(prompt('Navn på patchen',S.cur)||'').trim();if(n&&!S.list[n]){S.list[n]=S.list[S.cur];delete S.list[S.cur];S.cur=n}}
-  if(act==='clr'&&confirm('Fjerne alle kabler i «'+S.cur+'»?'))S.list[S.cur]=[];
-  if(act==='del'&&confirm('Slette «'+S.cur+'»?')){delete S.list[S.cur];S.cur=Object.keys(S.list)[0]||'Patch 1';cur();}
+  const names=new Set(Object.values(S.P).map(p=>p.name));
+  if(act==='new'){let n=1;while(names.has('Patch '+n))n++;const k=nid();S.P[k]={name:'Patch '+n,cables:[],upd:0};S.cur=k;touch(k);}
+  if(act==='dup'){let n=pname()+' kopi',i=2;while(names.has(n))n=pname()+' kopi '+(i++);const k=nid();S.P[k]={name:n,cables:JSON.parse(JSON.stringify(cur())),upd:0};S.cur=k;touch(k);}
+  if(act==='ren'){const n=(prompt('Navn på patchen',pname())||'').trim();if(n&&!names.has(n)){P().name=n;touch()}}
+  if(act==='clr'&&confirm('Fjerne alle kabler i «'+pname()+'»?')){P().cables=[];touch()}
+  if(act==='del'&&confirm('Slette «'+pname()+'»?')){const k=S.cur;delete S.P[k];push(k);S.cur=Object.keys(S.P)[0];if(!S.cur){S.cur=nid();P();touch()}}
   save();psel();shut();draw();};
 document.getElementById('scrim').onclick=shut;
 document.getElementById('pmenu').onclick=()=>sheet(`<h2>Patch</h2><div class="acts" style="margin-top:0"><button class="btn" data-pa="new">Ny patch</button><button class="btn" data-pa="dup">Lag kopi</button><button class="btn" data-pa="ren">Gi nytt navn</button><button class="btn" data-pa="clr">Fjern alle kabler</button><button class="btn red" data-pa="del">Slett patchen</button></div>`);
