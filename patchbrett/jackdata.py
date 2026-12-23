@@ -47,3 +47,31 @@ for k,J in out.items():
     for x,y,n,t in J:
         col={'i':(80,200,80),'o':(40,40,240),'x':(200,200,0)}[t];cv2.circle(v,(int(x*W*sc),int(y*H*sc)),9,col,3)
     cv2.imwrite('jk/v_'+k+'.png',v)
+# signaltyper, samme rekkefølge som S. A lyd, P tonehøyde (V/Oct), C CV/modulasjon, G gate/trigger/klokke, F FM-inngang, S sync, U tar alt
+K={
+'plaits':'C C F C C G C P A A',
+'maths':'CGP G CGP CGP G CGP C C G C C G C C C C C G C C C G',
+'metro':'C G P G C G G G',
+'elements':'P F G C A A A A C C C C C C C C C C',
+'marbles':'C C G C C C C C G G G G C PC PC PC',
+'pam':'G G C '+' '.join(['GC']*8),
+'steppy':'G G G G G G',
+'scales':'P G P P G C',
+'a199':'A A A A',
+'ona':'F P S C U U A A AC AC AC AC',
+'doepferadsr':'G G C C C',
+'filter8':'P F F C A G A A A A A A A A A G',
+'zadar':'G G G G C C C C C C C C',
+'befacoadsr':'G G C C C C C',
+'magneto':'A A A A A A G G G G G G G G G C C C G G G G',
+'fourplay':'C C C C U U U U AC AC AC AC',
+'b2600vco':'A A A A P F F F C',
+'midi1u':'P C G G C C G G',
+'stereo1u':'A A',
+'es9':' '.join(['ACGP']*8)+' '+' '.join(['U']*14),
+}
+for k,ks in K.items():
+    ks=ks.split();assert len(ks)==len(out[k]),(k,len(ks),len(out[k]))
+    for j,t in zip(out[k],ks): j.append(t)
+json.dump(out,open('jk/jacks.json','w'),ensure_ascii=False,separators=(',',':'))
+print('typer ok')

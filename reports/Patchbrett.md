@@ -22,6 +22,21 @@ Egen app: https://claude.ai/artifact/4GUimVzYJcN6fWDGbnSBcU (kildekode i `patchb
 - Patchene lagres på kontoen din og følger deg mellom mobil og Mac. Skyen øverst lyser når de er lagret. De ligger i en privat del av databasen som verken eiere eller redaktører kan lese.
 - Usikre navn: Maths' nederste rad (EOR, unity, OR, EOC) og ONAs midtre rad er gjettet ut fra panelet. ES-9 står utenfor kassene og vises ikke.
 
+## Nytt i versjon 3: signallogikk
+Hver kontakt har en signaltype: lyd, tonehøyde (V/Oct), CV, gate/trigger, FM, sync, eller «tar alt» (ES-9, Four Play). Typene står i `jackdata.py`.
+
+| Ut \ Inn | Lyd | V/Oct | CV | Gate | FM | Sync |
+|---|---|---|---|---|---|---|
+| Lyd | lyser | stopp | uvanlig | stopp | lyser | lyser |
+| V/Oct | stopp | lyser | uvanlig | stopp | uvanlig | stopp |
+| CV | stopp | uvanlig | lyser | stopp | lyser | stopp |
+| Gate | stopp | stopp | stopp | lyser | stopp | uvanlig |
+
+- **Lyser:** kontakten lyser når du har valgt den første enden.
+- **Uvanlig:** koblingen går an, og appen sier at den er uvanlig.
+- **Stopp:** appen nekter og forklarer hvorfor, for eksempel «En gate inn i en lydinngang gir bare et klikk» eller «Gå via en envelope».
+- Utganger som kan være flere ting, telles med alle typene sine: Pamela's (gate eller CV), Marbles X (V/Oct og CV), ONA (lyd eller LFO) og Four Play (det som går inn).
+
 ## Tanker videre
 1. ~~**Kjente kontakter.**~~ Gjort i versjon 2.
    Opprinnelig: Legg inn hvor hver kontakt sitter og hva den heter (inn/ut) for hver modul. Kablene fester seg da til riktig kontakt, lista kan si «Plaits OUT → Magneto IN L», og ut kan ikke kobles til ut.
