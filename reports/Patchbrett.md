@@ -35,7 +35,7 @@ Hver kontakt har en signaltype: lyd, tonehøyde (V/Oct), CV, gate/trigger, FM, s
 - **Lyser:** kontakten lyser når du har valgt den første enden.
 - **Uvanlig:** koblingen går an, og appen sier at den er uvanlig.
 - **Stopp:** appen nekter og forklarer hvorfor, for eksempel «En gate inn i en lydinngang gir bare et klikk» eller «Gå via en envelope».
-- Utganger som kan være flere ting, telles med alle typene sine: Pamela's (gate eller CV), Marbles X (V/Oct og CV), ONA (lyd eller LFO) og Four Play (det som går inn).
+- Utganger som kan være flere ting, telles med alle typene sine: Pamela's (gate eller CV), Marbles X (V/Oct og CV), ONA (lyd eller LFO; midtraden er to komplekse og to sub-utganger, rettet etter ModularGrid) og Four Play (det som går inn).
 
 ## Tanker videre
 1. ~~**Kjente kontakter.**~~ Gjort i versjon 2.
