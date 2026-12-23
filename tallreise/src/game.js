@@ -57,7 +57,19 @@ const ALLFOOD=['notte','jordbaer','eple','sopp','blabaer','kirsebaer','honning',
 const HATS_ALL=()=>Object.keys(A.HATS||{nisselue:1,krone:1,caps:1,blomst:1,pirat:1,trollmann:1,romhjelm:1,cowboy:1});
 
 /* fact candidate lists per spec */
+function plusSp(sp){
+  if(!(S&&S.opt&&S.opt.plus))return sp;
+  const t=sp[0];
+  if(t==='sub')return ['add',sp[1],sp[2],sp[3]];
+  if(t==='subT')return ['line',10,16,1,3,'+'];
+  if(t==='subX')return ['bro',5,9,4,9];
+  if(t==='ten')return ['fill',10,1,9];
+  if(t==='line'&&sp[5]==='-')return ['line',Math.max(3,sp[1]-6),Math.min(16,sp[2]-3),sp[3],sp[4],'+'];
+  if(t==='tens'&&sp[1]==='-')return ['tens','+'];
+  return sp;
+}
 function facts(sp){
+  sp=plusSp(sp);
   const t=sp[0],r=[];
   const P=(a,b,op,fmt,x)=>r.push(Object.assign({a:a,b:b,op:op,fmt:fmt},x||{}));
   if(t==='add'){const [_,lo,hi,m]=sp;for(let a=m;a<=10;a++)for(let b=m;b<=10;b++)if(a+b>=lo&&a+b<=hi)P(a,b,'+','add')}
@@ -83,16 +95,16 @@ function facts(sp){
 /* ---------- state ---------- */
 const KEY='tiko-tallreise-v2';
 let MEM=null;
-function blank(){return {v:2,lv:{},unl:0,free:0,placed:false,eng:[],hats:[],hat:null,facts:{},rep:{},hist:{},seen:{},days:0,lastDay:0,newFlower:false,gifts:0,done:0,opt:{sfx:true,music:true,voice:true,trip:3},sess:{n:0,t:0}}}
+function blank(){return {v:2,lv:{},unl:0,free:0,placed:false,eng:[],hats:[],hat:null,facts:{},rep:{},hist:{},seen:{},days:0,lastDay:0,newFlower:false,gifts:0,done:0,opt:{sfx:true,music:true,voice:true,trip:3,plus:true,vname:''},sess:{n:0,t:0}}}
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){d=MEM}const b=blank();if(!d||d.v!==2)return b;const o=Object.assign(b,d);o.opt=Object.assign(blank().opt,d.opt||{});o.sess=Object.assign({n:0,t:0},d.sess||{});return o}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){MEM=JSON.parse(JSON.stringify(S))}}
 let S=load();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 /* ---------- speech ---------- */
-const TTS='speechSynthesis' in window;
+const TTS='speechSynthesis' in window;let VOS=[];
 let VO=null,spkT=0;
-function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];const nb=vs.filter(v=>/^(nb|no|nn)/i.test(v.lang));VO=nb.find(v=>/premium|enhanced|forbedret/i.test(v.name))||nb.find(v=>/nora/i.test(v.name))||nb[0]||null}catch(e){}}
+function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];const nb=vs.filter(v=>/^(nb|no|nn)/i.test(v.lang));VOS=nb;const ch=S&&S.opt&&S.opt.vname&&nb.find(v=>v.name===S.opt.vname);VO=ch||nb.find(v=>/premium|enhanced|forbedret/i.test(v.name))||nb.find(v=>/nora/i.test(v.name))||nb[0]||null}catch(e){}}
 if(TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}let n=0;const iv=setInterval(()=>{pickVoice();if(VO||++n>12)clearInterval(iv)},250)}
 function say(t,queue){
   if(!TTS||!S.opt.voice||!t)return;
@@ -732,7 +744,7 @@ function renderPar(){
   for(let a=1;a<=10;a++){grid+=`<div><b>${a}</b></div>`;for(let b=1;b<=10;b++){const s=S.facts[a+'+'+b];const c=!s?'#F1F4F8':s.b>=3?'#2FBF71':s.b>=1?'#BDEBCF':'#FFD8D2';grid+=`<div style="background:${c}" title="${a}+${b}">${s?a+b:''}</div>`}}
   grid+='</div>';
   p.innerHTML=`<h3>Foreldrehjørnet</h3>
-  ${tg('sfx',o.sfx,'Lydeffekter')}${tg('music',o.music,'Musikk')}${tg('voice',o.voice,'Opplesing (norsk stemme)')}
+  ${tg('sfx',o.sfx,'Lydeffekter')}${tg('music',o.music,'Musikk')}${tg('voice',o.voice,'Opplesing (norsk stemme)')}${tg('plus',o.plus,'Bare pluss (ingen minus)')}${VOS.length>1?`<div class="row"><span>Stemme</span><div class="seg">${VOS.map((v,ix)=>`<button class="${VO===v?'on':''}" data-vi="${ix}">${v.name.replace(/\s*\(.*?\)/,'')}${/enhanced|forbedret|premium/i.test(v.name)?' ★':''}</button>`).join('')}</div></div>`:''}
   <div class="row"><span>Lengde på en tur (brett før Tiko blir trøtt)</span><div class="seg">${[2,3,4,0].map(v=>`<button data-trip="${v}" class="${o.trip===v?'on':''}">${v||'∞'}</button>`).join('')}</div></div>
   <div class="row"><span>Åpne øyer (hopp over det barnet kan)</span><div class="seg">${ISF.map((x,i)=>`<button data-isl="${i}" class="${S.unl===i?'on':''}">${i+1}</button>`).join('')}</div></div>
   <h4>Hva kan barnet?</h4>
@@ -746,6 +758,7 @@ function renderPar(){
 }
 function parTap(e){
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.vi!=null){const v=VOS[+b.dataset.vi];if(v){S.opt.vname=v.name;VO=v;save();say('Hei! Jeg er Tiko. Fem pluss tre er åtte.')}return renderPar()}
   if(b.dataset.o){const k=b.dataset.o;S.opt[k]=!S.opt[k];if(k==='voice'&&!S.opt.voice)hush();try{SN.set&&SN.set({sfx:S.opt.sfx,music:S.opt.music})}catch(e){}if(k==='music')music(S.opt.music?'menu':null);save();return renderPar()}
   if(b.dataset.trip!=null){S.opt.trip=+b.dataset.trip;save();return renderPar()}
   if(b.dataset.isl!=null){const i=+b.dataset.isl;S.unl=Math.max(S.unl,i);S.free=Math.max(S.free,i);S.placed=true;save();return renderPar()}
