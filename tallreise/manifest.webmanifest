@@ -1,0 +1,13 @@
+{
+  "name": "Tikos tallreise",
+  "short_name": "Tallreise",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#BDE8FF",
+  "theme_color": "#BDE8FF",
+  "icons": [
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

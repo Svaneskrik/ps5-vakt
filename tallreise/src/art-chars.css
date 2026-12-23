@@ -1,0 +1,114 @@
+/* Tikos tallreise – character states (iPadOS 15 safe: transform/opacity only) */
+.ch { overflow: visible; display: block; }
+.ch .c-all, .ch .c-head, .ch .c-tail, .ch .c-ear, .ch .c-wing, .ch .c-pupil, .ch .c-bee, .ch .c-spout, .ch .c-trunk { transform-box: view-box; }
+.ch .c-all { transform-origin: 100px 192px; animation: ch-breathe 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ch .c-lids { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: ch-blink 4s linear infinite; animation-delay: var(--d, 0s); }
+.ch .c-happy, .ch .c-sleep, .ch .c-open { opacity: 0; }
+.ch .c-pupil { transition: transform .25s ease-out; }
+.ch .c-tail { animation: ch-tail 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ch .c-tail.wag { animation: ch-wag .5s ease-in-out infinite; }
+.ch .c-ear { animation: ch-ear 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ch .c-wing { animation: ch-wing 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ch .c-bee { animation: ch-float 2.2s ease-in-out infinite; }
+.ch .c-spout { transform-origin: 84px 76px; animation: ch-spout 1.6s ease-in-out infinite; }
+
+@keyframes ch-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.025); } }
+@keyframes ch-breathe-full { 0%, 100% { transform: scale(1.08, 1); } 50% { transform: scale(1.09, 1.022); } }
+@keyframes ch-sleep { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 1.035); } }
+@keyframes ch-blink { 0%, 94% { opacity: 0; transform: scaleY(.3); } 95.5%, 97% { opacity: 1; transform: scaleY(1); } 98.5%, 100% { opacity: 0; transform: scaleY(.3); } }
+@keyframes ch-tail { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+@keyframes ch-wag { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@keyframes ch-ear { 0%, 88%, 100% { transform: rotate(0deg); } 92% { transform: rotate(-7deg); } 96% { transform: rotate(3deg); } }
+@keyframes ch-wing { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+@keyframes ch-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -5px); } }
+@keyframes ch-spout { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.06, 1.12); } }
+
+/* eating / anticipation */
+.ch.is-open .c-open, .chw.is-open .c-open { opacity: 1; }
+.ch.is-open .c-mouth, .chw.is-open .c-mouth { opacity: 0; }
+
+/* happy ^^ eyes */
+.ch.is-happy .c-happy, .chw.is-happy .c-happy { opacity: 1; }
+.ch.is-happy .c-eyes, .chw.is-happy .c-eyes,
+.ch.is-happy .c-lids, .chw.is-happy .c-lids { opacity: 0; animation: none; }
+
+/* chomp */
+.ch.is-chomp .c-all, .chw.is-chomp .c-all { animation: ch-chomp .45s ease-out 1; }
+.ch.is-chomp .c-open, .chw.is-chomp .c-open { animation: ch-chomp-open .45s linear 1; }
+.ch.is-chomp .c-mouth, .chw.is-chomp .c-mouth { animation: ch-chomp-shut .45s linear 1; }
+@keyframes ch-chomp { 0% { transform: scale(1, 1); } 25% { transform: scale(1.12, .88); } 60% { transform: scale(.94, 1.08); } 100% { transform: scale(1, 1); } }
+@keyframes ch-chomp-open { 0%, 15% { opacity: 1; } 16%, 38% { opacity: 0; } 39%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } }
+@keyframes ch-chomp-shut { 0%, 15% { opacity: 0; } 16%, 38% { opacity: 1; } 39%, 60% { opacity: 0; } 61%, 100% { opacity: 1; } }
+
+/* hop */
+.ch.is-hop .c-all, .chw.is-hop .c-all { animation: ch-hop .6s cubic-bezier(.3, .7, .4, 1) 1; }
+@keyframes ch-hop {
+  0% { transform: translate(0, 0) scale(1, 1); }
+  15% { transform: translate(0, 0) scale(1.1, .9); }
+  45% { transform: translate(0, -36px) scale(.94, 1.08); }
+  75% { transform: translate(0, 0) scale(1.1, .9); }
+  88% { transform: translate(0, 0) scale(.97, 1.03); }
+  100% { transform: translate(0, 0) scale(1, 1); }
+}
+
+/* gentle "hmm, no" */
+.ch.is-shake .c-head, .chw.is-shake .c-head { animation: ch-shake .5s ease-in-out 1; }
+@keyframes ch-shake { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-8deg); } 45% { transform: rotate(7deg); } 70% { transform: rotate(-4deg); } 88% { transform: rotate(2deg); } }
+
+/* level-complete dance (loop) */
+.ch.is-dance .c-all, .chw.is-dance .c-all { animation: ch-dance .9s ease-in-out infinite; }
+.ch.is-dance .c-head, .chw.is-dance .c-head { animation: ch-dance-head .9s ease-in-out infinite; }
+.ch.is-dance .c-happy, .chw.is-dance .c-happy { opacity: 1; }
+.ch.is-dance .c-eyes, .chw.is-dance .c-eyes, .ch.is-dance .c-lids, .chw.is-dance .c-lids { opacity: 0; animation: none; }
+@keyframes ch-dance {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
+  20% { transform: translate(-6px, -14px) rotate(-6deg) scale(.97, 1.04); }
+  45% { transform: translate(0, 0) rotate(0deg) scale(1.06, .94); }
+  70% { transform: translate(6px, -14px) rotate(6deg) scale(.97, 1.04); }
+  90% { transform: translate(0, 0) rotate(0deg) scale(1.05, .95); }
+}
+@keyframes ch-dance-head { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(6deg); } 75% { transform: rotate(-6deg); } }
+
+/* sleep */
+.ch.is-sleep .c-all, .chw.is-sleep .c-all { animation: ch-sleep 4.2s ease-in-out infinite; }
+.ch.is-sleep .c-head, .chw.is-sleep .c-head { transform: rotate(7deg); }
+.ch.is-sleep .c-sleep, .chw.is-sleep .c-sleep { opacity: 1; }
+.ch.is-sleep .c-eyes, .chw.is-sleep .c-eyes, .ch.is-sleep .c-lids, .chw.is-sleep .c-lids,
+.ch.is-sleep .c-happy, .chw.is-sleep .c-happy { opacity: 0; animation: none; }
+.ch.is-sleep .c-tail, .chw.is-sleep .c-tail, .ch.is-sleep .c-ear, .chw.is-sleep .c-ear, .ch.is-sleep .c-wing, .chw.is-sleep .c-wing { animation: none; }
+
+/* tickle giggle */
+.ch.is-tickle .c-all, .chw.is-tickle .c-all { animation: ch-tickle .7s ease-in-out 1; }
+.ch.is-tickle .c-happy, .chw.is-tickle .c-happy { opacity: 1; }
+.ch.is-tickle .c-eyes, .chw.is-tickle .c-eyes, .ch.is-tickle .c-lids, .chw.is-tickle .c-lids { opacity: 0; animation: none; }
+@keyframes ch-tickle {
+  0%, 100% { transform: rotate(0deg) scale(1, 1); }
+  12% { transform: rotate(-5deg) scale(1.06, .94); }
+  28% { transform: rotate(5deg) scale(.95, 1.05); }
+  44% { transform: rotate(-4deg) scale(1.05, .95); }
+  60% { transform: rotate(4deg) scale(.97, 1.03); }
+  78% { transform: rotate(-2deg) scale(1.02, .98); }
+}
+
+/* full belly */
+.ch.is-full .c-all, .chw.is-full .c-all { transform: scale(1.08, 1); animation: ch-breathe-full 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+/* look at something: --lx / --ly in svg units (unitless numbers, e.g. -4..4) */
+.ch.is-look .c-pupil, .chw.is-look .c-pupil { transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px)); }
+
+/* Tiko extras */
+.ch.is-think .c-pupil, .chw.is-think .c-pupil { transform: translate(-3px, -4px); }
+.ch.is-think .c-head, .chw.is-think .c-head { transform: rotate(-6deg); }
+.ch.is-talk .c-open, .chw.is-talk .c-open { animation: ch-talk-open .52s steps(1, end) infinite; }
+.ch.is-talk .c-mouth, .chw.is-talk .c-mouth { animation: ch-talk-shut .52s steps(1, end) infinite; }
+@keyframes ch-talk-open { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes ch-talk-shut { 0% { opacity: 0; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ch .c-all, .ch .c-lids, .ch .c-tail, .ch .c-ear, .ch .c-wing, .ch .c-bee, .ch .c-spout,
+  .ch.is-dance .c-all, .chw.is-dance .c-all, .ch.is-dance .c-head, .chw.is-dance .c-head,
+  .ch.is-sleep .c-all, .chw.is-sleep .c-all, .ch.is-full .c-all, .chw.is-full .c-all,
+  .ch.is-talk .c-open, .chw.is-talk .c-open, .ch.is-talk .c-mouth, .chw.is-talk .c-mouth { animation: none; }
+  .ch.is-full .c-all, .chw.is-full .c-all { transform: scale(1.08, 1); }
+  .ch .c-pupil { transition: none; }
+}
