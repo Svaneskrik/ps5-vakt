@@ -79,15 +79,6 @@
     }
 
     // ---------- Photoshop-hjelpere ----------
-    function penselNavn() {
-        var r = new ActionReference();
-        r.putProperty(c("Prpr"), c("PrsM"));
-        r.putEnumerated(c("capp"), c("Ordn"), c("Trgt"));
-        var liste = executeActionGet(r).getList(c("PrsM")).getObjectValue(0).getList(c("Nm  "));
-        var ut = [];
-        for (var i = 0; i < liste.count; i++) ut.push(liste.getString(i));
-        return ut;
-    }
     function velgPenselverktoy() {
         var r = new ActionReference();
         r.putClass(s2("paintbrushTool"));
@@ -151,15 +142,16 @@
         }
         return ut;
     }
-    function iPhotoshop(navn, finnes) {
-        var ut = [];
-        for (var i = 0; i < navn.length; i++) if (finnes[navn[i]]) ut.push(navn[i]);
-        return ut;
+    function finnesPensel(navn) {
+        try { velgPensel(navn); return true; } catch (e) { return false; }
     }
-    function somSett(liste) {
-        var o = {};
-        for (var i = 0; i < liste.length; i++) o[liste[i]] = true;
-        return o;
+    function finnesBlant(navn) {
+        var ut = [];
+        for (var i = 0; i < navn.length; i++) {
+            if (/^-+$|DIVIDER|^-+\s*(START|END)/i.test(navn[i])) continue;
+            if (finnesPensel(navn[i])) ut.push(navn[i]);
+        }
+        return ut;
     }
 
     // ---------- 1. \u00f8velsesfiler ----------
@@ -183,7 +175,9 @@
             NewDocumentMode.RGB, DocumentFill.WHITE);
         var steg = "start";
         try {
-            if (!o.malOverst) { steg = "legge inn mal"; leggInnMal(doc, o); }
+            // Place-kommandoen sluker et tomt lag som ligger \u00f8verst, s\u00e5 malen legges alltid inn f\u00f8rst.
+            steg = "legge inn mal"; leggInnMal(doc, o);
+            var mal = doc.activeLayer;
             // Husk lagene selv i stedet for \u00e5 sl\u00e5 opp p\u00e5 navn eller plass i listen.
             var lagRef = {}, overst = null;
             for (var i = 0; i < o.lag.length; i++) {
@@ -199,9 +193,10 @@
                 overst = l;
             }
             if (o.malOverst) {
-                steg = "legge inn mal \u00f8verst";
-                doc.activeLayer = overst;
-                leggInnMal(doc, o);
+                steg = "flytte malen \u00f8verst";
+                mal.allLocked = false;
+                mal.move(overst, ElementPlacement.PLACEBEFORE);
+                mal.allLocked = true;
             }
             steg = "velge laget " + o.aktiv;
             if (lagRef[o.aktiv]) doc.activeLayer = lagRef[o.aktiv];
@@ -243,19 +238,17 @@
             try {
                 var settNavn = abr.displayName.replace(/\.abr$/i, "");
                 var iFila = abrNavn(abr);
-                var for_ = penselNavn(), finnes = somSett(for_);
-                var funnet = iPhotoshop(iFila, finnes), hva = "fantes allerede i Photoshop";
+                if (!iFila.length) { linjer.push(kat.navn + ": " + settNavn + " \u2013 kunne ikke lese penselnavn i fila"); continue; }
+                // Photoshop 2027 lar oss ikke liste pensler, s\u00e5 vi tester om en pensel finnes ved \u00e5 velge den p\u00e5 navn.
+                velgPenselverktoy();
+                var funnet = finnesBlant(iFila), hva = "fantes allerede i Photoshop";
                 if (!funnet.length) {
                     // Settet er ikke importert: last det inn.
                     app.load(abr);
-                    var etter = penselNavn();
-                    funnet = iPhotoshop(iFila, somSett(etter));
-                    if (!funnet.length) {
-                        // Klarte ikke \u00e5 lese navnene i fila: bruk de nye navnene i Photoshop.
-                        for (var j = 0; j < etter.length; j++) if (!finnes[etter[j]]) funnet.push(etter[j]);
-                    }
+                    funnet = finnesBlant(iFila);
                     hva = "importert n\u00e5";
                 }
+                if (!funnet.length) { linjer.push(kat.navn + ": " + settNavn + " \u2013 fant ingen pensler i Photoshop etter import"); continue; }
                 opp[kat.id] = { sett: settNavn, pensler: funnet };
                 linjer.push(kat.navn + ": " + settNavn + " \u2013 " + hva + " (" + funnet.length + " pensler)");
             } catch (e) {
