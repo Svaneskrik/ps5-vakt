@@ -241,3 +241,15 @@ Nytt punkt på «Sjekk i studio»:
 1. Kjør én Terminal-linje på hver Mac. Den lister AU, VST3, VST og AAX, både i /Library og i ~/Library, til en fil på skrivebordet. Den endrer ingenting.
 2. Legg listene i Dropbox: Studio kjøtt/plugins.
 3. Claude sammenligner listene og lager en nedlastingsliste for den nye Mac-en, med lenke og lisenstype.
+
+## Gjennomgang 23.12.2026: ny studio-Mac og nytt siden 13.12
+
+- **Mac Studio (M5 Max)** er nå fast i studio. Den gamle Mac-en er bare innom.
+- **Plugin-skannet av den gamle Mac-en** lå i Dropbox fra 14.12 (gammel-mac-plugins.txt). Manualen har fått siden «Ny studio-Mac». Den gir rekkefølgen: grunnmur, så butikk-appene, så miks/master, synther, resten, egne Noni-bygg og Claude/MCP. Hver plugin står under appen den trolig hentes fra.
+- **Skannet viser også:**
+  - autoBUS, smart:EQ 4, _dione og _prometheus er installert. De to Wes-pluginene finnes bare som AU.
+  - Ozone 10 har egne Impact-, Stabilizer- og Vintage EQ-plugins, så det er trolig Advanced.
+- **Ableton Live 12.4.17** (10.12.2026) retter at noen AU-plugins ikke startet. Det er lagt inn i sjekklista ved Wes-pluginene. Kilde: https://www.ableton.com/en/release-notes/live-12/
+- **Ableton MCP:** Du brukte uisato-forken (port 9879, slot 3). Den må flyttes til den nye Mac-en. Det finnes nyere MCP-er som lar Claude kjøre Python mot hele Live-objektmodellen (ableton-live-mcp på PyPI). De er ikke prøvd.
+- **Claude Code:** Remote Control kan starte økter på egen Mac fra mobilen. Det står i notatet fra 14.12 i Dropbox, med kilder på code.claude.com.
+- **Ingenting nytt fra SSL/sonible eller WesAudio** siden 13.12.
