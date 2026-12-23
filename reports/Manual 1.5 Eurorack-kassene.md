@@ -18,3 +18,8 @@
 - Hvilke moduler står hvor?
 - Hvilke moduler mangler i lista?
 - Hvilken ES-9-expander er det?
+
+## Rettet samme dag
+- Prophet-6 og Matriarch i reolen sto 180° feil vei i 3D, med tangentene mot veggen. De er snudd, og lagrede oppsett rettes automatisk.
+- 4U-kassa sto oppå Prophet-6. Den er flyttet opp på 7U-stabelen. Hvor den egentlig står, er ikke avklart.
+- Eurorack-tegningen vises også under Rommet, og når du trykker på Eurorack-filteret under Utstyr.
