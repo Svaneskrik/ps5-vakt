@@ -1,5 +1,5 @@
 // Pennskole for Photoshop. Ett skript med tre valg:
-//   1. Lag øvelsesfilene (trinn 2 og 3) i Dokumenter/Pennskole
+//   1. Lag øvelsesfilene (trinn 2, 3 og 4) i Dokumenter/Pennskole
 //   2. Importer startfem: fem True Grit-sett fra BIBLIOTEK-disken inn i Photoshop
 //   3. Åpne en øvelse med riktig pensel valgt
 // Kjør: Fil → Skript → Bla gjennom … og velg Pennskole.jsx. Mappen «ark» må ligge ved siden av.
@@ -24,7 +24,7 @@
         { id: "blyant", navn: "Blyant og tusj", sok: ["KolorMarc", "Dead-Subtle"] }
     ];
 
-    // lag: [navn, opasitet, blandingsmodus ("M" = Multiply), klippemaske]; pensel: startfem-id
+    // lag: [navn, opasitet, blandingsmodus ("M" = Multiply, "S" = Screen), klippemaske]; pensel: startfem-id
     var OVELSER = [
         { fil: "2-1-lerret.png", navn: "2-1 Første lerret og lag", lag: [["Skisse", 30], ["Strek"]], aktiv: "Skisse" },
         { fil: "2-2-pensel.png", navn: "2-2 Penselen og trykket", lag: [["Strek"]], aktiv: "Strek" },
@@ -41,7 +41,16 @@
         { fil: "3-5-tekstur.png", navn: "3-5 Tekstur og halvtone", pensel: "halvtone", malOverst: true,
           lag: [["Farge"], ["Halvtone", 100, "M", true], ["Tekstur", 50, "M"]], aktiv: "Farge" },
         { fil: "3-6-palett.png", navn: "3-6 Begrenset palett", pensel: "tekstur", malOverst: true,
-          lag: [["Farge"], ["Skygge", 100, "M", true], ["Papir", 40, "M"]], aktiv: "Farge" }
+          lag: [["Farge"], ["Skygge", 100, "M", true], ["Papir", 40, "M"]], aktiv: "Farge" },
+        { fil: "4-1-foto.png", navn: "4-1 Tegn over et foto", pensel: "blekk", lag: [["Strek"]], aktiv: "Strek" },
+        { fil: "4-2-formscene.png", navn: "4-2 Kule, kube og sylinder", pensel: "skygge", malOverst: true,
+          lag: [["Skisse", 30], ["Kastet skygge", 100, "M"], ["Form"], ["Skygge", 100, "M", true], ["Lys", 100, "S", true], ["Strek"]], aktiv: "Skisse" },
+        { fil: "4-3-fruktskal.png", navn: "4-3 Fruktskål", pensel: "blekk", malOverst: true,
+          lag: [["Skisse", 30], ["Farge"], ["Skygge", 100, "M", true], ["Strek"], ["Tekstur", 50, "M"]], aktiv: "Skisse" },
+        { fil: "4-4-plakat.png", navn: "4-4 Liten plakat", pensel: "halvtone", malOverst: true,
+          lag: [["Bakgrunnsfarge"], ["Halvtone", 100, "M"], ["Motiv"], ["Skygge", 100, "M", true], ["Papir", 40, "M"]], aktiv: "Bakgrunnsfarge" },
+        { fil: "4-5-eget.png", navn: "4-5 Eget motiv", pensel: "blekk", malOverst: true,
+          lag: [["Miniatyrer"], ["Skisse", 30], ["Farge"], ["Skygge", 100, "M", true], ["Strek"], ["Tekstur", 50, "M"]], aktiv: "Miniatyrer" }
     ];
 
     var c = function (s) { return charIDToTypeID(s); };
@@ -184,6 +193,7 @@
                 l.name = s[0];
                 if (s[1] && s[1] !== 100) l.opacity = s[1];
                 if (s[2] === "M") l.blendMode = BlendMode.MULTIPLY;
+                if (s[2] === "S") l.blendMode = BlendMode.SCREEN;
                 if (s[3]) l.grouped = true;
                 lagRef[s[0]] = l;
                 overst = l;
@@ -210,7 +220,7 @@
         if (!UT.exists) UT.create();
         var r = { laget: [], hoppet: [], feil: [] };
         for (var k = 0; k < OVELSER.length; k++) lagDokument(OVELSER[k], r);
-        var m = r.laget.length + " øvelsesfiler laget i Dokumenter/Pennskole.";
+        var m = r.laget.length + " nye øvelsesfiler laget i Dokumenter/Pennskole.";
         if (r.hoppet.length) m += "\n\nFantes fra før, ikke overskrevet: " + r.hoppet.length;
         if (r.feil.length) m += "\n\nFeil:\n" + r.feil.join("\n");
         alert(m);

@@ -175,7 +175,7 @@ const STAGES = [
   { id: 't2', name: 'Photoshop', time: '1–2 uker',
     intro: 'Bare det du trenger for å tegne. Ha Photoshop oppe ved siden av og kryss av mens du gjør hvert steg.',
     lessons: [
-      { id: 'ps-filer', kind: 'read', title: 'Hent øvelsesfilene', goal: 'Kjør skriptet som lager ferdige Photoshop-filer for trinn 2 og 3.' },
+      { id: 'ps-filer', kind: 'read', title: 'Hent øvelsesfilene', goal: 'Kjør skriptet som lager ferdige Photoshop-filer for trinn 2–4.' },
       { id: 'ps-tavle', kind: 'read', title: 'Sett opp tavla', goal: 'Wacom Center: kartlegging, trykk, ExpressKeys og Touch Ring.' },
       { id: 'ps-lerret', kind: 'read', title: 'Første lerret og lag', goal: 'Nytt dokument, lag, lagre.' },
       { id: 'ps-pensel', kind: 'read', title: 'Penselen og trykket', goal: 'Størrelse, opasitet, flyt og Pen Pressure.' },
@@ -218,7 +218,7 @@ const READ = {
     steps: [
       'Hent mappen <code>wacom/maler/photoshop</code> til Macen. Den inneholder <code>Pennskole.jsx</code> og mappen <code>ark</code>, og de må ligge sammen.',
       'I Photoshop: <b>Fil → Skript → Bla gjennom …</b> og velg <code>Pennskole.jsx</code>. En meny åpnes.',
-      'Trykk <b>«1. Lag øvelsesfilene»</b>. Skriptet lager 11 filer i <b>Dokumenter/Pennskole</b>. Filer som finnes fra før blir ikke overskrevet, så tegningene dine er trygge.',
+      'Trykk <b>«1. Lag øvelsesfilene»</b>. Skriptet lager 16 filer (trinn 2–4) i <b>Dokumenter/Pennskole</b>. Filer som finnes fra før blir ikke overskrevet, så tegningene dine er trygge.',
       'Hver fil har et låst lag «Mal» med oppgaven øverst på arket, og ferdige lag å tegne på (riktig opasitet, Multiply og klippemaske der det trengs).',
       'Heretter: kjør skriptet, velg øvelse og pensel under «Øv», og trykk <b>«Åpne øvelsen»</b>. Fila åpnes med penselen valgt.',
       'Vil du starte en øvelse helt på nytt: flytt den gamle fila ut av mappen og lag filene igjen.'
@@ -360,6 +360,7 @@ const READ = {
     ]
   },
   'p-foto': {
+    fil: '4-1 Tegn over et foto',
     steps: [
       'Ta et bilde av en kopp eller en frukt. Dra fotoet inn i et nytt A4-dokument.',
       'Sett fotolaget til 30 % opasitet og lås det.',
@@ -369,6 +370,7 @@ const READ = {
     ]
   },
   'p-former': {
+    fil: '4-2 Kule, kube og sylinder',
     steps: [
       'Tegn en sirkel og en kube med rett strek (klikk, hold <kbd>⇧</kbd>, klikk for rette linjer).',
       'Bestem lyset: øvre venstre. Marker lyseste punkt og skyggesiden.',
@@ -377,6 +379,7 @@ const READ = {
     ]
   },
   'p-frukt': {
+    fil: '4-3 Fruktskål',
     steps: [
       'Skisse på lav opasitet: skål og 3–4 frukter som overlapper.',
       'Ren strek på eget lag. Uregelmessige kurver er god trening for hånd-øye-koordinasjonen.',
@@ -384,6 +387,7 @@ const READ = {
     ]
   },
   'p-plakat': {
+    fil: '4-4 Liten plakat',
     steps: [
       'Format: A3 eller 50 × 70. Tre farger.',
       'Én figur fra et tidligere prosjekt som hovedmotiv.',
@@ -392,6 +396,7 @@ const READ = {
     ]
   },
   'p-eget': {
+    fil: '4-5 Eget motiv',
     steps: [
       'Velg et motiv du bryr deg om. Lag tre små skisser, og velg den beste.',
       'Gjennomfør: skisse, strek, farge, skygge, tekstur.',
@@ -399,13 +404,16 @@ const READ = {
     ]
   },
   'ai-vektor': {
+    fil: '5-1 Piksler og vektor', ai: true,
     steps: [
+      'Øvelsesfilene for Illustrator: kjør <code>Pennskole-Illustrator.jsx</code> (fra mappen <code>wacom/maler/illustrator</code>, sammen med mappen <code>ark</code>) via <b>Fil → Skript → Annen skriptfil …</b>. Fire filer havner i Dokumenter/Pennskole/Illustrator.',
       'Photoshop = piksler: perfekt for tekstur og maling, men blir uskarpt når det forstørres.',
       'Illustrator = vektor: kurver som kan skaleres uendelig, og som kan endres etterpå. Brukes til logoer, ikoner og rene former.',
       'Åpne Illustrator, lag et nytt A4-dokument og tegn en form med penselverktøyet. Bytt til direkte markering (<kbd>A</kbd>) og flytt et punkt.'
     ]
   },
   'ai-pensel': {
+    fil: '5-2 Pensler med trykk', ai: true,
     steps: [
       'Dobbeltklikk på <b>Paintbrush</b> (<kbd>B</kbd>) og sett Fidelity mot «Smooth» for rolige streker.',
       'For trykk: Vindu → Pensler, lag en ny <b>Calligraphic Brush</b> og sett Size til <b>Pressure</b> med en variasjon.',
@@ -414,13 +422,15 @@ const READ = {
     ]
   },
   'ai-tg': {
+    fil: '5-3 True Grit i Illustrator', ai: true,
     steps: [
-      'Sjekk hvilke sett i pakken som har Illustrator-filer (ofte .ai-penselbibliotek).',
-      'Vindu → Penselbiblioteker → Andre bibliotek, og åpne filen. Penslene vises i et eget panel.',
+      'Tre bibliotek er allerede lagt inn i Illustrator: TrueGrit Vector Brush Sampler (pensler), Lithotone og VectorSavior (fargeprøver). Resten av Illustrator-filene ligger på BIBLIOTEK under True Grit/Adobe.',
+      'Vindu → Penselbiblioteker → Brukerdefinert (eller Andre bibliotek), og åpne Vector Brush Sampler. Fargeprøvene finner du under Vindu → Fargeprøvebiblioteker.',
       'Tegn en strek, og klikk på en True Grit-pensel for å bytte utseende. Streken er fortsatt en redigerbar kurve.'
     ]
   },
   'ai-trace': {
+    fil: '5-4 Fra skisse til vektor', ai: true,
     steps: [
       'Åpne en strektegning fra Photoshop (PNG) i Illustrator.',
       'Marker bildet → Bildespor (Image Trace) → «Black and White Logo». Juster terskelen.',
@@ -988,7 +998,7 @@ function readView(l) {
   const { s } = neighbors(l), R = READ[l.id];
   tabs(s.id);
   $('view').innerHTML = `<div class="crumb">${STAGES.indexOf(s) + 1}. ${s.name}</div><h2>${l.title}</h2><p class="lead">${l.goal}</p>
-    ${R.fil ? `<div class="note"><b>Øvelsesfil:</b> ${R.fil} (.psd) i Dokumenter/Pennskole.<p>Oppgaven står øverst på arket, og lagene er klare. Mangler fila: se <a href="#ps-filer">Hent øvelsesfilene</a>.</p></div>` : ''}
+    ${R.fil ? `<div class="note"><b>Øvelsesfil:</b> ${R.fil} ${R.ai ? '(.ai) i Dokumenter/Pennskole/Illustrator' : '(.psd) i Dokumenter/Pennskole'}.<p>Oppgaven står øverst på arket, og lagene er klare. ${R.ai ? 'Mangler fila: kjør Pennskole-Illustrator.jsx, se første steg i «Piksler og vektor».' : 'Åpne den med «Åpne øvelsen» i Pennskole-skriptet, så er penselen valgt. Mangler fila: se <a href="#ps-filer">Hent øvelsesfilene</a>.'}</p></div>` : ''}
     <ul class="steps">${R.steps.map((t, i) => { const on = !!S.ticks[l.id + ':' + i]; return `<li class="${on ? 'on' : ''}"><input type="checkbox" id="st-${l.id}-${i}" data-k="${l.id}:${i}" ${on ? 'checked' : ''} aria-label="Steg ${i + 1} gjort"><div>${t}</div></li>`; }).join('')}</ul>
     ${R.fields ? `<div class="fields">${R.fields.map(([k, lab]) => `<label>${lab}<input type="text" id="f-${k}" data-f="${k}" value="${esc(S.fields[k] || '')}" placeholder="Navn på penselen"></label>`).join('')}</div>` : ''}
     ${R.table ? keysTable() : ''}

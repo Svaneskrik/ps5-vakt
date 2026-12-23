@@ -11,8 +11,8 @@ Appen ligger i `wacom/pennskole/index.html`, én fil uten byggesteg. Den åpnes 
 | 1. Pennen | Øvelser i appen, uten Adobe. Pennen måles og gir poeng. | 1–2 uker, 15 min om dagen | Minst 60 poeng på alle øvelsene |
 | 2. Photoshop | Lerret, lag, pensel, viskelær, navigasjon, farger. ExpressKeys og Touch Ring settes opp. | 1–2 uker | Alle sjekklister er krysset av, og tastequizen er bestått |
 | 3. True Grit | Importere penslene, velge «startfem», blekk, skygge, tekstur, halvtone | 2 uker | Én side med hver av de fem penslene |
-| 4. Prosjekter | Tegne over foto, kule og kube, fruktskål, plakat, eget motiv | 2–4 uker | Fem ferdige bilder |
-| 5. Illustrator | Vektor, Blob Brush, Width-verktøyet, True Grit for Illustrator, Image Trace | Når Photoshop sitter | En vektorversjon av et prosjekt fra trinn 4 |
+| 4. Prosjekter | Tegne over foto, kule, kube og sylinder, fruktskål, plakat, eget motiv (øvelsesfiler i Photoshop-skriptet) | 2–4 uker | Fem ferdige bilder |
+| 5. Illustrator | Vektor, Blob Brush, Width-verktøyet, True Grit for Illustrator, Image Trace (eget Illustrator-skript) | Når Photoshop sitter | En vektorversjon av et prosjekt fra trinn 4 |
 
 ## Trinn 1 – øvelsene i appen
 

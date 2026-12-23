@@ -1,7 +1,7 @@
 """Lager øvelsesarkene (PNG, A4, 300 ppi, gjennomsiktig bakgrunn) for Pennskole trinn 2 og 3.
 
 Kjør:  python3 wacom/maler/lag_ark.py
-Resultat: wacom/maler/photoshop/ark/*.png
+Resultat: wacom/maler/photoshop/ark/*.png og wacom/maler/illustrator/ark/*.png
 
 Arkene legges inn som låst mal-lag av Photoshop-skriptet Lag-ovingsfiler.jsx.
 Øvelsesdefinisjonene (filnavn) må stemme med listen OVELSER i skriptet.
@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H = 2480, 3508  # A4 ved 300 ppi
 UT = Path(__file__).parent / "photoshop" / "ark"
+UT_AI = Path(__file__).parent / "illustrator" / "ark"
 FONTDIR = Path("/usr/share/fonts/opentype/inter")
 F_TITTEL = ImageFont.truetype(str(FONTDIR / "Inter-Bold.otf"), 84)
 F_TEKST = ImageFont.truetype(str(FONTDIR / "Inter-Regular.otf"), 42)
@@ -109,8 +110,9 @@ def pil(d, x0, y0, x1, y1, farge=ROSA):
 
 
 def lagre(im, navn):
-    UT.mkdir(parents=True, exist_ok=True)
-    im.save(UT / navn, dpi=(300, 300))
+    ut = UT_AI if navn.startswith("5-") else UT  # trinn 5 hører til Illustrator-skriptet
+    ut.mkdir(parents=True, exist_ok=True)
+    im.save(ut / navn, dpi=(300, 300))
     print("laget", navn)
 
 
@@ -323,7 +325,154 @@ def ark_palett():
     lagre(im, "3-6-palett.png")
 
 
+# ---------- trinn 4: prosjekter ----------
+
+def ark_foto():
+    im, d = nytt()
+    topp(d, "4.1", "Tegn over et foto", [
+        "1. Ta et bilde av en kopp eller en frukt. Fil → Plasser innebygd, og legg fotoet rett over laget «Mal».",
+        "2. Sett fotolaget til 30 % opasitet og lås det.  3. Tegn konturene på «Strek» med blekkpenselen.",
+        "4. Tykkere strek i skyggesiden, tynnere mot lyset.  5. Skjul fotoet: står tegningen på egen hånd?"],
+        "True Grit blekkpensel (The Rusty Nib)")
+    boks(d, M, TOPP, W - 2 * M, 2600, "Fotoet og tegningen her")
+    lagre(im, "4-1-foto.png")
+
+
+def ark_formscene():
+    im, d = nytt()
+    topp(d, "4.2", "Kule, kube og sylinder", [
+        "Lyset kommer fra pilen. Skisser først, fyll formene på «Form», skygg på «Skygge» (klippet, Multiply).",
+        "Kastet skygge på bakken, mørkest helt inntil formen. Lys kant med en lys farge på «Lys» (Screen).",
+        "Ren strek til slutt på «Strek», og bare der en form møter en annen eller bakgrunnen."],
+        "GrainShader til skygge, blekkpensel til strek")
+    pil(d, M + 80, TOPP + 60, M + 420, TOPP + 400)
+    bakke = TOPP + 2350
+    stiplet(d, [(M, bakke), (W - M, bakke)], farge=LYS)
+    stiplet(d, sirkel_pts(W * 0.22, bakke - 360, 340))
+    x, y, s_, dx, dy = W * 0.40, bakke - 520, 520, 200, -160
+    stiplet(d, [(x, y), (x + s_, y), (x + s_, y + s_), (x, y + s_), (x, y)])
+    stiplet(d, [(x, y), (x + dx, y + dy), (x + s_ + dx, y + dy), (x + s_ + dx, y + s_ + dy), (x + s_, y + s_)])
+    stiplet(d, [(x + s_, y), (x + s_ + dx, y + dy)])
+    cx, r, hoyde = W * 0.80, 220, 760
+    top = bakke - 40 - hoyde
+    stiplet(d, sirkel_pts(cx, top, r, ry=70))
+    stiplet(d, [(cx - r, top), (cx - r, top + hoyde)])
+    stiplet(d, [(cx + r, top), (cx + r, top + hoyde)])
+    stiplet(d, sirkel_pts(cx, top + hoyde, r, ry=70, a0=0, a1=math.pi))
+    lagre(im, "4-2-formscene.png")
+
+
+def ark_fruktskal():
+    im, d = nytt()
+    topp(d, "4.3", "Fruktskål", [
+        "1. Skisse på «Skisse»: skål og 3–4 frukter som overlapper. Uregelmessige former er god trening.",
+        "2. Farge på «Farge» med begrenset palett.  3. Skygge med korn på «Skygge».",
+        "4. Ren strek på «Strek».  5. Tekstur over alt på «Tekstur»."],
+        "blekkpensel, GrainShader, MixedGrit")
+    pil(d, W - M - 420, TOPP + 60, W - M - 120, TOPP + 360)
+    cx, cy = W / 2, TOPP + 1700
+    stiplet(d, sirkel_pts(cx, cy, 900, ry=200), farge=LYS)
+    stiplet(d, sirkel_pts(cx, cy, 900, ry=520, a0=0, a1=math.pi), farge=LYS)
+    stiplet(d, [(M, cy + 900), (W - M, cy + 900)], farge=LYS)
+    for k, (x, y, r) in enumerate([(cx - 420, cy - 200, 260), (cx + 60, cy - 330, 300), (cx + 460, cy - 160, 230)]):
+        d.ellipse((x - r, y - r, x + r, y + r), outline=(225, 225, 225, 255), width=4)
+    lagre(im, "4-3-fruktskal.png")
+
+
+def ark_plakat():
+    im, d = nytt()
+    topp(d, "4.4", "Liten plakat", [
+        "Tre farger: hent dem fra prøvene med pipetten (⌥). Motivet fra et tidligere prosjekt i midtfeltet.",
+        "Halvtone i bakgrunnen, tittel med tekstverktøyet (T) i tittelfeltet, papirtekstur øverst.",
+        "Legg tekstur også over teksten: nytt lag over teksten, klippemaske (⌥⌘G)."],
+        "BeatTones (halvtone), MixedGrit (tekstur)")
+    x = M
+    for c in [(34, 40, 49), (230, 57, 70), (241, 250, 238)]:
+        d.rounded_rectangle((x, TOPP, x + 380, TOPP + 200), radius=20, fill=c + (255,), outline=GRA, width=3)
+        x += 520
+    stiplet(d, [(M, TOPP + 320), (W - M, TOPP + 320), (W - M, H - 200), (M, H - 200), (M, TOPP + 320)], farge=LYS)
+    boks(d, M + 120, TOPP + 420, W - 2 * M - 240, 440, "Tittel")
+    boks(d, M + 120, TOPP + 940, W - 2 * M - 240, 1300, "Motiv")
+    boks(d, M + 120, TOPP + 2320, W - 2 * M - 240, 260, "Liten tekst")
+    lagre(im, "4-4-plakat.png")
+
+
+def ark_eget():
+    im, d = nytt()
+    topp(d, "4.5", "Eget motiv", [
+        "1. Tre raske miniatyrskisser i de små feltene (2 minutter hver). Velg den beste.",
+        "2. Stor skisse i hovedfeltet, så farge, skygge, strek og tekstur på hvert sitt lag.",
+        "3. Eksporter PNG for skjerm, og TIFF eller PDF (300 ppi) for trykk."],
+        "startfem: velg selv")
+    bw = (W - 2 * M - 80) / 3
+    for k in range(3):
+        boks(d, M + k * (bw + 40), TOPP, bw, 560, "Skisse " + str(k + 1))
+    boks(d, M, TOPP + 660, W - 2 * M, 2050, "Hovedbilde")
+    lagre(im, "4-5-eget.png")
+
+
+# ---------- trinn 5: Illustrator ----------
+
+def ark_ai_vektor():
+    im, d = nytt()
+    topp(d, "5.1", "Piksler og vektor", [
+        "1. Tegn over formene med Penselverktøyet (B).  2. Bytt til Direktemarkering (A) og dra i et punkt.",
+        "3. Tegn den samme kurven med Pennverktøyet (P): klikk for hjørner, klikk-og-dra for buer.",
+        "4. Zoom inn 800 %: vektor er like skarp. Det er forskjellen fra Photoshop."], "Illustrators Paintbrush")
+    stiplet(d, sirkel_pts(W * 0.28, TOPP + 520, 380))
+    stiplet(d, [(W * 0.58, TOPP + 140), (W * 0.88, TOPP + 140), (W * 0.88, TOPP + 900), (W * 0.58, TOPP + 900), (W * 0.58, TOPP + 140)])
+    kurve = [(M + 100 + t, TOPP + 1700 + 300 * math.sin(t / 330)) for t in range(0, W - 2 * M - 200, 10)]
+    stiplet(d, kurve)
+    for t in range(0, len(kurve), 50):
+        x, y = kurve[t]
+        d.rectangle((x - 12, y - 12, x + 12, y + 12), outline=ROSA, width=4)
+    d.text((M, TOPP + 2200), "De rosa punktene viser omtrent hvor ankerpunktene bør ligge.", font=F_LITEN, fill=GRA)
+    lagre(im, "5-1-vektor.png")
+
+
+def ark_ai_pensel():
+    im, d = nytt()
+    topp(d, "5.2", "Pensler med trykk", [
+        "Rad 1–5: Calligraphic Brush med Size = Pressure.  Rad 6–10: Blob Brush (⇧B).",
+        "Rad 11–14: tegn jevne streker, og gjør dem tynn–tykk–tynn etterpå med Width-verktøyet (⇧W).",
+        "Følg den grå formen fra blå til blå."], "Calligraphic Brush, Blob Brush, Width Tool")
+    y = TOPP + 90
+    for k in range(14):
+        taper(d, M + 120, W - M - 120, y)
+        d.text((M, y - 24), str(k + 1), font=F_ETIKETT, fill=GRA)
+        y += 196
+    lagre(im, "5-2-trykk.png")
+
+
+def ark_ai_tg():
+    im, d = nytt()
+    topp(d, "5.3", "True Grit i Illustrator", [
+        "Bibliotekene er lagt inn: Vector Brush Sampler (pensler), Lithotone og VectorSavior (fargeprøver).",
+        "Vindu → Penselbiblioteker → Andre bibliotek / Brukerdefinert. Tegn en strek og klikk en True Grit-pensel.",
+        "Feltene under: én rad per type pensel, og ett felt der du prøver Lithotone-prøvene som fyll."],
+        "TrueGrit Vector Brush Sampler")
+    y = TOPP + 20
+    for t in ["Kontur", "Tekstur", "Blekk", "Fritt valg"]:
+        boks(d, M, y, W - 2 * M, 460, t)
+        y += 520
+    boks(d, M, y, W - 2 * M, 560, "Lithotone / VectorSavior som fyll")
+    lagre(im, "5-3-truegrit.png")
+
+
+def ark_ai_trace():
+    im, d = nytt()
+    topp(d, "5.4", "Fra skisse til vektor", [
+        "1. Eksporter blekkstreken fra 3-2 som PNG i Photoshop. Fil → Plasser i Illustrator, i feltet under.",
+        "2. Marker bildet → Bildespor (Image Trace) → «Black and White Logo». Juster terskelen.",
+        "3. Trykk «Expand». Nå er tegningen vektor: farg den og skaler den opp i det store feltet."], "ingen: Image Trace")
+    boks(d, M, TOPP, W - 2 * M, 1100, "Plasser skissen her")
+    boks(d, M, TOPP + 1200, W - 2 * M, 1500, "Vektorversjonen, skalert opp og farget")
+    lagre(im, "5-4-trace.png")
+
+
 if __name__ == "__main__":
     for f in (ark_lerret, ark_pensel, ark_nav, ark_farge, ark_lag,
-              ark_startfem, ark_blekk, ark_tonetrapp, ark_former, ark_tekstur, ark_palett):
+              ark_startfem, ark_blekk, ark_tonetrapp, ark_former, ark_tekstur, ark_palett,
+              ark_foto, ark_formscene, ark_fruktskal, ark_plakat, ark_eget,
+              ark_ai_vektor, ark_ai_pensel, ark_ai_tg, ark_ai_trace):
         f()
