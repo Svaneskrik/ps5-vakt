@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patchbrett</title>
+<style>
+:root{--bg:#121315;--ink:#ece9e2;--mut:#8d8a84;--bar:rgba(28,29,32,.92);--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit}
+#stage{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(64px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 0%,#24262a 0%,#121315 70%)}
+#wrap{margin:0 auto;padding:0 10px;min-height:100%;display:flex;align-items:center}
+svg#board{display:block;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(var(--bg) 55%,rgba(18,19,21,0))}
+.top select{appearance:none;-webkit-appearance:none;background:#202125 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;padding:9px 34px 9px 12px;font-weight:650;max-width:56vw;text-overflow:ellipsis}
+.ib{display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:12px;background:#202125;border:1px solid var(--line);cursor:pointer}
+.ib:active{transform:scale(.96)}
+.sp{flex:1}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:6px;padding:8px;border-radius:20px;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:calc(100vw - 20px)}
+.sw{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.25);flex:none}
+.sw.on{outline:2.5px solid #fff;outline-offset:2.5px}
+.sep{width:1px;height:26px;background:var(--line);margin:0 2px;flex:none}
+.dock .ib{height:36px;min-width:36px;background:transparent;border:0}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:var(--mut)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#1c1d20;border-radius:20px 20px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-height:70vh;overflow:auto}
+.sheet.open{transform:none}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:#3a3b40;margin:0 auto 12px}
+.sheet h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:6px 0 10px;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.row .t{flex:1;min-width:0}
+.row .t small{display:block;color:var(--mut);font-size:12.5px}
+.btn{border:1px solid var(--line);background:#26272b;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+.btn.red{color:#ff8a80}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scrim{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-8px);z-index:6;background:rgba(0,0,0,.78);padding:7px 14px;border-radius:999px;font-size:13.5px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cable{cursor:pointer}
+@keyframes pulse{0%{r:11;opacity:.9}100%{r:26;opacity:0}}
+@media (max-width:430px){.sw{width:25px;height:25px}#sws{gap:5px!important}.dock{gap:4px;padding:7px 8px}.dock .ib{min-width:32px}}
+.pend{animation:pulse 1.1s ease-out infinite}
+@media (prefers-reduced-motion:reduce){@media (max-width:430px){.sw{width:25px;height:25px}#sws{gap:5px!important}.dock{gap:4px;padding:7px 8px}.dock .ib{min-width:32px}}
+.pend{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="wrap"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+
+<div class="top">
+  <select id="psel" aria-label="Patch"></select>
+  <button class="ib" id="pmenu" aria-label="Patch-valg">⋯</button>
+  <span class="sp"></span>
+  <button class="ib" id="zo" aria-label="Zoom ut">−</button>
+  <button class="ib" id="zi" aria-label="Zoom inn">+</button>
+</div>
+
+<div class="dock" id="dock">
+  <div id="sws" style="display:flex;gap:7px;align-items:center"></div>
+  <span class="sep"></span>
+  <button class="ib" id="undo" aria-label="Angre">↶</button>
+  <button class="ib" id="list" aria-label="Kabler"><span class="cnt" id="cnt">0</span></button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sbody"></div></div>
+
+<script>
+/* Patchbrett · Studio Kjøtt. Intellijel 7U 104HP + Intellijel 4U Palette 62HP.
+   Panelbilder fra ModularGrid. Kabler lagres i denne nettleseren. */
+const U=10;                       // enheter per HP
+const H3=253, H1=78, RAIL=13, PADX=18, PADY=14, GAP=34;
+const M={ // bilde, HP, navn
+ pam:['pam',8,"Pamela's Workout"],metro:['metro',34,'Metropolis'],marbles:['marbles',18,'Marbles'],steppy:['steppy',8,'Steppy'],
+ scales:['scales',8,'Scales'],a199:['a199',8,'A-199 Spring'],maths:['maths',20,'Maths'],plaits:['plaits',12,'Plaits'],
+ elements:['elements',34,'Elements'],ona1:['ona',8,'ONA 1'],ona2:['ona',8,'ONA 2'],filter8:['filter8',12,'Filter 8'],
+ zadar:['zadar',10,'Zadar'],doepferadsr:['doepferadsr',8,'A-140 ADSR'],befacoadsr:['befacoadsr',11,'Befaco ADSR'],
+ magneto:['magneto',28,'Magneto'],fourplay:['fourplay',12,'Four Play'],b2600vco:['b2600vco',16,'2600 VCO'],
+ midi1u:['midi1u',14,'MIDI 1U'],stereo1u:['stereo1u',8,'Stereo Out 1U'],es9:['es9',16,'ES-9']};
+const CASES=[
+ {id:'a',hp:104,rows:[[1,['midi1u','stereo1u']],[3,['pam','metro','marbles','steppy','scales','a199','maths']],[3,['plaits','elements','ona1','ona2','filter8','zadar','doepferadsr','befacoadsr']]]},
+ {id:'p',hp:62,rows:[[1,[]],[3,['magneto','fourplay','b2600vco']]]}];
+const COLS=['#e5484d','#f5a524','#ffd43b','#30a46c','#0091ff','#8e4ec6','#f76b15','#e2e0da'];
+
+/* geometri */
+const POS={}; let W=0,H=0, side=false;
+function layout(){
+  side = innerWidth/innerHeight>1.25;
+  const cw=c=>c.hp*U+PADX*2, ch=c=>PADY*2+c.rows.reduce((s,[u])=>s+(u===3?H3:H1)+RAIL*2,0);
+  let y=0,x=0; W=0;H=0;
+  CASES.forEach((c,i)=>{
+    c.x=side?x:0; c.y=side?0:y; c.w=cw(c); c.h=ch(c);
+    if(side){x+=c.w+GAP;W=x-GAP;H=Math.max(H,c.h)} else {y+=c.h+GAP;H=y-GAP;W=Math.max(W,c.w)}
+  });
+  CASES.forEach(c=>{ if(!side) c.x=(W-c.w)/2; else c.y=(H-c.h); // 4U står nede ved siden av
+    let ry=c.y+PADY;
+    c.rows.forEach(([u,mods])=>{const h=(u===3?H3:H1); ry+=RAIL; let mx=c.x+PADX;
+      mods.forEach(k=>{POS[k]={x:mx,y:ry,w:M[k][1]*U,h};mx+=M[k][1]*U});
+      ry+=h+RAIL;});
+  });
+}
+
+/* tilstand */
+let S; try{S=JSON.parse(localStorage.getItem('kjott-patchbrett-v1'))}catch(e){}
+if(!S||!S.list){S={cur:'Patch 1',list:{'Patch 1':[]},col:0};
+  try{const old=JSON.parse(localStorage.getItem('kjott-patch-v1'));if(old&&old.list){for(const [n,L] of Object.entries(old.list))S.list[n]=L.map(c=>({a:c.a,b:c.b,c:COLS.indexOf(c.c)>=0?c.c:COLS[0]}));S.cur=old.cur}}catch(e){}}
+const save=()=>{try{localStorage.setItem('kjott-patchbrett-v1',JSON.stringify(S))}catch(e){}};
+const cur=()=>S.list[S.cur]||(S.list[S.cur]=[]);
+let pend=null, sel=-1, zoom=1;
+
+/* tegning */
+const svg=document.getElementById('board'), NS='http://www.w3.org/2000/svg';
+const pt=e=>{const p=POS[e.m];return p?[p.x+e.x*p.w,p.y+e.y*p.h]:null};
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f)));return `rgb(${m(r)},${m(g)},${m(b)})`}
+function curve(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);const sag=Math.min(180,26+d*.42);
+  return `M${a[0]},${a[1]} C${a[0]+(b[0]-a[0])*.12},${a[1]+sag} ${b[0]-(b[0]-a[0])*.12},${b[1]+sag} ${b[0]},${b[1]}`}
+function plug(p,col){return `<g transform="translate(${p[0]},${p[1]})"><circle r="10.5" fill="rgba(0,0,0,.35)" cy="2.5"/><circle r="9.5" fill="url(#metal)"/><circle r="6.6" fill="${shade(col,-.35)}"/><circle r="5.4" fill="${col}"/><circle r="2" cx="-1.8" cy="-2" fill="rgba(255,255,255,.65)"/></g>`}
+function draw(){
+  const L=cur();
+  let o=`<defs>
+   <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd2d6"/><stop offset=".5" stop-color="#9ea2a8"/><stop offset="1" stop-color="#6f7378"/></linearGradient>
+   <linearGradient id="caseg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2d31"/><stop offset="1" stop-color="#1a1b1e"/></linearGradient>
+   <radialGradient id="metal" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".55" stop-color="#a9acb0"/><stop offset="1" stop-color="#5d6064"/></radialGradient>
+   <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
+   <filter id="csh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+  </defs>`;
+  for(const c of CASES){
+    o+=`<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="16" fill="url(#caseg)" filter="url(#csh)"/>`;
+    o+=`<rect x="${c.x+1.5}" y="${c.y+1.5}" width="${c.w-3}" height="${c.h-3}" rx="15" fill="none" stroke="rgba(255,255,255,.07)"/>`;
+    let ry=c.y+PADY;
+    for(const [u,mods] of c.rows){const h=u===3?H3:H1;
+      const rail=yy=>{let s=`<rect x="${c.x+PADX-6}" y="${yy}" width="${c.hp*U+12}" height="${RAIL}" rx="2" fill="url(#rail)"/>`;
+        for(let hx=c.x+PADX+5;hx<c.x+PADX+c.hp*U;hx+=U*2)s+=`<rect x="${hx}" y="${yy+RAIL/2-1.6}" width="5" height="3.2" rx="1.6" fill="#55585d"/>`;return s};
+      o+=rail(ry); ry+=RAIL;
+      o+=`<rect x="${c.x+PADX}" y="${ry}" width="${c.hp*U}" height="${h}" fill="#0b0b0c"/>`;
+      for(const k of mods){const p=POS[k];o+=`<image href="euro/${M[k][0]}.webp" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="none" data-m="${k}"/>`;}
+      ry+=h; o+=rail(ry); ry+=RAIL;}
+  }
+  // kabler: skygger først, så kabler, så plugger
+  let sh='',cb='',pl='';
+  L.forEach((c,i)=>{const a=pt(c.a),b=pt(c.b);if(!a||!b)return;const d=curve(a,b);const dim=sel>=0&&sel!==i;
+    sh+=`<path d="${d}" transform="translate(0,7)" stroke="rgba(0,0,0,.45)" stroke-width="9" fill="none" stroke-linecap="round" filter="url(#sh)" opacity="${dim?.25:1}"/>`;
+    cb+=`<g class="cable" data-i="${i}" opacity="${dim?.35:1}"><path d="${d}" stroke="transparent" stroke-width="24" fill="none"/>
+      <path d="${d}" stroke="${shade(c.c,-.42)}" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+      <path d="${d}" stroke="${c.c}" stroke-width="6.2" fill="none" stroke-linecap="round"/>
+      <path d="${d}" transform="translate(-.8,-1.6)" stroke="rgba(255,255,255,.42)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      ${sel===i?`<path d="${d}" stroke="#fff" stroke-width="12" fill="none" opacity=".18" stroke-linecap="round"/>`:''}</g>`;
+    pl+=`<g opacity="${dim?.45:1}">${plug(a,c.c)}${plug(b,c.c)}</g>`;});
+  o+=sh+cb+pl;
+  if(pend){const p=pt(pend);o+=`<circle class="pend" cx="${p[0]}" cy="${p[1]}" r="11" fill="none" stroke="${COLS[S.col]}" stroke-width="3"/>${plug(p,COLS[S.col])}`}
+  svg.setAttribute('viewBox',`-14 -14 ${W+28} ${H+40}`);
+  svg.innerHTML=o; size();
+  document.getElementById('cnt').textContent=L.length;
+}
+function size(){const avail=Math.max(280,innerWidth-20);const fit=Math.min(avail,(innerHeight-160)*(W+28)/(H+40)*(side?1:99));
+  const w=Math.round((side?Math.min(avail,fit):avail)*zoom);svg.style.width=w+'px';svg.style.height=Math.round(w*(H+40)/(W+28))+'px';}
+
+/* UI */
+function sws(){document.getElementById('sws').innerHTML=COLS.map((c,i)=>`<button class="sw${i===S.col?' on':''}" style="background:${c}" data-c="${i}" aria-label="Kabelfarge ${i+1}"></button>`).join('')}
+function psel(){const s=document.getElementById('psel');s.innerHTML=Object.keys(S.list).map(n=>`<option${n===S.cur?' selected':''}>${esc(n)}</option>`).join('')}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)}
+function sheet(html){document.getElementById('sbody').innerHTML=html;document.getElementById('sheet').classList.add('open');document.getElementById('scrim').classList.add('on')}
+function shut(){document.getElementById('sheet').classList.remove('open');document.getElementById('scrim').classList.remove('on');if(sel>=0){sel=-1;draw()}}
+const nm=e=>M[e.m]?M[e.m][2]:e.m;
+
+svg.addEventListener('click',e=>{
+  const cg=e.target.closest('.cable');
+  if(cg&&!pend){sel=+cg.dataset.i;draw();const c=cur()[sel];
+    sheet(`<h2>Kabel</h2><div class="row"><span class="dot" style="background:${c.c}"></span><div class="t">${esc(nm(c.a))} → ${esc(nm(c.b))}</div></div>
+      <div class="acts" style="margin-top:4px">${COLS.map((k,i)=>`<button class="sw${k===c.c?' on':''}" style="background:${k}" data-recol="${i}" aria-label="Farge ${i+1}"></button>`).join('')}</div>
+      <div class="acts"><button class="btn red" data-rm>Fjern kabelen</button><button class="btn" data-close>Ferdig</button></div>`);return}
+  const im=e.target.closest('image[data-m]'); if(!im){ if(pend){pend=null;draw()} return}
+  const k=im.dataset.m,p=POS[k],m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
+  const ep={m:k,x:+((q.x-p.x)/p.w).toFixed(4),y:+((q.y-p.y)/p.h).toFixed(4)};
+  if(!pend){pend=ep;draw();return}
+  if(pend.m===ep.m&&Math.abs(pend.x-ep.x)*p.w<8&&Math.abs(pend.y-ep.y)*p.h<8){pend=null;draw();return}
+  cur().push({a:pend,b:ep,c:COLS[S.col]});pend=null;S.col=(S.col+1)%COLS.length;save();sws();draw();
+  if(navigator.vibrate)navigator.vibrate(8);
+});
+document.getElementById('sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.col=+b.dataset.c;save();sws();if(pend)draw()};
+document.getElementById('undo').onclick=()=>{if(pend){pend=null;draw();return}const L=cur();if(!L.length)return;L.pop();save();draw();toast('Siste kabel fjernet')};
+document.getElementById('list').onclick=()=>{const L=cur();
+  sheet(`<h2>${esc(S.cur)} · ${L.length} kabler</h2>`+(L.length?L.map((c,i)=>`<div class="row"><span class="dot" style="background:${c.c}"></span><div class="t">${esc(nm(c.a))} → ${esc(nm(c.b))}</div><button class="btn" data-del="${i}" aria-label="Fjern">✕</button></div>`).join(''):'<p style="color:var(--mut)">Trykk på en kontakt, så på en annen.</p>'));};
+document.getElementById('sheet').onclick=e=>{const t=e.target;
+  if(t.closest('[data-close]'))return shut();
+  if(t.closest('[data-rm]')){cur().splice(sel,1);sel=-1;save();shut();draw();return}
+  const rc=t.closest('[data-recol]');if(rc){cur()[sel].c=COLS[+rc.dataset.recol];save();draw();shut();return}
+  const d=t.closest('[data-del]');if(d){cur().splice(+d.dataset.del,1);save();draw();document.getElementById('list').click();return}
+  const a=t.closest('[data-pa]');if(!a)return;const act=a.dataset.pa;
+  if(act==='new'){let n=1;while(S.list['Patch '+n])n++;S.cur='Patch '+n;S.list[S.cur]=[];}
+  if(act==='dup'){let n=S.cur+' kopi';while(S.list[n])n+=' ';S.list[n]=JSON.parse(JSON.stringify(cur()));S.cur=n;}
+  if(act==='ren'){const n=(prompt('Navn på patchen',S.cur)||'').trim();if(n&&!S.list[n]){S.list[n]=S.list[S.cur];delete S.list[S.cur];S.cur=n}}
+  if(act==='clr'&&confirm('Fjerne alle kabler i «'+S.cur+'»?'))S.list[S.cur]=[];
+  if(act==='del'&&confirm('Slette «'+S.cur+'»?')){delete S.list[S.cur];S.cur=Object.keys(S.list)[0]||'Patch 1';cur();}
+  save();psel();shut();draw();};
+document.getElementById('scrim').onclick=shut;
+document.getElementById('pmenu').onclick=()=>sheet(`<h2>Patch</h2><div class="acts" style="margin-top:0"><button class="btn" data-pa="new">Ny patch</button><button class="btn" data-pa="dup">Lag kopi</button><button class="btn" data-pa="ren">Gi nytt navn</button><button class="btn" data-pa="clr">Fjern alle kabler</button><button class="btn red" data-pa="del">Slett patchen</button></div>`);
+document.getElementById('psel').onchange=e=>{S.cur=e.target.value;pend=null;save();draw()};
+const st=document.getElementById('stage');
+function zoomTo(z){const cx=(st.scrollLeft+st.clientWidth/2)/st.scrollWidth,cy=(st.scrollTop+st.clientHeight/2)/st.scrollHeight;zoom=Math.max(1,Math.min(4,z));size();
+  st.scrollLeft=cx*st.scrollWidth-st.clientWidth/2;st.scrollTop=cy*st.scrollHeight-st.clientHeight/2;}
+document.getElementById('zi').onclick=()=>zoomTo(zoom*1.5);
+document.getElementById('zo').onclick=()=>zoomTo(zoom/1.5);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(pend){pend=null;draw()}shut()}if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();document.getElementById('undo').click()}});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const s=side;layout();if(s!==side)draw();else size()},120)});
+layout();sws();psel();draw();
+</script>
+</body>
+</html>
