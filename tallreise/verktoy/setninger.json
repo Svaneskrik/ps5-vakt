@@ -1,0 +1,7128 @@
+[
+ {
+  "h": "26567008",
+  "s": "0 og 10 er ti.",
+  "p": 1,
+  "tale": "Null og ti er ti.",
+  "n": 17
+ },
+ {
+  "h": "03ed4313",
+  "s": "0.",
+  "p": 1,
+  "tale": "Null.",
+  "n": 5
+ },
+ {
+  "h": "ff4a36bf",
+  "s": "1 og 9 er ti.",
+  "p": 1,
+  "tale": "Én og ni er ti.",
+  "n": 15
+ },
+ {
+  "h": "21eb33b6",
+  "s": "1.",
+  "p": 1,
+  "tale": "Én.",
+  "n": 3
+ },
+ {
+  "h": "204b3976",
+  "s": "10 og 0 er ti.",
+  "p": 1,
+  "tale": "Ti og null er ti.",
+  "n": 17
+ },
+ {
+  "h": "21370288",
+  "s": "10 pluss 10.",
+  "p": 1,
+  "tale": "Ti pluss ti.",
+  "n": 12
+ },
+ {
+  "h": "95b206d9",
+  "s": "10 pluss 20.",
+  "p": 1,
+  "tale": "Ti pluss tjue.",
+  "n": 14
+ },
+ {
+  "h": "05d58ab6",
+  "s": "10 pluss 3.",
+  "p": 1,
+  "tale": "Ti pluss tre.",
+  "n": 13
+ },
+ {
+  "h": "271ab9de",
+  "s": "10 pluss 30.",
+  "p": 1,
+  "tale": "Ti pluss tretti.",
+  "n": 16
+ },
+ {
+  "h": "e7d31ce5",
+  "s": "10 pluss 4.",
+  "p": 1,
+  "tale": "Ti pluss fire.",
+  "n": 14
+ },
+ {
+  "h": "5c82dc0f",
+  "s": "10 pluss 40.",
+  "p": 1,
+  "tale": "Ti pluss førti.",
+  "n": 15
+ },
+ {
+  "h": "5d33c4de",
+  "s": "10.",
+  "p": 1,
+  "tale": "Ti.",
+  "n": 3
+ },
+ {
+  "h": "882afd81",
+  "s": "11 pluss 1.",
+  "p": 1,
+  "tale": "Elleve pluss en.",
+  "n": 16
+ },
+ {
+  "h": "06237516",
+  "s": "11 pluss 2.",
+  "p": 1,
+  "tale": "Elleve pluss to.",
+  "n": 16
+ },
+ {
+  "h": "68264df3",
+  "s": "11 pluss 3.",
+  "p": 1,
+  "tale": "Elleve pluss tre.",
+  "n": 17
+ },
+ {
+  "h": "061ef7e8",
+  "s": "11 pluss 4.",
+  "p": 1,
+  "tale": "Elleve pluss fire.",
+  "n": 18
+ },
+ {
+  "h": "7f3638fb",
+  "s": "11.",
+  "p": 1,
+  "tale": "Elleve.",
+  "n": 7
+ },
+ {
+  "h": "e8a2c6a2",
+  "s": "12 pluss 1.",
+  "p": 1,
+  "tale": "Tolv pluss en.",
+  "n": 14
+ },
+ {
+  "h": "6aaa4f0d",
+  "s": "12 pluss 2.",
+  "p": 1,
+  "tale": "Tolv pluss to.",
+  "n": 14
+ },
+ {
+  "h": "68a80d50",
+  "s": "12 pluss 3.",
+  "p": 1,
+  "tale": "Tolv pluss tre.",
+  "n": 15
+ },
+ {
+  "h": "eaaf95bb",
+  "s": "12 pluss 4.",
+  "p": 1,
+  "tale": "Tolv pluss fire.",
+  "n": 16
+ },
+ {
+  "h": "5d38420c",
+  "s": "12.",
+  "p": 1,
+  "tale": "Tolv.",
+  "n": 5
+ },
+ {
+  "h": "bea5e84f",
+  "s": "13 pluss 1.",
+  "p": 1,
+  "tale": "Tretten pluss en.",
+  "n": 17
+ },
+ {
+  "h": "1ca8bae0",
+  "s": "13 pluss 2.",
+  "p": 1,
+  "tale": "Tretten pluss to.",
+  "n": 17
+ },
+ {
+  "h": "1eaafc9d",
+  "s": "13 pluss 3.",
+  "p": 1,
+  "tale": "Tretten pluss tre.",
+  "n": 18
+ },
+ {
+  "h": "3cad6a6e",
+  "s": "13 pluss 4.",
+  "p": 1,
+  "tale": "Tretten pluss fire.",
+  "n": 19
+ },
+ {
+  "h": "7f3ab629",
+  "s": "13.",
+  "p": 1,
+  "tale": "Tretten.",
+  "n": 8
+ },
+ {
+  "h": "290a5a88",
+  "s": "14 pluss 1.",
+  "p": 1,
+  "tale": "Fjorten pluss en.",
+  "n": 17
+ },
+ {
+  "h": "0b07ecb7",
+  "s": "14 pluss 2.",
+  "p": 1,
+  "tale": "Fjorten pluss to.",
+  "n": 17
+ },
+ {
+  "h": "2905dd5a",
+  "s": "14 pluss 3.",
+  "p": 1,
+  "tale": "Fjorten pluss tre.",
+  "n": 18
+ },
+ {
+  "h": "2b1729a1",
+  "s": "14 pluss 4.",
+  "p": 1,
+  "tale": "Fjorten pluss fire.",
+  "n": 19
+ },
+ {
+  "h": "7d2969e2",
+  "s": "14.",
+  "p": 1,
+  "tale": "Fjorten.",
+  "n": 8
+ },
+ {
+  "h": "1f55ac25",
+  "s": "15 pluss 1.",
+  "p": 1,
+  "tale": "Femten pluss en.",
+  "n": 16
+ },
+ {
+  "h": "bd4e561a",
+  "s": "15 pluss 2.",
+  "p": 1,
+  "tale": "Femten pluss to.",
+  "n": 16
+ },
+ {
+  "h": "9f506577",
+  "s": "15 pluss 3.",
+  "p": 1,
+  "tale": "Femten pluss tre.",
+  "n": 17
+ },
+ {
+  "h": "9d5d2e44",
+  "s": "15 pluss 4.",
+  "p": 1,
+  "tale": "Femten pluss fire.",
+  "n": 18
+ },
+ {
+  "h": "df2c42bf",
+  "s": "15.",
+  "p": 1,
+  "tale": "Femten.",
+  "n": 7
+ },
+ {
+  "h": "fd2eb090",
+  "s": "16.",
+  "p": 1,
+  "tale": "Seksten.",
+  "n": 8
+ },
+ {
+  "h": "ff30f24d",
+  "s": "17.",
+  "p": 1,
+  "tale": "Sytten.",
+  "n": 7
+ },
+ {
+  "h": "dd1f73a6",
+  "s": "18.",
+  "p": 1,
+  "tale": "Atten.",
+  "n": 6
+ },
+ {
+  "h": "ff21e7c3",
+  "s": "19.",
+  "p": 1,
+  "tale": "Nitten.",
+  "n": 7
+ },
+ {
+  "h": "9aa50d37",
+  "s": "2 og 8 er ti.",
+  "p": 1,
+  "tale": "To og åtte er ti.",
+  "n": 17
+ },
+ {
+  "h": "34b03e93",
+  "s": "2 pluss 2 pluss 8.",
+  "p": 1,
+  "tale": "To pluss to pluss åtte.",
+  "n": 23
+ },
+ {
+  "h": "b92ead88",
+  "s": "2 pluss 2.",
+  "p": 1,
+  "tale": "To pluss to.",
+  "n": 12
+ },
+ {
+  "h": "2397a906",
+  "s": "2 pluss 3 pluss 8.",
+  "p": 1,
+  "tale": "To pluss tre pluss åtte.",
+  "n": 24
+ },
+ {
+  "h": "1b318665",
+  "s": "2 pluss 3.",
+  "p": 1,
+  "tale": "To pluss tre.",
+  "n": 13
+ },
+ {
+  "h": "0ef8e971",
+  "s": "2 pluss 4 pluss 8.",
+  "p": 1,
+  "tale": "To pluss fire pluss åtte.",
+  "n": 25
+ },
+ {
+  "h": "3933f436",
+  "s": "2 pluss 4.",
+  "p": 1,
+  "tale": "To pluss fire.",
+  "n": 14
+ },
+ {
+  "h": "48c76f94",
+  "s": "2 pluss 5 pluss 8.",
+  "p": 1,
+  "tale": "To pluss fem pluss åtte.",
+  "n": 24
+ },
+ {
+  "h": "1b360393",
+  "s": "2 pluss 5.",
+  "p": 1,
+  "tale": "To pluss fem.",
+  "n": 13
+ },
+ {
+  "h": "e53ad1df",
+  "s": "2 pluss 6 pluss 8.",
+  "p": 1,
+  "tale": "To pluss seks pluss åtte.",
+  "n": 25
+ },
+ {
+  "h": "99390884",
+  "s": "2 pluss 6.",
+  "p": 1,
+  "tale": "To pluss seks.",
+  "n": 14
+ },
+ {
+  "h": "098dd632",
+  "s": "2 pluss 7 pluss 8.",
+  "p": 1,
+  "tale": "To pluss sju pluss åtte.",
+  "n": 24
+ },
+ {
+  "h": "bb3b7ca1",
+  "s": "2 pluss 7.",
+  "p": 1,
+  "tale": "To pluss sju.",
+  "n": 13
+ },
+ {
+  "h": "993d85b2",
+  "s": "2 pluss 8.",
+  "p": 1,
+  "tale": "To pluss åtte.",
+  "n": 14
+ },
+ {
+  "h": "a3f2bc21",
+  "s": "2.",
+  "p": 1,
+  "tale": "To.",
+  "n": 3
+ },
+ {
+  "h": "e3af848b",
+  "s": "20 pluss 10.",
+  "p": 1,
+  "tale": "Tjue pluss ti.",
+  "n": 14
+ },
+ {
+  "h": "1aaba5e6",
+  "s": "20 pluss 20.",
+  "p": 1,
+  "tale": "Tjue pluss tjue.",
+  "n": 16
+ },
+ {
+  "h": "6c28bc6b",
+  "s": "20 pluss 3.",
+  "p": 1,
+  "tale": "Tjue pluss tre.",
+  "n": 15
+ },
+ {
+  "h": "a9432541",
+  "s": "20 pluss 30.",
+  "p": 1,
+  "tale": "Tjue pluss tretti.",
+  "n": 18
+ },
+ {
+  "h": "ea213400",
+  "s": "20 pluss 4.",
+  "p": 1,
+  "tale": "Tjue pluss fire.",
+  "n": 16
+ },
+ {
+  "h": "e08ef87c",
+  "s": "20 pluss 40.",
+  "p": 1,
+  "tale": "Tjue pluss førti.",
+  "n": 17
+ },
+ {
+  "h": "c5e75a83",
+  "s": "20.",
+  "p": 1,
+  "tale": "Tjue.",
+  "n": 5
+ },
+ {
+  "h": "e597183c",
+  "s": "21 pluss 1.",
+  "p": 1,
+  "tale": "Tjueen pluss en.",
+  "n": 16
+ },
+ {
+  "h": "c794aa6b",
+  "s": "21 pluss 2.",
+  "p": 1,
+  "tale": "Tjueen pluss to.",
+  "n": 16
+ },
+ {
+  "h": "e5929b0e",
+  "s": "21 pluss 3.",
+  "p": 1,
+  "tale": "Tjueen pluss tre.",
+  "n": 17
+ },
+ {
+  "h": "c7902d3d",
+  "s": "21 pluss 4.",
+  "p": 1,
+  "tale": "Tjueen pluss fire.",
+  "n": 18
+ },
+ {
+  "h": "5358b507",
+  "s": "22 pluss 1.",
+  "p": 1,
+  "tale": "Tjueto pluss en.",
+  "n": 16
+ },
+ {
+  "h": "315abe18",
+  "s": "22 pluss 2.",
+  "p": 1,
+  "tale": "Tjueto pluss to.",
+  "n": 16
+ },
+ {
+  "h": "535d3235",
+  "s": "22 pluss 3.",
+  "p": 1,
+  "tale": "Tjueto pluss tre.",
+  "n": 17
+ },
+ {
+  "h": "b16004c6",
+  "s": "22 pluss 4.",
+  "p": 1,
+  "tale": "Tjueto pluss fire.",
+  "n": 18
+ },
+ {
+  "h": "714b8d7a",
+  "s": "23 pluss 1.",
+  "p": 1,
+  "tale": "Tjuetre pluss en.",
+  "n": 17
+ },
+ {
+  "h": "d352e385",
+  "s": "23 pluss 2.",
+  "p": 1,
+  "tale": "Tjuetre pluss to.",
+  "n": 17
+ },
+ {
+  "h": "f150d428",
+  "s": "23 pluss 3.",
+  "p": 1,
+  "tale": "Tjuetre pluss tre.",
+  "n": 18
+ },
+ {
+  "h": "53582a33",
+  "s": "23 pluss 4.",
+  "p": 1,
+  "tale": "Tjuetre pluss fire.",
+  "n": 19
+ },
+ {
+  "h": "d616f9dd",
+  "s": "24 pluss 1.",
+  "p": 1,
+  "tale": "Tjuefire pluss en.",
+  "n": 18
+ },
+ {
+  "h": "540f7172",
+  "s": "24 pluss 2.",
+  "p": 1,
+  "tale": "Tjuefire pluss to.",
+  "n": 18
+ },
+ {
+  "h": "7611e58f",
+  "s": "24 pluss 3.",
+  "p": 1,
+  "tale": "Tjuefire pluss tre.",
+  "n": 19
+ },
+ {
+  "h": "741eae5c",
+  "s": "24 pluss 4.",
+  "p": 1,
+  "tale": "Tjuefire pluss fire.",
+  "n": 20
+ },
+ {
+  "h": "68d065c0",
+  "s": "25 pluss 1.",
+  "p": 1,
+  "tale": "Tjuefem pluss en.",
+  "n": 17
+ },
+ {
+  "h": "8ace5caf",
+  "s": "25 pluss 2.",
+  "p": 1,
+  "tale": "Tjuefem pluss to.",
+  "n": 17
+ },
+ {
+  "h": "68cbe892",
+  "s": "25 pluss 3.",
+  "p": 1,
+  "tale": "Tjuefem pluss tre.",
+  "n": 18
+ },
+ {
+  "h": "6add34d9",
+  "s": "25 pluss 4.",
+  "p": 1,
+  "tale": "Tjuefem pluss fire.",
+  "n": 19
+ },
+ {
+  "h": "3fd71643",
+  "s": "3 og 7 er ti.",
+  "p": 1,
+  "tale": "Tre og sju er ti.",
+  "n": 17
+ },
+ {
+  "h": "a079371d",
+  "s": "3 pluss 2 pluss 7.",
+  "p": 1,
+  "tale": "Tre pluss to pluss sju.",
+  "n": 23
+ },
+ {
+  "h": "94dba935",
+  "s": "3 pluss 2.",
+  "p": 1,
+  "tale": "Tre pluss to.",
+  "n": 13
+ },
+ {
+  "h": "10c66410",
+  "s": "3 pluss 3 pluss 7.",
+  "p": 1,
+  "tale": "Tre pluss tre pluss sju.",
+  "n": 24
+ },
+ {
+  "h": "72d93518",
+  "s": "3 pluss 3.",
+  "p": 1,
+  "tale": "Tre pluss tre.",
+  "n": 14
+ },
+ {
+  "h": "7bcceacf",
+  "s": "3 pluss 4 pluss 7.",
+  "p": 1,
+  "tale": "Tre pluss fire pluss sju.",
+  "n": 25
+ },
+ {
+  "h": "14e0efe3",
+  "s": "3 pluss 4.",
+  "p": 1,
+  "tale": "Tre pluss fire.",
+  "n": 15
+ },
+ {
+  "h": "4a83a332",
+  "s": "3 pluss 5 pluss 7.",
+  "p": 1,
+  "tale": "Tre pluss fem pluss sju.",
+  "n": 24
+ },
+ {
+  "h": "f2de7bc6",
+  "s": "3 pluss 5.",
+  "p": 1,
+  "tale": "Tre pluss fem.",
+  "n": 14
+ },
+ {
+  "h": "04746e11",
+  "s": "3 pluss 6 pluss 7.",
+  "p": 1,
+  "tale": "Tre pluss seks pluss sju.",
+  "n": 25
+ },
+ {
+  "h": "74e60431",
+  "s": "3 pluss 6.",
+  "p": 1,
+  "tale": "Tre pluss seks.",
+  "n": 15
+ },
+ {
+  "h": "12e32b54",
+  "s": "3 pluss 7.",
+  "p": 1,
+  "tale": "Tre pluss sju.",
+  "n": 14
+ },
+ {
+  "h": "ae63d973",
+  "s": "3 pluss 8 pluss 7.",
+  "p": 1,
+  "tale": "Tre pluss åtte pluss sju.",
+  "n": 25
+ },
+ {
+  "h": "81f04804",
+  "s": "3.",
+  "p": 1,
+  "tale": "Tre.",
+  "n": 4
+ },
+ {
+  "h": "286ab646",
+  "s": "30 pluss 10.",
+  "p": 1,
+  "tale": "Tretti pluss ti.",
+  "n": 16
+ },
+ {
+  "h": "716dcb6b",
+  "s": "30 pluss 20.",
+  "p": 1,
+  "tale": "Tretti pluss tjue.",
+  "n": 18
+ },
+ {
+  "h": "f7b45d9c",
+  "s": "30 pluss 3.",
+  "p": 1,
+  "tale": "Tretti pluss tre.",
+  "n": 17
+ },
+ {
+  "h": "22d6b0d0",
+  "s": "30 pluss 30.",
+  "p": 1,
+  "tale": "Tretti pluss tretti.",
+  "n": 20
+ },
+ {
+  "h": "f9a794cf",
+  "s": "30 pluss 4.",
+  "p": 1,
+  "tale": "Tretti pluss fire.",
+  "n": 18
+ },
+ {
+  "h": "83b6c22d",
+  "s": "30 pluss 40.",
+  "p": 1,
+  "tale": "Tretti pluss førti.",
+  "n": 19
+ },
+ {
+  "h": "6a9b04db",
+  "s": "31 pluss 1.",
+  "p": 1,
+  "tale": "Trettien pluss en.",
+  "n": 18
+ },
+ {
+  "h": "c89dd76c",
+  "s": "31 pluss 2.",
+  "p": 1,
+  "tale": "Trettien pluss to.",
+  "n": 18
+ },
+ {
+  "h": "eaa04b89",
+  "s": "31 pluss 3.",
+  "p": 1,
+  "tale": "Trettien pluss tre.",
+  "n": 19
+ },
+ {
+  "h": "e88eff42",
+  "s": "31 pluss 4.",
+  "p": 1,
+  "tale": "Trettien pluss fire.",
+  "n": 20
+ },
+ {
+  "h": "879587f0",
+  "s": "32 pluss 1.",
+  "p": 1,
+  "tale": "Trettito pluss en.",
+  "n": 18
+ },
+ {
+  "h": "69931a1f",
+  "s": "32 pluss 2.",
+  "p": 1,
+  "tale": "Trettito pluss to.",
+  "n": 18
+ },
+ {
+  "h": "87910ac2",
+  "s": "32 pluss 3.",
+  "p": 1,
+  "tale": "Trettito pluss tre.",
+  "n": 19
+ },
+ {
+  "h": "89a25709",
+  "s": "32 pluss 4.",
+  "p": 1,
+  "tale": "Trettito pluss fire.",
+  "n": 20
+ },
+ {
+  "h": "909249cd",
+  "s": "33 pluss 1.",
+  "p": 1,
+  "tale": "Trettitre pluss en.",
+  "n": 19
+ },
+ {
+  "h": "0e8ac162",
+  "s": "33 pluss 2.",
+  "p": 1,
+  "tale": "Trettitre pluss to.",
+  "n": 19
+ },
+ {
+  "h": "708d9a3f",
+  "s": "33 pluss 3.",
+  "p": 1,
+  "tale": "Trettitre pluss tre.",
+  "n": 20
+ },
+ {
+  "h": "ee99998c",
+  "s": "33 pluss 4.",
+  "p": 1,
+  "tale": "Trettitre pluss fire.",
+  "n": 21
+ },
+ {
+  "h": "0812686a",
+  "s": "34 pluss 1.",
+  "p": 1,
+  "tale": "Trettifire pluss en.",
+  "n": 20
+ },
+ {
+  "h": "2a1959b5",
+  "s": "34 pluss 2.",
+  "p": 1,
+  "tale": "Trettifire pluss to.",
+  "n": 20
+ },
+ {
+  "h": "0816e598",
+  "s": "34 pluss 3.",
+  "p": 1,
+  "tale": "Trettifire pluss tre.",
+  "n": 21
+ },
+ {
+  "h": "aa1ea063",
+  "s": "34 pluss 4.",
+  "p": 1,
+  "tale": "Trettifire pluss fire.",
+  "n": 22
+ },
+ {
+  "h": "3069f037",
+  "s": "35 pluss 1.",
+  "p": 1,
+  "tale": "Trettifem pluss en.",
+  "n": 19
+ },
+ {
+  "h": "4e6c5e08",
+  "s": "35 pluss 2.",
+  "p": 1,
+  "tale": "Trettifem pluss to.",
+  "n": 19
+ },
+ {
+  "h": "b06f36e5",
+  "s": "35 pluss 3.",
+  "p": 1,
+  "tale": "Trettifem pluss tre.",
+  "n": 20
+ },
+ {
+  "h": "ce71a4b6",
+  "s": "35 pluss 4.",
+  "p": 1,
+  "tale": "Trettifem pluss fire.",
+  "n": 21
+ },
+ {
+  "h": "66b05f43",
+  "s": "4 og 6 er ti.",
+  "p": 1,
+  "tale": "Fire og seks er ti.",
+  "n": 19
+ },
+ {
+  "h": "8da33793",
+  "s": "4 pluss 2 pluss 6.",
+  "p": 1,
+  "tale": "Fire pluss to pluss seks.",
+  "n": 25
+ },
+ {
+  "h": "794d10e2",
+  "s": "4 pluss 2.",
+  "p": 1,
+  "tale": "Fire pluss to.",
+  "n": 14
+ },
+ {
+  "h": "3fe9a0f6",
+  "s": "4 pluss 3 pluss 6.",
+  "p": 1,
+  "tale": "Fire pluss tre pluss seks.",
+  "n": 26
+ },
+ {
+  "h": "db4fe9bf",
+  "s": "4 pluss 3.",
+  "p": 1,
+  "tale": "Fire pluss tre.",
+  "n": 15
+ },
+ {
+  "h": "ed4599e9",
+  "s": "4 pluss 4 pluss 6.",
+  "p": 1,
+  "tale": "Fire pluss fire pluss seks.",
+  "n": 27
+ },
+ {
+  "h": "595be90c",
+  "s": "4 pluss 4.",
+  "p": 1,
+  "tale": "Fire pluss fire.",
+  "n": 16
+ },
+ {
+  "h": "bf44381c",
+  "s": "4 pluss 5 pluss 6.",
+  "p": 1,
+  "tale": "Fire pluss fem pluss seks.",
+  "n": 26
+ },
+ {
+  "h": "7b5e5d29",
+  "s": "4 pluss 5.",
+  "p": 1,
+  "tale": "Fire pluss fem.",
+  "n": 15
+ },
+ {
+  "h": "59576bde",
+  "s": "4 pluss 6.",
+  "p": 1,
+  "tale": "Fire pluss seks.",
+  "n": 16
+ },
+ {
+  "h": "88ab383a",
+  "s": "4 pluss 7 pluss 6.",
+  "p": 1,
+  "tale": "Fire pluss sju pluss seks.",
+  "n": 26
+ },
+ {
+  "h": "7b59dffb",
+  "s": "4 pluss 7.",
+  "p": 1,
+  "tale": "Fire pluss sju.",
+  "n": 15
+ },
+ {
+  "h": "d8d500ad",
+  "s": "4 pluss 8 pluss 6.",
+  "p": 1,
+  "tale": "Fire pluss åtte pluss seks.",
+  "n": 27
+ },
+ {
+  "h": "d93e9d78",
+  "s": "4 pluss 8.",
+  "p": 1,
+  "tale": "Fire pluss åtte.",
+  "n": 16
+ },
+ {
+  "h": "fb411195",
+  "s": "4 pluss 9.",
+  "p": 1,
+  "tale": "Fire pluss ni.",
+  "n": 14
+ },
+ {
+  "h": "83e37f37",
+  "s": "4.",
+  "p": 1,
+  "tale": "Fire.",
+  "n": 5
+ },
+ {
+  "h": "2c64a851",
+  "s": "40 pluss 10.",
+  "p": 1,
+  "tale": "Førti pluss ti.",
+  "n": 15
+ },
+ {
+  "h": "96fbef00",
+  "s": "40 pluss 20.",
+  "p": 1,
+  "tale": "Førti pluss tjue.",
+  "n": 17
+ },
+ {
+  "h": "060806a9",
+  "s": "40 pluss 3.",
+  "p": 1,
+  "tale": "Førti pluss tre.",
+  "n": 16
+ },
+ {
+  "h": "25936e5b",
+  "s": "40 pluss 30.",
+  "p": 1,
+  "tale": "Førti pluss tretti.",
+  "n": 19
+ },
+ {
+  "h": "03f6ba62",
+  "s": "40 pluss 4.",
+  "p": 1,
+  "tale": "Førti pluss fire.",
+  "n": 17
+ },
+ {
+  "h": "a944e5c2",
+  "s": "40 pluss 40.",
+  "p": 1,
+  "tale": "Førti pluss førti.",
+  "n": 18
+ },
+ {
+  "h": "179a018e",
+  "s": "41 pluss 1.",
+  "p": 1,
+  "tale": "Førtien pluss en.",
+  "n": 17
+ },
+ {
+  "h": "79a15799",
+  "s": "41 pluss 2.",
+  "p": 1,
+  "tale": "Førtien pluss to.",
+  "n": 17
+ },
+ {
+  "h": "179e7ebc",
+  "s": "41 pluss 3.",
+  "p": 1,
+  "tale": "Førtien pluss tre.",
+  "n": 18
+ },
+ {
+  "h": "99927f6f",
+  "s": "41 pluss 4.",
+  "p": 1,
+  "tale": "Førtien pluss fire.",
+  "n": 19
+ },
+ {
+  "h": "15dbcbed",
+  "s": "42 pluss 1.",
+  "p": 1,
+  "tale": "Førtito pluss en.",
+  "n": 17
+ },
+ {
+  "h": "93d44382",
+  "s": "42 pluss 2.",
+  "p": 1,
+  "tale": "Førtito pluss to.",
+  "n": 17
+ },
+ {
+  "h": "75d652df",
+  "s": "42 pluss 3.",
+  "p": 1,
+  "tale": "Førtito pluss tre.",
+  "n": 18
+ },
+ {
+  "h": "73e31bac",
+  "s": "42 pluss 4.",
+  "p": 1,
+  "tale": "Førtito pluss fire.",
+  "n": 19
+ },
+ {
+  "h": "b3b19810",
+  "s": "43 pluss 1.",
+  "p": 1,
+  "tale": "Førtitre pluss en.",
+  "n": 18
+ },
+ {
+  "h": "95af2a3f",
+  "s": "43 pluss 2.",
+  "p": 1,
+  "tale": "Førtitre pluss to.",
+  "n": 18
+ },
+ {
+  "h": "33ac5162",
+  "s": "43 pluss 3.",
+  "p": 1,
+  "tale": "Førtitre pluss tre.",
+  "n": 19
+ },
+ {
+  "h": "35bd9da9",
+  "s": "43 pluss 4.",
+  "p": 1,
+  "tale": "Førtitre pluss fire.",
+  "n": 20
+ },
+ {
+  "h": "234d7d57",
+  "s": "44 pluss 1.",
+  "p": 1,
+  "tale": "Førtifire pluss en.",
+  "n": 19
+ },
+ {
+  "h": "414feb28",
+  "s": "44 pluss 2.",
+  "p": 1,
+  "tale": "Førtifire pluss to.",
+  "n": 19
+ },
+ {
+  "h": "2351fa85",
+  "s": "44 pluss 3.",
+  "p": 1,
+  "tale": "Førtifire pluss tre.",
+  "n": 20
+ },
+ {
+  "h": "41546856",
+  "s": "44 pluss 4.",
+  "p": 1,
+  "tale": "Førtifire pluss fire.",
+  "n": 21
+ },
+ {
+  "h": "08d8bb0a",
+  "s": "45 pluss 1.",
+  "p": 1,
+  "tale": "Førtifem pluss en.",
+  "n": 18
+ },
+ {
+  "h": "aae075d5",
+  "s": "45 pluss 2.",
+  "p": 1,
+  "tale": "Førtifem pluss to.",
+  "n": 18
+ },
+ {
+  "h": "88de01b8",
+  "s": "45 pluss 3.",
+  "p": 1,
+  "tale": "Førtifem pluss tre.",
+  "n": 19
+ },
+ {
+  "h": "aae4f303",
+  "s": "45 pluss 4.",
+  "p": 1,
+  "tale": "Førtifem pluss fire.",
+  "n": 20
+ },
+ {
+  "h": "0d63de7f",
+  "s": "5 og 5 er ti.",
+  "p": 1,
+  "tale": "Fem og fem er ti.",
+  "n": 17
+ },
+ {
+  "h": "f257d770",
+  "s": "5 pluss 1.",
+  "p": 1,
+  "tale": "Fem pluss en.",
+  "n": 13
+ },
+ {
+  "h": "d075eac1",
+  "s": "5 pluss 2 pluss 5.",
+  "p": 1,
+  "tale": "Fem pluss to pluss fem.",
+  "n": 23
+ },
+ {
+  "h": "d455699f",
+  "s": "5 pluss 2.",
+  "p": 1,
+  "tale": "Fem pluss to.",
+  "n": 13
+ },
+ {
+  "h": "77cdbee4",
+  "s": "5 pluss 3 pluss 5.",
+  "p": 1,
+  "tale": "Fem pluss tre pluss fem.",
+  "n": 24
+ },
+ {
+  "h": "f2535a42",
+  "s": "5 pluss 3.",
+  "p": 1,
+  "tale": "Fem pluss tre.",
+  "n": 14
+ },
+ {
+  "h": "ec9163ab",
+  "s": "5 pluss 4 pluss 5.",
+  "p": 1,
+  "tale": "Fem pluss fire pluss fem.",
+  "n": 25
+ },
+ {
+  "h": "f464a689",
+  "s": "5 pluss 4.",
+  "p": 1,
+  "tale": "Fem pluss fire.",
+  "n": 15
+ },
+ {
+  "h": "d262326c",
+  "s": "5 pluss 5.",
+  "p": 1,
+  "tale": "Fem pluss fem.",
+  "n": 14
+ },
+ {
+  "h": "9516b625",
+  "s": "5 pluss 6 pluss 5.",
+  "p": 1,
+  "tale": "Fem pluss seks pluss fem.",
+  "n": 25
+ },
+ {
+  "h": "745f5fdb",
+  "s": "5 pluss 6.",
+  "p": 1,
+  "tale": "Fem pluss seks.",
+  "n": 15
+ },
+ {
+  "h": "68d21de8",
+  "s": "5 pluss 7 pluss 5.",
+  "p": 1,
+  "tale": "Fem pluss sju pluss fem.",
+  "n": 24
+ },
+ {
+  "h": "525cebbe",
+  "s": "5 pluss 7.",
+  "p": 1,
+  "tale": "Fem pluss sju.",
+  "n": 14
+ },
+ {
+  "h": "682d3b8f",
+  "s": "5 pluss 8 pluss 5.",
+  "p": 1,
+  "tale": "Fem pluss åtte pluss fem.",
+  "n": 25
+ },
+ {
+  "h": "f4469175",
+  "s": "5 pluss 8.",
+  "p": 1,
+  "tale": "Fem pluss åtte.",
+  "n": 15
+ },
+ {
+  "h": "d2441d58",
+  "s": "5 pluss 9.",
+  "p": 1,
+  "tale": "Fem pluss ni.",
+  "n": 13
+ },
+ {
+  "h": "a1e16fda",
+  "s": "5.",
+  "p": 1,
+  "tale": "Fem.",
+  "n": 4
+ },
+ {
+  "h": "c6f7f0bc",
+  "s": "50 pluss 10.",
+  "p": 1,
+  "tale": "Femti pluss ti.",
+  "n": 15
+ },
+ {
+  "h": "5c60aa0d",
+  "s": "50 pluss 20.",
+  "p": 1,
+  "tale": "Femti pluss tjue.",
+  "n": 17
+ },
+ {
+  "h": "cdc92ab2",
+  "s": "50 pluss 30.",
+  "p": 1,
+  "tale": "Femti pluss tretti.",
+  "n": 19
+ },
+ {
+  "h": "ca187ccb",
+  "s": "50 pluss 40.",
+  "p": 1,
+  "tale": "Femti pluss førti.",
+  "n": 18
+ },
+ {
+  "h": "1bd8a6a7",
+  "s": "6 og 4 er ti.",
+  "p": 1,
+  "tale": "Seks og fire er ti.",
+  "n": 19
+ },
+ {
+  "h": "d55d545b",
+  "s": "6 pluss 1.",
+  "p": 1,
+  "tale": "Seks pluss en.",
+  "n": 14
+ },
+ {
+  "h": "7f112b1b",
+  "s": "6 pluss 2 pluss 4.",
+  "p": 1,
+  "tale": "Seks pluss to pluss fire.",
+  "n": 25
+ },
+ {
+  "h": "336026ec",
+  "s": "6 pluss 2.",
+  "p": 1,
+  "tale": "Seks pluss to.",
+  "n": 14
+ },
+ {
+  "h": "ed8758ce",
+  "s": "6 pluss 3 pluss 4.",
+  "p": 1,
+  "tale": "Seks pluss tre pluss fire.",
+  "n": 26
+ },
+ {
+  "h": "55629b09",
+  "s": "6 pluss 3.",
+  "p": 1,
+  "tale": "Seks pluss tre.",
+  "n": 15
+ },
+ {
+  "h": "53514ec2",
+  "s": "6 pluss 4.",
+  "p": 1,
+  "tale": "Seks pluss fire.",
+  "n": 16
+ },
+ {
+  "h": "916b7b24",
+  "s": "6 pluss 5 pluss 4.",
+  "p": 1,
+  "tale": "Seks pluss fem pluss fire.",
+  "n": 26
+ },
+ {
+  "h": "35535e1f",
+  "s": "6 pluss 5.",
+  "p": 1,
+  "tale": "Seks pluss fem.",
+  "n": 15
+ },
+ {
+  "h": "527a6f67",
+  "s": "6 pluss 6 pluss 4.",
+  "p": 1,
+  "tale": "Seks pluss seks pluss fire.",
+  "n": 27
+ },
+ {
+  "h": "5355cbf0",
+  "s": "6 pluss 6.",
+  "p": 1,
+  "tale": "Seks pluss seks.",
+  "n": 16
+ },
+ {
+  "h": "4a4a277a",
+  "s": "6 pluss 7 pluss 4.",
+  "p": 1,
+  "tale": "Seks pluss sju pluss fire.",
+  "n": 26
+ },
+ {
+  "h": "d558d72d",
+  "s": "6 pluss 7.",
+  "p": 1,
+  "tale": "Seks pluss sju.",
+  "n": 15
+ },
+ {
+  "h": "ce9564dd",
+  "s": "6 pluss 8 pluss 4.",
+  "p": 1,
+  "tale": "Seks pluss åtte pluss fire.",
+  "n": 27
+ },
+ {
+  "h": "b3475886",
+  "s": "6 pluss 8.",
+  "p": 1,
+  "tale": "Seks pluss åtte.",
+  "n": 16
+ },
+ {
+  "h": "d549cca3",
+  "s": "6 pluss 9.",
+  "p": 1,
+  "tale": "Seks pluss ni.",
+  "n": 14
+ },
+ {
+  "h": "03e8c5e5",
+  "s": "6.",
+  "p": 1,
+  "tale": "Seks.",
+  "n": 5
+ },
+ {
+  "h": "b1ec522b",
+  "s": "7 og 3 er ti.",
+  "p": 1,
+  "tale": "Sju og tre er ti.",
+  "n": 17
+ },
+ {
+  "h": "e271666e",
+  "s": "7 pluss 1.",
+  "p": 1,
+  "tale": "Sju pluss en.",
+  "n": 13
+ },
+ {
+  "h": "44ba958d",
+  "s": "7 pluss 2 pluss 3.",
+  "p": 1,
+  "tale": "Sju pluss to pluss tre.",
+  "n": 23
+ },
+ {
+  "h": "4478bc79",
+  "s": "7 pluss 2.",
+  "p": 1,
+  "tale": "Sju pluss to.",
+  "n": 13
+ },
+ {
+  "h": "6276ad1c",
+  "s": "7 pluss 3.",
+  "p": 1,
+  "tale": "Sju pluss tre.",
+  "n": 14
+ },
+ {
+  "h": "586f4827",
+  "s": "7 pluss 4 pluss 3.",
+  "p": 1,
+  "tale": "Sju pluss fire pluss tre.",
+  "n": 25
+ },
+ {
+  "h": "6469e44f",
+  "s": "7 pluss 4.",
+  "p": 1,
+  "tale": "Sju pluss fire.",
+  "n": 15
+ },
+ {
+  "h": "01d49cca",
+  "s": "7 pluss 5 pluss 3.",
+  "p": 1,
+  "tale": "Sju pluss fem pluss tre.",
+  "n": 24
+ },
+ {
+  "h": "42677032",
+  "s": "7 pluss 5.",
+  "p": 1,
+  "tale": "Sju pluss fem.",
+  "n": 14
+ },
+ {
+  "h": "8d25f811",
+  "s": "7 pluss 6 pluss 3.",
+  "p": 1,
+  "tale": "Sju pluss seks pluss tre.",
+  "n": 25
+ },
+ {
+  "h": "c46ef89d",
+  "s": "7 pluss 6.",
+  "p": 1,
+  "tale": "Sju pluss seks.",
+  "n": 15
+ },
+ {
+  "h": "cf2e7a04",
+  "s": "7 pluss 7 pluss 3.",
+  "p": 1,
+  "tale": "Sju pluss sju pluss tre.",
+  "n": 24
+ },
+ {
+  "h": "c26cb6e0",
+  "s": "7 pluss 7.",
+  "p": 1,
+  "tale": "Sju pluss sju.",
+  "n": 14
+ },
+ {
+  "h": "01c5765b",
+  "s": "7 pluss 8 pluss 3.",
+  "p": 1,
+  "tale": "Sju pluss åtte pluss tre.",
+  "n": 25
+ },
+ {
+  "h": "c45fee13",
+  "s": "7 pluss 8.",
+  "p": 1,
+  "tale": "Sju pluss åtte.",
+  "n": 15
+ },
+ {
+  "h": "e25ddeb6",
+  "s": "7 pluss 9.",
+  "p": 1,
+  "tale": "Sju pluss ni.",
+  "n": 13
+ },
+ {
+  "h": "a1e5ed08",
+  "s": "7.",
+  "p": 1,
+  "tale": "Sju.",
+  "n": 4
+ },
+ {
+  "h": "d87c18fb",
+  "s": "8 og 2 er ti.",
+  "p": 1,
+  "tale": "Åtte og to er ti.",
+  "n": 17
+ },
+ {
+  "h": "27f285f1",
+  "s": "8 pluss 1.",
+  "p": 1,
+  "tale": "Åtte pluss en.",
+  "n": 14
+ },
+ {
+  "h": "a5eafd86",
+  "s": "8 pluss 2.",
+  "p": 1,
+  "tale": "Åtte pluss to.",
+  "n": 14
+ },
+ {
+  "h": "611fe72e",
+  "s": "8 pluss 3 pluss 2.",
+  "p": 1,
+  "tale": "Åtte pluss tre pluss to.",
+  "n": 24
+ },
+ {
+  "h": "c7ed71a3",
+  "s": "8 pluss 3.",
+  "p": 1,
+  "tale": "Åtte pluss tre.",
+  "n": 15
+ },
+ {
+  "h": "23d6cbe9",
+  "s": "8 pluss 4 pluss 2.",
+  "p": 1,
+  "tale": "Åtte pluss fire pluss to.",
+  "n": 25
+ },
+ {
+  "h": "25e5b6d8",
+  "s": "8 pluss 4.",
+  "p": 1,
+  "tale": "Åtte pluss fire.",
+  "n": 16
+ },
+ {
+  "h": "cf854ddc",
+  "s": "8 pluss 5 pluss 2.",
+  "p": 1,
+  "tale": "Åtte pluss fem pluss to.",
+  "n": 24
+ },
+ {
+  "h": "47e82af5",
+  "s": "8 pluss 5.",
+  "p": 1,
+  "tale": "Åtte pluss fem.",
+  "n": 15
+ },
+ {
+  "h": "8b807ecf",
+  "s": "8 pluss 6 pluss 2.",
+  "p": 1,
+  "tale": "Åtte pluss seks pluss to.",
+  "n": 25
+ },
+ {
+  "h": "25e139aa",
+  "s": "8 pluss 6.",
+  "p": 1,
+  "tale": "Åtte pluss seks.",
+  "n": 16
+ },
+ {
+  "h": "deec5092",
+  "s": "8 pluss 7 pluss 2.",
+  "p": 1,
+  "tale": "Åtte pluss sju pluss to.",
+  "n": 24
+ },
+ {
+  "h": "47e3adc7",
+  "s": "8 pluss 7.",
+  "p": 1,
+  "tale": "Åtte pluss sju.",
+  "n": 15
+ },
+ {
+  "h": "055ff2ed",
+  "s": "8 pluss 8 pluss 2.",
+  "p": 1,
+  "tale": "Åtte pluss åtte pluss to.",
+  "n": 25
+ },
+ {
+  "h": "2603cbec",
+  "s": "8 pluss 8.",
+  "p": 1,
+  "tale": "Åtte pluss åtte.",
+  "n": 16
+ },
+ {
+  "h": "48064009",
+  "s": "8 pluss 9.",
+  "p": 1,
+  "tale": "Åtte pluss ni.",
+  "n": 14
+ },
+ {
+  "h": "8401944b",
+  "s": "8.",
+  "p": 1,
+  "tale": "Åtte.",
+  "n": 5
+ },
+ {
+  "h": "b47ddc9f",
+  "s": "9 og 1 er ti.",
+  "p": 1,
+  "tale": "Ni og en er ti.",
+  "n": 15
+ },
+ {
+  "h": "9f9f37b4",
+  "s": "9 pluss 1.",
+  "p": 1,
+  "tale": "Ni pluss en.",
+  "n": 12
+ },
+ {
+  "h": "41647738",
+  "s": "9 pluss 10.",
+  "p": 1,
+  "tale": "Ni pluss ti.",
+  "n": 12
+ },
+ {
+  "h": "ff99bea6",
+  "s": "9 pluss 3.",
+  "p": 1,
+  "tale": "Ni pluss tre.",
+  "n": 13
+ },
+ {
+  "h": "2197b595",
+  "s": "9 pluss 4.",
+  "p": 1,
+  "tale": "Ni pluss fire.",
+  "n": 14
+ },
+ {
+  "h": "ff954178",
+  "s": "9 pluss 5.",
+  "p": 1,
+  "tale": "Ni pluss fem.",
+  "n": 13
+ },
+ {
+  "h": "a1926ee7",
+  "s": "9 pluss 6.",
+  "p": 1,
+  "tale": "Ni pluss seks.",
+  "n": 14
+ },
+ {
+  "h": "7f8ffaca",
+  "s": "9 pluss 7.",
+  "p": 1,
+  "tale": "Ni pluss sju.",
+  "n": 13
+ },
+ {
+  "h": "a1b50129",
+  "s": "9 pluss 8.",
+  "p": 1,
+  "tale": "Ni pluss åtte.",
+  "n": 14
+ },
+ {
+  "h": "7fb28d0c",
+  "s": "9 pluss 9.",
+  "p": 1,
+  "tale": "Ni pluss ni.",
+  "n": 12
+ },
+ {
+  "h": "21febb6e",
+  "s": "9.",
+  "p": 1,
+  "tale": "Ni.",
+  "n": 3
+ },
+ {
+  "h": "ed961430",
+  "s": "Betal!",
+  "p": 1,
+  "tale": "Betal!",
+  "n": 6
+ },
+ {
+  "h": "f570253a",
+  "s": "Det koster 10 kroner.",
+  "p": 1,
+  "tale": "Det koster ti kroner.",
+  "n": 21
+ },
+ {
+  "h": "f745cd99",
+  "s": "Det koster 11 kroner.",
+  "p": 1,
+  "tale": "Det koster elleve kroner.",
+  "n": 25
+ },
+ {
+  "h": "09037e54",
+  "s": "Det koster 12 kroner.",
+  "p": 1,
+  "tale": "Det koster tolv kroner.",
+  "n": 23
+ },
+ {
+  "h": "b7163373",
+  "s": "Det koster 13 kroner.",
+  "p": 1,
+  "tale": "Det koster tretten kroner.",
+  "n": 26
+ },
+ {
+  "h": "bae185fe",
+  "s": "Det koster 14 kroner.",
+  "p": 1,
+  "tale": "Det koster fjorten kroner.",
+  "n": 26
+ },
+ {
+  "h": "cf56331d",
+  "s": "Det koster 15 kroner.",
+  "p": 1,
+  "tale": "Det koster femten kroner.",
+  "n": 25
+ },
+ {
+  "h": "09009438",
+  "s": "Det koster 16 kroner.",
+  "p": 1,
+  "tale": "Det koster seksten kroner.",
+  "n": 26
+ },
+ {
+  "h": "9f4d7bb7",
+  "s": "Det koster 17 kroner.",
+  "p": 1,
+  "tale": "Det koster sytten kroner.",
+  "n": 25
+ },
+ {
+  "h": "48538232",
+  "s": "Det koster 18 kroner.",
+  "p": 1,
+  "tale": "Det koster atten kroner.",
+  "n": 24
+ },
+ {
+  "h": "578796f1",
+  "s": "Det koster 19 kroner.",
+  "p": 1,
+  "tale": "Det koster nitten kroner.",
+  "n": 25
+ },
+ {
+  "h": "37b08465",
+  "s": "Det koster 20 kroner.",
+  "p": 1,
+  "tale": "Det koster tjue kroner.",
+  "n": 23
+ },
+ {
+  "h": "9b529c95",
+  "s": "Det koster 6 kroner.",
+  "p": 1,
+  "tale": "Det koster seks kroner.",
+  "n": 23
+ },
+ {
+  "h": "e9063b56",
+  "s": "Det koster 7 kroner.",
+  "p": 1,
+  "tale": "Det koster sju kroner.",
+  "n": 22
+ },
+ {
+  "h": "9d06e873",
+  "s": "Det koster 8 kroner.",
+  "p": 1,
+  "tale": "Det koster åtte kroner.",
+  "n": 23
+ },
+ {
+  "h": "eef43354",
+  "s": "Det koster 9 kroner.",
+  "p": 1,
+  "tale": "Det koster ni kroner.",
+  "n": 21
+ },
+ {
+  "h": "c3b84200",
+  "s": "Du har 1.",
+  "p": 1,
+  "tale": "Du har en.",
+  "n": 10
+ },
+ {
+  "h": "e5b638ef",
+  "s": "Du har 2.",
+  "p": 1,
+  "tale": "Du har to.",
+  "n": 10
+ },
+ {
+  "h": "c3b3c4d2",
+  "s": "Du har 3.",
+  "p": 1,
+  "tale": "Du har tre.",
+  "n": 11
+ },
+ {
+  "h": "c5c51119",
+  "s": "Du har 4.",
+  "p": 1,
+  "tale": "Du har fire.",
+  "n": 12
+ },
+ {
+  "h": "63c2383c",
+  "s": "Du har 5.",
+  "p": 1,
+  "tale": "Du har fem.",
+  "n": 11
+ },
+ {
+  "h": "45bfca6b",
+  "s": "Du har 6.",
+  "p": 1,
+  "tale": "Du har seks.",
+  "n": 12
+ },
+ {
+  "h": "63bdbb0e",
+  "s": "Du har 7.",
+  "p": 1,
+  "tale": "Du har sju.",
+  "n": 11
+ },
+ {
+  "h": "c5a6fc05",
+  "s": "Du har 8.",
+  "p": 1,
+  "tale": "Du har åtte.",
+  "n": 12
+ },
+ {
+  "h": "e3a4eca8",
+  "s": "Du har 9.",
+  "p": 1,
+  "tale": "Du har ni.",
+  "n": 10
+ },
+ {
+  "h": "bcd701c3",
+  "s": "Fem og 0.",
+  "p": 1,
+  "tale": "Fem og null.",
+  "n": 12
+ },
+ {
+  "h": "9ad48da6",
+  "s": "Fem og 1.",
+  "p": 1,
+  "tale": "Fem og en.",
+  "n": 10
+ },
+ {
+  "h": "1cdc1611",
+  "s": "Fem og 2.",
+  "p": 1,
+  "tale": "Fem og to.",
+  "n": 10
+ },
+ {
+  "h": "3ada06b4",
+  "s": "Fem og 3.",
+  "p": 1,
+  "tale": "Fem og tre.",
+  "n": 11
+ },
+ {
+  "h": "3ccd3de7",
+  "s": "Fem og 4.",
+  "p": 1,
+  "tale": "Fem og fire.",
+  "n": 12
+ },
+ {
+  "h": "1acac9ca",
+  "s": "Fem og 5.",
+  "p": 1,
+  "tale": "Fem og fem.",
+  "n": 11
+ },
+ {
+  "h": "98c8e83e",
+  "s": "Fyll opp til 5!",
+  "p": 1,
+  "tale": "Fyll opp til fem!",
+  "n": 17
+ },
+ {
+  "h": "c0cb65cd",
+  "s": "Fyll opp til 6!",
+  "p": 1,
+  "tale": "Fyll opp til seks!",
+  "n": 18
+ },
+ {
+  "h": "24ce41d0",
+  "s": "Fyll opp til 7!",
+  "p": 1,
+  "tale": "Fyll opp til sju!",
+  "n": 17
+ },
+ {
+  "h": "1cbcec17",
+  "s": "Fyll opp til 8!",
+  "p": 1,
+  "tale": "Fyll opp til åtte!",
+  "n": 18
+ },
+ {
+  "h": "40bf635a",
+  "s": "Fyll opp til 9!",
+  "p": 1,
+  "tale": "Fyll opp til ni!",
+  "n": 16
+ },
+ {
+  "h": "37fca6a6",
+  "s": "Fyll opp til ti!",
+  "p": 1,
+  "tale": "Fyll opp til ti!",
+  "n": 16
+ },
+ {
+  "h": "8cef5976",
+  "s": "Hopp 1 fram!",
+  "p": 1,
+  "tale": "Hopp en fram!",
+  "n": 13
+ },
+ {
+  "h": "e34c4097",
+  "s": "Hopp 2 fram!",
+  "p": 1,
+  "tale": "Hopp to fram!",
+  "n": 13
+ },
+ {
+  "h": "42b2eab4",
+  "s": "Hopp 3 fram!",
+  "p": 1,
+  "tale": "Hopp tre fram!",
+  "n": 14
+ },
+ {
+  "h": "ab053235",
+  "s": "Hopp 4 fram!",
+  "p": 1,
+  "tale": "Hopp fire fram!",
+  "n": 15
+ },
+ {
+  "h": "0061ba42",
+  "s": "Hopp 5 fram!",
+  "p": 1,
+  "tale": "Hopp fem fram!",
+  "n": 14
+ },
+ {
+  "h": "f8a20c83",
+  "s": "Hopp 6 fram!",
+  "p": 1,
+  "tale": "Hopp seks fram!",
+  "n": 15
+ },
+ {
+  "h": "4f5921c0",
+  "s": "Hopp 7 fram!",
+  "p": 1,
+  "tale": "Hopp sju fram!",
+  "n": 14
+ },
+ {
+  "h": "6557d7e1",
+  "s": "Hopp 8 fram!",
+  "p": 1,
+  "tale": "Hopp åtte fram!",
+  "n": 15
+ },
+ {
+  "h": "390bb1ee",
+  "s": "Hopp 9 fram!",
+  "p": 1,
+  "tale": "Hopp ni fram!",
+  "n": 13
+ },
+ {
+  "h": "506347e7",
+  "s": "Start på 0.",
+  "p": 1,
+  "tale": "Start på null.",
+  "n": 14
+ },
+ {
+  "h": "2e60d3ca",
+  "s": "Start på 1.",
+  "p": 1,
+  "tale": "Start på en.",
+  "n": 12
+ },
+ {
+  "h": "06723f7a",
+  "s": "Start på 10.",
+  "p": 1,
+  "tale": "Start på ti.",
+  "n": 12
+ },
+ {
+  "h": "68751857",
+  "s": "Start på 11.",
+  "p": 1,
+  "tale": "Start på elleve.",
+  "n": 16
+ },
+ {
+  "h": "86778628",
+  "s": "Start på 12.",
+  "p": 1,
+  "tale": "Start på tolv.",
+  "n": 14
+ },
+ {
+  "h": "68799585",
+  "s": "Start på 13.",
+  "p": 1,
+  "tale": "Start på tretten.",
+  "n": 17
+ },
+ {
+  "h": "867c0356",
+  "s": "Start på 14.",
+  "p": 1,
+  "tale": "Start på fjorten.",
+  "n": 17
+ },
+ {
+  "h": "e87edc33",
+  "s": "Start på 15.",
+  "p": 1,
+  "tale": "Start på femten.",
+  "n": 16
+ },
+ {
+  "h": "e68117a4",
+  "s": "Start på 16.",
+  "p": 1,
+  "tale": "Start på seksten.",
+  "n": 17
+ },
+ {
+  "h": "08838bc1",
+  "s": "Start på 17.",
+  "p": 1,
+  "tale": "Start på sytten.",
+  "n": 16
+ },
+ {
+  "h": "66865e52",
+  "s": "Start på 18.",
+  "p": 1,
+  "tale": "Start på atten.",
+  "n": 15
+ },
+ {
+  "h": "8888d26f",
+  "s": "Start på 19.",
+  "p": 1,
+  "tale": "Start på nitten.",
+  "n": 16
+ },
+ {
+  "h": "d0688e95",
+  "s": "Start på 2.",
+  "p": 1,
+  "tale": "Start på to.",
+  "n": 12
+ },
+ {
+  "h": "af75ebbf",
+  "s": "Start på 20.",
+  "p": 1,
+  "tale": "Start på tjue.",
+  "n": 14
+ },
+ {
+  "h": "ae661a78",
+  "s": "Start på 3.",
+  "p": 1,
+  "tale": "Start på tre.",
+  "n": 13
+ },
+ {
+  "h": "d06d0bc3",
+  "s": "Start på 4.",
+  "p": 1,
+  "tale": "Start på fire.",
+  "n": 14
+ },
+ {
+  "h": "ae6a97a6",
+  "s": "Start på 5.",
+  "p": 1,
+  "tale": "Start på fem.",
+  "n": 13
+ },
+ {
+  "h": "30722011",
+  "s": "Start på 6.",
+  "p": 1,
+  "tale": "Start på seks.",
+  "n": 14
+ },
+ {
+  "h": "4e7010b4",
+  "s": "Start på 7.",
+  "p": 1,
+  "tale": "Start på sju.",
+  "n": 13
+ },
+ {
+  "h": "b07766bf",
+  "s": "Start på 8.",
+  "p": 1,
+  "tale": "Start på åtte.",
+  "n": 14
+ },
+ {
+  "h": "4e748de2",
+  "s": "Start på 9.",
+  "p": 1,
+  "tale": "Start på ni.",
+  "n": 12
+ },
+ {
+  "h": "df8b1fb2",
+  "s": "Ti og 0.",
+  "p": 1,
+  "tale": "Ti og null.",
+  "n": 11
+ },
+ {
+  "h": "018d93cf",
+  "s": "Ti og 1.",
+  "p": 1,
+  "tale": "Ti og en.",
+  "n": 9
+ },
+ {
+  "h": "f2c72f2d",
+  "s": "Ti og 10.",
+  "p": 1,
+  "tale": "Ti og ti.",
+  "n": 9
+ },
+ {
+  "h": "5f906660",
+  "s": "Ti og 2.",
+  "p": 1,
+  "tale": "Ti og to.",
+  "n": 9
+ },
+ {
+  "h": "6192a81d",
+  "s": "Ti og 3.",
+  "p": 1,
+  "tale": "Ti og tre.",
+  "n": 10
+ },
+ {
+  "h": "7f9515ee",
+  "s": "Ti og 4.",
+  "p": 1,
+  "tale": "Ti og fire.",
+  "n": 11
+ },
+ {
+  "h": "e197eecb",
+  "s": "Ti og 5.",
+  "p": 1,
+  "tale": "Ti og fem.",
+  "n": 10
+ },
+ {
+  "h": "ff9a5c9c",
+  "s": "Ti og 6.",
+  "p": 1,
+  "tale": "Ti og seks.",
+  "n": 11
+ },
+ {
+  "h": "e19c6bf9",
+  "s": "Ti og 7.",
+  "p": 1,
+  "tale": "Ti og sju.",
+  "n": 10
+ },
+ {
+  "h": "ff77ca5a",
+  "s": "Ti og 8.",
+  "p": 1,
+  "tale": "Ti og åtte.",
+  "n": 11
+ },
+ {
+  "h": "e179d9b7",
+  "s": "Ti og 9.",
+  "p": 1,
+  "tale": "Ti og ni.",
+  "n": 9
+ },
+ {
+  "h": "6f47b60c",
+  "s": "0 og 0 er 0.",
+  "p": 2,
+  "tale": "Null og null er null.",
+  "n": 21
+ },
+ {
+  "h": "c37f940c",
+  "s": "1 og 1 er 2.",
+  "p": 2,
+  "tale": "Én og en er to.",
+  "n": 15
+ },
+ {
+  "h": "cd55716a",
+  "s": "10 og 10 er 20.",
+  "p": 2,
+  "tale": "Ti og ti er tjue.",
+  "n": 17
+ },
+ {
+  "h": "2897d436",
+  "s": "100.",
+  "p": 2,
+  "tale": "Hundre.",
+  "n": 7
+ },
+ {
+  "h": "dcf691b4",
+  "s": "2 og 2 er 4.",
+  "p": 2,
+  "tale": "To og to er fire.",
+  "n": 17
+ },
+ {
+  "h": "570c6848",
+  "s": "3 og 3 er 6.",
+  "p": 2,
+  "tale": "Tre og tre er seks.",
+  "n": 19
+ },
+ {
+  "h": "57500d88",
+  "s": "30.",
+  "p": 2,
+  "tale": "Tretti.",
+  "n": 7
+ },
+ {
+  "h": "2cc178c4",
+  "s": "4 og 4 er 8.",
+  "p": 2,
+  "tale": "Fire og fire er åtte.",
+  "n": 21
+ },
+ {
+  "h": "982fec85",
+  "s": "40.",
+  "p": 2,
+  "tale": "Førti.",
+  "n": 6
+ },
+ {
+  "h": "86b53829",
+  "s": "5 og 5 er 10.",
+  "p": 2,
+  "tale": "Fem og fem er ti.",
+  "n": 17
+ },
+ {
+  "h": "29989f8a",
+  "s": "50.",
+  "p": 2,
+  "tale": "Femti.",
+  "n": 6
+ },
+ {
+  "h": "65e59665",
+  "s": "6 og 6 er 12.",
+  "p": 2,
+  "tale": "Seks og seks er tolv.",
+  "n": 21
+ },
+ {
+  "h": "929be70f",
+  "s": "60.",
+  "p": 2,
+  "tale": "Seksti.",
+  "n": 7
+ },
+ {
+  "h": "b4d61c55",
+  "s": "7 og 7 er 14.",
+  "p": 2,
+  "tale": "Sju og sju er fjorten.",
+  "n": 22
+ },
+ {
+  "h": "22c76594",
+  "s": "70.",
+  "p": 2,
+  "tale": "Sytti.",
+  "n": 6
+ },
+ {
+  "h": "12a00b7d",
+  "s": "8 og 8 er 16.",
+  "p": 2,
+  "tale": "Åtte og åtte er seksten.",
+  "n": 24
+ },
+ {
+  "h": "539f5fa1",
+  "s": "80.",
+  "p": 2,
+  "tale": "Åtti.",
+  "n": 5
+ },
+ {
+  "h": "b01e4d49",
+  "s": "9 og 9 er 18.",
+  "p": 2,
+  "tale": "Ni og ni er atten.",
+  "n": 18
+ },
+ {
+  "h": "c3caabc6",
+  "s": "90.",
+  "p": 2,
+  "tale": "Nitti.",
+  "n": 6
+ },
+ {
+  "h": "3efae629",
+  "s": "Anda er mett og glad!",
+  "p": 2,
+  "tale": "Anda er mett og glad!",
+  "n": 21
+ },
+ {
+  "h": "3819bc94",
+  "s": "Anda er mett.",
+  "p": 2,
+  "tale": "Anda er mett.",
+  "n": 13
+ },
+ {
+  "h": "4ddb113e",
+  "s": "Anda er sulten!",
+  "p": 2,
+  "tale": "Anda er sulten!",
+  "n": 15
+ },
+ {
+  "h": "2e6361d3",
+  "s": "Anda flytter inn på engen.",
+  "p": 2,
+  "tale": "Anda flytter inn på engen.",
+  "n": 26
+ },
+ {
+  "h": "eb288b7f",
+  "s": "Anda ga Tiko en gave!",
+  "p": 2,
+  "tale": "Anda ga Tiko en gave!",
+  "n": 21
+ },
+ {
+  "h": "a3a93b27",
+  "s": "Bare én unna.",
+  "p": 2,
+  "tale": "Bare én unna.",
+  "n": 13
+ },
+ {
+  "h": "ed6a0618",
+  "s": "Beveren er mett og glad!",
+  "p": 2,
+  "tale": "Beveren er mett og glad!",
+  "n": 24
+ },
+ {
+  "h": "0d406b81",
+  "s": "Beveren er mett.",
+  "p": 2,
+  "tale": "Beveren er mett.",
+  "n": 16
+ },
+ {
+  "h": "163d01a3",
+  "s": "Beveren er sulten!",
+  "p": 2,
+  "tale": "Beveren er sulten!",
+  "n": 18
+ },
+ {
+  "h": "c648bb56",
+  "s": "Beveren flytter inn på engen.",
+  "p": 2,
+  "tale": "Beveren flytter inn på engen.",
+  "n": 29
+ },
+ {
+  "h": "7d0fdb06",
+  "s": "Beveren ga Tiko en gave!",
+  "p": 2,
+  "tale": "Beveren ga Tiko en gave!",
+  "n": 24
+ },
+ {
+  "h": "4aa148c9",
+  "s": "Bjørnen er mett og glad!",
+  "p": 2,
+  "tale": "Bjørnen er mett og glad!",
+  "n": 24
+ },
+ {
+  "h": "6a7094b4",
+  "s": "Bjørnen er mett.",
+  "p": 2,
+  "tale": "Bjørnen er mett.",
+  "n": 16
+ },
+ {
+  "h": "6b337d5e",
+  "s": "Bjørnen er sulten!",
+  "p": 2,
+  "tale": "Bjørnen er sulten!",
+  "n": 18
+ },
+ {
+  "h": "a201d033",
+  "s": "Bjørnen flytter inn på engen.",
+  "p": 2,
+  "tale": "Bjørnen flytter inn på engen.",
+  "n": 29
+ },
+ {
+  "h": "7e7a239f",
+  "s": "Bjørnen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Bjørnen ga Tiko en gave!",
+  "n": 24
+ },
+ {
+  "h": "cac899d3",
+  "s": "Da reiser vi videre!",
+  "p": 2,
+  "tale": "Da reiser vi videre!",
+  "n": 20
+ },
+ {
+  "h": "44bfdddd",
+  "s": "Den er ikke åpen ennå.",
+  "p": 2,
+  "tale": "Den er ikke åpen ennå.",
+  "n": 22
+ },
+ {
+  "h": "9db5ae6f",
+  "s": "Det er for mye.",
+  "p": 2,
+  "tale": "Det er for mye.",
+  "n": 15
+ },
+ {
+  "h": "2fe19a46",
+  "s": "Det har vokst en ny blomst på engen.",
+  "p": 2,
+  "tale": "Det har vokst en ny blomst på engen.",
+  "n": 36
+ },
+ {
+  "h": "4dc7299c",
+  "s": "Det kiler!",
+  "p": 2,
+  "tale": "Det kiler!",
+  "n": 10
+ },
+ {
+  "h": "ee7a03dd",
+  "s": "Dobbelt av 0!",
+  "p": 2,
+  "tale": "Dobbelt av null!",
+  "n": 16
+ },
+ {
+  "h": "527cdfe0",
+  "s": "Dobbelt av 1!",
+  "p": 2,
+  "tale": "Dobbelt av en!",
+  "n": 14
+ },
+ {
+  "h": "1fbe5aa6",
+  "s": "Dobbelt av 10!",
+  "p": 2,
+  "tale": "Dobbelt av ti!",
+  "n": 14
+ },
+ {
+  "h": "e27573cb",
+  "s": "Dobbelt av 2!",
+  "p": 2,
+  "tale": "Dobbelt av to!",
+  "n": 14
+ },
+ {
+  "h": "0677eb0e",
+  "s": "Dobbelt av 3!",
+  "p": 2,
+  "tale": "Dobbelt av tre!",
+  "n": 15
+ },
+ {
+  "h": "8683ed81",
+  "s": "Dobbelt av 4!",
+  "p": 2,
+  "tale": "Dobbelt av fire!",
+  "n": 16
+ },
+ {
+  "h": "ea86c984",
+  "s": "Dobbelt av 5!",
+  "p": 2,
+  "tale": "Dobbelt av fem!",
+  "n": 15
+ },
+ {
+  "h": "7a7f5d6f",
+  "s": "Dobbelt av 6!",
+  "p": 2,
+  "tale": "Dobbelt av seks!",
+  "n": 16
+ },
+ {
+  "h": "5e816ff2",
+  "s": "Dobbelt av 7!",
+  "p": 2,
+  "tale": "Dobbelt av sju!",
+  "n": 15
+ },
+ {
+  "h": "fe669555",
+  "s": "Dobbelt av 8!",
+  "p": 2,
+  "tale": "Dobbelt av åtte!",
+  "n": 16
+ },
+ {
+  "h": "e268a7d8",
+  "s": "Dobbelt av 9!",
+  "p": 2,
+  "tale": "Dobbelt av ni!",
+  "n": 14
+ },
+ {
+  "h": "4238df36",
+  "s": "Dragen er mett og glad!",
+  "p": 2,
+  "tale": "Dragen er mett og glad!",
+  "n": 23
+ },
+ {
+  "h": "883d04c7",
+  "s": "Dragen er mett.",
+  "p": 2,
+  "tale": "Dragen er mett.",
+  "n": 15
+ },
+ {
+  "h": "df67bed5",
+  "s": "Dragen er sulten!",
+  "p": 2,
+  "tale": "Dragen er sulten!",
+  "n": 17
+ },
+ {
+  "h": "91311210",
+  "s": "Dragen flytter inn på engen.",
+  "p": 2,
+  "tale": "Dragen flytter inn på engen.",
+  "n": 28
+ },
+ {
+  "h": "5d9da414",
+  "s": "Dragen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Dragen ga Tiko en gave!",
+  "n": 23
+ },
+ {
+  "h": "21bf012d",
+  "s": "Du ga deg ikke!",
+  "p": 2,
+  "tale": "Du ga deg ikke!",
+  "n": 15
+ },
+ {
+  "h": "45bb4d3d",
+  "s": "Du har 0.",
+  "p": 2,
+  "tale": "Du har null.",
+  "n": 12
+ },
+ {
+  "h": "695a027c",
+  "s": "Du har 10.",
+  "p": 2,
+  "tale": "Du har ti.",
+  "n": 10
+ },
+ {
+  "h": "cb5cdb59",
+  "s": "Du har 11.",
+  "p": 2,
+  "tale": "Du har elleve.",
+  "n": 14
+ },
+ {
+  "h": "6955854e",
+  "s": "Du har 12.",
+  "p": 2,
+  "tale": "Du har tolv.",
+  "n": 12
+ },
+ {
+  "h": "4b5794ab",
+  "s": "Du har 13.",
+  "p": 2,
+  "tale": "Du har tretten.",
+  "n": 15
+ },
+ {
+  "h": "c9500c40",
+  "s": "Du har 14.",
+  "p": 2,
+  "tale": "Du har fjorten.",
+  "n": 15
+ },
+ {
+  "h": "4b53177d",
+  "s": "Du har 15.",
+  "p": 2,
+  "tale": "Du har femten.",
+  "n": 14
+ },
+ {
+  "h": "c94b8f12",
+  "s": "Du har 16.",
+  "p": 2,
+  "tale": "Du har seksten.",
+  "n": 15
+ },
+ {
+  "h": "eb4e032f",
+  "s": "Du har 17.",
+  "p": 2,
+  "tale": "Du har sytten.",
+  "n": 14
+ },
+ {
+  "h": "49464864",
+  "s": "Du har 18.",
+  "p": 2,
+  "tale": "Du har atten.",
+  "n": 13
+ },
+ {
+  "h": "6b48bc81",
+  "s": "Du har 19.",
+  "p": 2,
+  "tale": "Du har nitten.",
+  "n": 14
+ },
+ {
+  "h": "fec2bbcd",
+  "s": "Du har 20.",
+  "p": 2,
+  "tale": "Du har tjue.",
+  "n": 12
+ },
+ {
+  "h": "7b8859ee",
+  "s": "Du klarte det.",
+  "p": 2,
+  "tale": "Du klarte det.",
+  "n": 14
+ },
+ {
+  "h": "f49f1c2c",
+  "s": "Du klarte hele Elva!",
+  "p": 2,
+  "tale": "Du klarte hele Elva!",
+  "n": 20
+ },
+ {
+  "h": "b146e8c4",
+  "s": "Du klarte hele Fjellet!",
+  "p": 2,
+  "tale": "Du klarte hele Fjellet!",
+  "n": 23
+ },
+ {
+  "h": "5fc4546b",
+  "s": "Du klarte hele Grotta!",
+  "p": 2,
+  "tale": "Du klarte hele Grotta!",
+  "n": 22
+ },
+ {
+  "h": "72b83986",
+  "s": "Du klarte hele Gården!",
+  "p": 2,
+  "tale": "Du klarte hele Gården!",
+  "n": 22
+ },
+ {
+  "h": "619dfe64",
+  "s": "Du klarte hele Rommet!",
+  "p": 2,
+  "tale": "Du klarte hele Rommet!",
+  "n": 22
+ },
+ {
+  "h": "ab237e45",
+  "s": "Du klarte hele Skogen!",
+  "p": 2,
+  "tale": "Du klarte hele Skogen!",
+  "n": 22
+ },
+ {
+  "h": "b54d99eb",
+  "s": "Du klarte hele Stranda!",
+  "p": 2,
+  "tale": "Du klarte hele Stranda!",
+  "n": 23
+ },
+ {
+  "h": "d4c795cd",
+  "s": "Du klarte hele Torget!",
+  "p": 2,
+  "tale": "Du klarte hele Torget!",
+  "n": 22
+ },
+ {
+  "h": "aee4cbc1",
+  "s": "Du så det med en gang!",
+  "p": 2,
+  "tale": "Du så det med en gang!",
+  "n": 22
+ },
+ {
+  "h": "47a0fe60",
+  "s": "Dyrene sover på engen.",
+  "p": 2,
+  "tale": "Dyrene sover på engen.",
+  "n": 22
+ },
+ {
+  "h": "58256f8b",
+  "s": "Ekornet er mett og glad!",
+  "p": 2,
+  "tale": "Ekornet er mett og glad!",
+  "n": 24
+ },
+ {
+  "h": "b91e2aee",
+  "s": "Ekornet er mett.",
+  "p": 2,
+  "tale": "Ekornet er mett.",
+  "n": 16
+ },
+ {
+  "h": "834e813c",
+  "s": "Ekornet er sulten!",
+  "p": 2,
+  "tale": "Ekornet er sulten!",
+  "n": 18
+ },
+ {
+  "h": "58f56b51",
+  "s": "Ekornet flytter inn på engen.",
+  "p": 2,
+  "tale": "Ekornet flytter inn på engen.",
+  "n": 29
+ },
+ {
+  "h": "c83db6b9",
+  "s": "Ekornet ga Tiko en gave!",
+  "p": 2,
+  "tale": "Ekornet ga Tiko en gave!",
+  "n": 24
+ },
+ {
+  "h": "42036f43",
+  "s": "Elefanten er mett og glad!",
+  "p": 2,
+  "tale": "Elefanten er mett og glad!",
+  "n": 26
+ },
+ {
+  "h": "c23ce056",
+  "s": "Elefanten er mett.",
+  "p": 2,
+  "tale": "Elefanten er mett.",
+  "n": 18
+ },
+ {
+  "h": "d1426344",
+  "s": "Elefanten er sulten!",
+  "p": 2,
+  "tale": "Elefanten er sulten!",
+  "n": 20
+ },
+ {
+  "h": "11876bd9",
+  "s": "Elefanten flytter inn på engen.",
+  "p": 2,
+  "tale": "Elefanten flytter inn på engen.",
+  "n": 31
+ },
+ {
+  "h": "bb4f9461",
+  "s": "Elefanten ga Tiko en gave!",
+  "p": 2,
+  "tale": "Elefanten ga Tiko en gave!",
+  "n": 26
+ },
+ {
+  "h": "2f131524",
+  "s": "Elgen er mett og glad!",
+  "p": 2,
+  "tale": "Elgen er mett og glad!",
+  "n": 22
+ },
+ {
+  "h": "20acb67d",
+  "s": "Elgen er mett.",
+  "p": 2,
+  "tale": "Elgen er mett.",
+  "n": 14
+ },
+ {
+  "h": "8a7420af",
+  "s": "Elgen er sulten!",
+  "p": 2,
+  "tale": "Elgen er sulten!",
+  "n": 16
+ },
+ {
+  "h": "31954652",
+  "s": "Elgen flytter inn på engen.",
+  "p": 2,
+  "tale": "Elgen flytter inn på engen.",
+  "n": 27
+ },
+ {
+  "h": "171b7342",
+  "s": "Elgen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Elgen ga Tiko en gave!",
+  "n": 22
+ },
+ {
+  "h": "b9cd2a77",
+  "s": "En ny blomst har vokst på engen.",
+  "p": 2,
+  "tale": "En ny blomst har vokst på engen.",
+  "n": 32
+ },
+ {
+  "h": "cdd9eba8",
+  "s": "Enhjørningen er mett og glad!",
+  "p": 2,
+  "tale": "Enhjørningen er mett og glad!",
+  "n": 29
+ },
+ {
+  "h": "58906811",
+  "s": "Enhjørningen er mett.",
+  "p": 2,
+  "tale": "Enhjørningen er mett.",
+  "n": 21
+ },
+ {
+  "h": "9ae7d353",
+  "s": "Enhjørningen er sulten!",
+  "p": 2,
+  "tale": "Enhjørningen er sulten!",
+  "n": 23
+ },
+ {
+  "h": "3e48dbe6",
+  "s": "Enhjørningen flytter inn på engen.",
+  "p": 2,
+  "tale": "Enhjørningen flytter inn på engen.",
+  "n": 34
+ },
+ {
+  "h": "534527b6",
+  "s": "Enhjørningen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Enhjørningen ga Tiko en gave!",
+  "n": 29
+ },
+ {
+  "h": "0dbe18f9",
+  "s": "Fem pluss tre er åtte.",
+  "p": 2,
+  "tale": "Fem pluss tre er åtte.",
+  "n": 22
+ },
+ {
+  "h": "c0811649",
+  "s": "Flaggermusa er mett og glad!",
+  "p": 2,
+  "tale": "Flaggermusa er mett og glad!",
+  "n": 28
+ },
+ {
+  "h": "da2a3234",
+  "s": "Flaggermusa er mett.",
+  "p": 2,
+  "tale": "Flaggermusa er mett.",
+  "n": 20
+ },
+ {
+  "h": "ee6416de",
+  "s": "Flaggermusa er sulten!",
+  "p": 2,
+  "tale": "Flaggermusa er sulten!",
+  "n": 22
+ },
+ {
+  "h": "1d9745b3",
+  "s": "Flaggermusa flytter inn på engen.",
+  "p": 2,
+  "tale": "Flaggermusa flytter inn på engen.",
+  "n": 33
+ },
+ {
+  "h": "f459f11f",
+  "s": "Flaggermusa ga Tiko en gave!",
+  "p": 2,
+  "tale": "Flaggermusa ga Tiko en gave!",
+  "n": 28
+ },
+ {
+  "h": "3d71ae9f",
+  "s": "For mange!",
+  "p": 2,
+  "tale": "For mange!",
+  "n": 10
+ },
+ {
+  "h": "06ea7017",
+  "s": "For mye penger!",
+  "p": 2,
+  "tale": "For mye penger!",
+  "n": 15
+ },
+ {
+  "h": "e17ea36b",
+  "s": "Frosken er mett og glad!",
+  "p": 2,
+  "tale": "Frosken er mett og glad!",
+  "n": 24
+ },
+ {
+  "h": "98739fce",
+  "s": "Frosken er mett.",
+  "p": 2,
+  "tale": "Frosken er mett.",
+  "n": 16
+ },
+ {
+  "h": "97b4481c",
+  "s": "Frosken er sulten!",
+  "p": 2,
+  "tale": "Frosken er sulten!",
+  "n": 18
+ },
+ {
+  "h": "ff0fb4f1",
+  "s": "Frosken flytter inn på engen.",
+  "p": 2,
+  "tale": "Frosken flytter inn på engen.",
+  "n": 29
+ },
+ {
+  "h": "f95ee199",
+  "s": "Frosken ga Tiko en gave!",
+  "p": 2,
+  "tale": "Frosken ga Tiko en gave!",
+  "n": 24
+ },
+ {
+  "h": "0cd05a9f",
+  "s": "Fyll opp til 0!",
+  "p": 2,
+  "tale": "Fyll opp til null!",
+  "n": 18
+ },
+ {
+  "h": "30d2d1e2",
+  "s": "Fyll opp til 1!",
+  "p": 2,
+  "tale": "Fyll opp til en!",
+  "n": 16
+ },
+ {
+  "h": "a2bb6b6c",
+  "s": "Fyll opp til 10!",
+  "p": 2,
+  "tale": "Fyll opp til ti!",
+  "n": 16
+ },
+ {
+  "h": "3eb88f69",
+  "s": "Fyll opp til 11!",
+  "p": 2,
+  "tale": "Fyll opp til elleve!",
+  "n": 20
+ },
+ {
+  "h": "56b6769a",
+  "s": "Fyll opp til 12!",
+  "p": 2,
+  "tale": "Fyll opp til tolv!",
+  "n": 18
+ },
+ {
+  "h": "32b3ff57",
+  "s": "Fyll opp til 13!",
+  "p": 2,
+  "tale": "Fyll opp til tretten!",
+  "n": 21
+ },
+ {
+  "h": "cab11d08",
+  "s": "Fyll opp til 14!",
+  "p": 2,
+  "tale": "Fyll opp til fjorten!",
+  "n": 21
+ },
+ {
+  "h": "a6aea5c5",
+  "s": "Fyll opp til 15!",
+  "p": 2,
+  "tale": "Fyll opp til femten!",
+  "n": 20
+ },
+ {
+  "h": "beac8cf6",
+  "s": "Fyll opp til 16!",
+  "p": 2,
+  "tale": "Fyll opp til seksten!",
+  "n": 21
+ },
+ {
+  "h": "9aaa15b3",
+  "s": "Fyll opp til 17!",
+  "p": 2,
+  "tale": "Fyll opp til sytten!",
+  "n": 20
+ },
+ {
+  "h": "d2cf3eb4",
+  "s": "Fyll opp til 18!",
+  "p": 2,
+  "tale": "Fyll opp til atten!",
+  "n": 19
+ },
+ {
+  "h": "aeccc771",
+  "s": "Fyll opp til 19!",
+  "p": 2,
+  "tale": "Fyll opp til nitten!",
+  "n": 20
+ },
+ {
+  "h": "98d5b431",
+  "s": "Fyll opp til 2!",
+  "p": 2,
+  "tale": "Fyll opp til to!",
+  "n": 16
+ },
+ {
+  "h": "2490093d",
+  "s": "Fyll opp til 20!",
+  "p": 2,
+  "tale": "Fyll opp til tjue!",
+  "n": 18
+ },
+ {
+  "h": "bcd82b74",
+  "s": "Fyll opp til 3!",
+  "p": 2,
+  "tale": "Fyll opp til tre!",
+  "n": 17
+ },
+ {
+  "h": "b4c6d5bb",
+  "s": "Fyll opp til 4!",
+  "p": 2,
+  "tale": "Fyll opp til fire!",
+  "n": 18
+ },
+ {
+  "h": "93587b67",
+  "s": "Geita er mett og glad!",
+  "p": 2,
+  "tale": "Geita er mett og glad!",
+  "n": 22
+ },
+ {
+  "h": "047571fa",
+  "s": "Geita er mett.",
+  "p": 2,
+  "tale": "Geita er mett.",
+  "n": 14
+ },
+ {
+  "h": "7fb386b8",
+  "s": "Geita er sulten!",
+  "p": 2,
+  "tale": "Geita er sulten!",
+  "n": 16
+ },
+ {
+  "h": "f12d1e5d",
+  "s": "Geita flytter inn på engen.",
+  "p": 2,
+  "tale": "Geita flytter inn på engen.",
+  "n": 27
+ },
+ {
+  "h": "ca2a5185",
+  "s": "Geita ga Tiko en gave!",
+  "p": 2,
+  "tale": "Geita ga Tiko en gave!",
+  "n": 22
+ },
+ {
+  "h": "fb68ddfa",
+  "s": "God morgen!",
+  "p": 2,
+  "tale": "God morgen!",
+  "n": 11
+ },
+ {
+  "h": "266199ea",
+  "s": "Grevlingen er mett og glad!",
+  "p": 2,
+  "tale": "Grevlingen er mett og glad!",
+  "n": 27
+ },
+ {
+  "h": "fb9880fb",
+  "s": "Grevlingen er mett.",
+  "p": 2,
+  "tale": "Grevlingen er mett.",
+  "n": 19
+ },
+ {
+  "h": "ec0f5ad9",
+  "s": "Grevlingen er sulten!",
+  "p": 2,
+  "tale": "Grevlingen er sulten!",
+  "n": 21
+ },
+ {
+  "h": "c5efaa24",
+  "s": "Grevlingen flytter inn på engen.",
+  "p": 2,
+  "tale": "Grevlingen flytter inn på engen.",
+  "n": 32
+ },
+ {
+  "h": "66cadad8",
+  "s": "Grevlingen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Grevlingen ga Tiko en gave!",
+  "n": 27
+ },
+ {
+  "h": "996c2ba7",
+  "s": "Grisen er mett og glad!",
+  "p": 2,
+  "tale": "Grisen er mett og glad!",
+  "n": 23
+ },
+ {
+  "h": "1753963a",
+  "s": "Grisen er mett.",
+  "p": 2,
+  "tale": "Grisen er mett.",
+  "n": 15
+ },
+ {
+  "h": "6dba2ff8",
+  "s": "Grisen er sulten!",
+  "p": 2,
+  "tale": "Grisen er sulten!",
+  "n": 17
+ },
+ {
+  "h": "40c2531d",
+  "s": "Grisen flytter inn på engen.",
+  "p": 2,
+  "tale": "Grisen flytter inn på engen.",
+  "n": 28
+ },
+ {
+  "h": "81fc7fc5",
+  "s": "Grisen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Grisen ga Tiko en gave!",
+  "n": 23
+ },
+ {
+  "h": "e57ded44",
+  "s": "Hei!",
+  "p": 2,
+  "tale": "Hei!",
+  "n": 4
+ },
+ {
+  "h": "bf42709e",
+  "s": "Her bor vennen din.",
+  "p": 2,
+  "tale": "Her bor vennen din.",
+  "n": 19
+ },
+ {
+  "h": "190da760",
+  "s": "Her flytter dyrene du mater inn.",
+  "p": 2,
+  "tale": "Her flytter dyrene du mater inn.",
+  "n": 32
+ },
+ {
+  "h": "5021984c",
+  "s": "Hesten er mett og glad!",
+  "p": 2,
+  "tale": "Hesten er mett og glad!",
+  "n": 23
+ },
+ {
+  "h": "ff0655d5",
+  "s": "Hesten er mett.",
+  "p": 2,
+  "tale": "Hesten er mett.",
+  "n": 15
+ },
+ {
+  "h": "4047f8c7",
+  "s": "Hesten er sulten!",
+  "p": 2,
+  "tale": "Hesten er sulten!",
+  "n": 17
+ },
+ {
+  "h": "b7598bea",
+  "s": "Hesten flytter inn på engen.",
+  "p": 2,
+  "tale": "Hesten flytter inn på engen.",
+  "n": 28
+ },
+ {
+  "h": "95489ada",
+  "s": "Hesten ga Tiko en gave!",
+  "p": 2,
+  "tale": "Hesten ga Tiko en gave!",
+  "n": 23
+ },
+ {
+  "h": "71862604",
+  "s": "Hihi!",
+  "p": 2,
+  "tale": "Hihi!",
+  "n": 5
+ },
+ {
+  "h": "7916b669",
+  "s": "Hmm, prøv en gang til.",
+  "p": 2,
+  "tale": "Hmm, prøv en gang til.",
+  "n": 22
+ },
+ {
+  "h": "611af527",
+  "s": "Hunden er mett og glad!",
+  "p": 2,
+  "tale": "Hunden er mett og glad!",
+  "n": 23
+ },
+ {
+  "h": "fe68afba",
+  "s": "Hunden er mett.",
+  "p": 2,
+  "tale": "Hunden er mett.",
+  "n": 15
+ },
+ {
+  "h": "7688a578",
+  "s": "Hunden er sulten!",
+  "p": 2,
+  "tale": "Hunden er sulten!",
+  "n": 17
+ },
+ {
+  "h": "afcee49d",
+  "s": "Hunden flytter inn på engen.",
+  "p": 2,
+  "tale": "Hunden flytter inn på engen.",
+  "n": 28
+ },
+ {
+  "h": "49ab4945",
+  "s": "Hunden ga Tiko en gave!",
+  "p": 2,
+  "tale": "Hunden ga Tiko en gave!",
+  "n": 23
+ },
+ {
+  "h": "20a9c0d1",
+  "s": "Hvalen er mett og glad!",
+  "p": 2,
+  "tale": "Hvalen er mett og glad!",
+  "n": 23
+ },
+ {
+  "h": "1102182c",
+  "s": "Hvalen er mett.",
+  "p": 2,
+  "tale": "Hvalen er mett.",
+  "n": 15
+ },
+ {
+  "h": "97bafcd6",
+  "s": "Hvalen er sulten!",
+  "p": 2,
+  "tale": "Hvalen er sulten!",
+  "n": 17
+ },
+ {
+  "h": "6bbf450b",
+  "s": "Hvalen flytter inn på engen.",
+  "p": 2,
+  "tale": "Hvalen flytter inn på engen.",
+  "n": 28
+ },
+ {
+  "h": "547e5dd7",
+  "s": "Hvalen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Hvalen ga Tiko en gave!",
+  "n": 23
+ },
+ {
+  "h": "07d5b26d",
+  "s": "Hvor mange er igjen?",
+  "p": 2,
+  "tale": "Hvor mange er igjen?",
+  "n": 20
+ },
+ {
+  "h": "2a44f0e5",
+  "s": "Hvor mange tomme ruter?",
+  "p": 2,
+  "tale": "Hvor mange tomme ruter?",
+  "n": 23
+ },
+ {
+  "h": "db1d15c9",
+  "s": "Høna er mett og glad!",
+  "p": 2,
+  "tale": "Høna er mett og glad!",
+  "n": 21
+ },
+ {
+  "h": "f3d3c1b4",
+  "s": "Høna er mett.",
+  "p": 2,
+  "tale": "Høna er mett.",
+  "n": 13
+ },
+ {
+  "h": "6252f25e",
+  "s": "Høna er sulten!",
+  "p": 2,
+  "tale": "Høna er sulten!",
+  "n": 15
+ },
+ {
+  "h": "ae373533",
+  "s": "Høna flytter inn på engen.",
+  "p": 2,
+  "tale": "Høna flytter inn på engen.",
+  "n": 26
+ },
+ {
+  "h": "0ef5f09f",
+  "s": "Høna ga Tiko en gave!",
+  "p": 2,
+  "tale": "Høna ga Tiko en gave!",
+  "n": 21
+ },
+ {
+  "h": "6275d6d9",
+  "s": "Isbjørnen er mett og glad!",
+  "p": 2,
+  "tale": "Isbjørnen er mett og glad!",
+  "n": 26
+ },
+ {
+  "h": "11e8f5c4",
+  "s": "Isbjørnen er mett.",
+  "p": 2,
+  "tale": "Isbjørnen er mett.",
+  "n": 18
+ },
+ {
+  "h": "632d444e",
+  "s": "Isbjørnen er sulten!",
+  "p": 2,
+  "tale": "Isbjørnen er sulten!",
+  "n": 20
+ },
+ {
+  "h": "8606e403",
+  "s": "Isbjørnen flytter inn på engen.",
+  "p": 2,
+  "tale": "Isbjørnen flytter inn på engen.",
+  "n": 31
+ },
+ {
+  "h": "048dcacf",
+  "s": "Isbjørnen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Isbjørnen ga Tiko en gave!",
+  "n": 26
+ },
+ {
+  "h": "9ced616f",
+  "s": "Ja!",
+  "p": 2,
+  "tale": "Ja!",
+  "n": 3
+ },
+ {
+  "h": "be9422e9",
+  "s": "Jeg er Tiko.",
+  "p": 2,
+  "tale": "Jeg er Tiko.",
+  "n": 12
+ },
+ {
+  "h": "cf1e2834",
+  "s": "Jeg heter Tiko, og jeg er sulten.",
+  "p": 2,
+  "tale": "Jeg heter Tiko, og jeg er sulten.",
+  "n": 33
+ },
+ {
+  "h": "2b97a2b9",
+  "s": "Kaninen er mett og glad!",
+  "p": 2,
+  "tale": "Kaninen er mett og glad!",
+  "n": 24
+ },
+ {
+  "h": "5fa8d4a4",
+  "s": "Kaninen er mett.",
+  "p": 2,
+  "tale": "Kaninen er mett.",
+  "n": 16
+ },
+ {
+  "h": "ba1e132e",
+  "s": "Kaninen er sulten!",
+  "p": 2,
+  "tale": "Kaninen er sulten!",
+  "n": 18
+ },
+ {
+  "h": "81e756a3",
+  "s": "Kaninen flytter inn på engen.",
+  "p": 2,
+  "tale": "Kaninen flytter inn på engen.",
+  "n": 29
+ },
+ {
+  "h": "6d9a452f",
+  "s": "Kaninen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Kaninen ga Tiko en gave!",
+  "n": 24
+ },
+ {
+  "h": "d700cbec",
+  "s": "Katten er mett og glad!",
+  "p": 2,
+  "tale": "Katten er mett og glad!",
+  "n": 23
+ },
+ {
+  "h": "1cf637f5",
+  "s": "Katten er mett.",
+  "p": 2,
+  "tale": "Katten er mett.",
+  "n": 15
+ },
+ {
+  "h": "9d0ff8e7",
+  "s": "Katten er sulten!",
+  "p": 2,
+  "tale": "Katten er sulten!",
+  "n": 17
+ },
+ {
+  "h": "04d90a4a",
+  "s": "Katten flytter inn på engen.",
+  "p": 2,
+  "tale": "Katten flytter inn på engen.",
+  "n": 28
+ },
+ {
+  "h": "8c99ddfa",
+  "s": "Katten ga Tiko en gave!",
+  "p": 2,
+  "tale": "Katten ga Tiko en gave!",
+  "n": 23
+ },
+ {
+  "h": "c50c1a51",
+  "s": "Klapp den!",
+  "p": 2,
+  "tale": "Klapp den!",
+  "n": 10
+ },
+ {
+  "h": "c4f1f84e",
+  "s": "Krabben er mett og glad!",
+  "p": 2,
+  "tale": "Krabben er mett og glad!",
+  "n": 24
+ },
+ {
+  "h": "cbaf600f",
+  "s": "Krabben er mett.",
+  "p": 2,
+  "tale": "Krabben er mett.",
+  "n": 16
+ },
+ {
+  "h": "36c20c3d",
+  "s": "Krabben er sulten!",
+  "p": 2,
+  "tale": "Krabben er sulten!",
+  "n": 18
+ },
+ {
+  "h": "801bd8d8",
+  "s": "Krabben flytter inn på engen.",
+  "p": 2,
+  "tale": "Krabben flytter inn på engen.",
+  "n": 29
+ },
+ {
+  "h": "a573617c",
+  "s": "Krabben ga Tiko en gave!",
+  "p": 2,
+  "tale": "Krabben ga Tiko en gave!",
+  "n": 24
+ },
+ {
+  "h": "22939306",
+  "s": "Kua er mett og glad!",
+  "p": 2,
+  "tale": "Kua er mett og glad!",
+  "n": 20
+ },
+ {
+  "h": "bf46e3d7",
+  "s": "Kua er mett.",
+  "p": 2,
+  "tale": "Kua er mett.",
+  "n": 12
+ },
+ {
+  "h": "60e96e45",
+  "s": "Kua er sulten!",
+  "p": 2,
+  "tale": "Kua er sulten!",
+  "n": 14
+ },
+ {
+  "h": "e4d3ede0",
+  "s": "Kua flytter inn på engen.",
+  "p": 2,
+  "tale": "Kua flytter inn på engen.",
+  "n": 25
+ },
+ {
+  "h": "5ef55784",
+  "s": "Kua ga Tiko en gave!",
+  "p": 2,
+  "tale": "Kua ga Tiko en gave!",
+  "n": 20
+ },
+ {
+  "h": "23e84df1",
+  "s": "Legg mat på brettet først!",
+  "p": 2,
+  "tale": "Legg mat på brettet først!",
+  "n": 26
+ },
+ {
+  "h": "711cb5be",
+  "s": "Legg mat på brettet.",
+  "p": 2,
+  "tale": "Legg mat på brettet.",
+  "n": 20
+ },
+ {
+  "h": "1bacfc17",
+  "s": "Lekekjøkkenet!",
+  "p": 2,
+  "tale": "Lekekjøkkenet!",
+  "n": 14
+ },
+ {
+  "h": "ed9898e5",
+  "s": "Litt flere!",
+  "p": 2,
+  "tale": "Litt flere!",
+  "n": 11
+ },
+ {
+  "h": "ca705b8d",
+  "s": "Litt mer!",
+  "p": 2,
+  "tale": "Litt mer!",
+  "n": 9
+ },
+ {
+  "h": "bd507dd6",
+  "s": "Lynrask!",
+  "p": 2,
+  "tale": "Lynrask!",
+  "n": 8
+ },
+ {
+  "h": "e83cb4c7",
+  "s": "Musa er mett og glad!",
+  "p": 2,
+  "tale": "Musa er mett og glad!",
+  "n": 21
+ },
+ {
+  "h": "1db9a2da",
+  "s": "Musa er mett.",
+  "p": 2,
+  "tale": "Musa er mett.",
+  "n": 13
+ },
+ {
+  "h": "680d7018",
+  "s": "Musa er sulten!",
+  "p": 2,
+  "tale": "Musa er sulten!",
+  "n": 15
+ },
+ {
+  "h": "565ab1fd",
+  "s": "Musa flytter inn på engen.",
+  "p": 2,
+  "tale": "Musa flytter inn på engen.",
+  "n": 26
+ },
+ {
+  "h": "105b7ae5",
+  "s": "Musa ga Tiko en gave!",
+  "p": 2,
+  "tale": "Musa ga Tiko en gave!",
+  "n": 21
+ },
+ {
+  "h": "96d32e48",
+  "s": "Måken er mett og glad!",
+  "p": 2,
+  "tale": "Måken er mett og glad!",
+  "n": 22
+ },
+ {
+  "h": "9ec11fb1",
+  "s": "Måken er mett.",
+  "p": 2,
+  "tale": "Måken er mett.",
+  "n": 14
+ },
+ {
+  "h": "edf4a0f3",
+  "s": "Måken er sulten!",
+  "p": 2,
+  "tale": "Måken er sulten!",
+  "n": 16
+ },
+ {
+  "h": "9e441ac6",
+  "s": "Måken flytter inn på engen.",
+  "p": 2,
+  "tale": "Måken flytter inn på engen.",
+  "n": 27
+ },
+ {
+  "h": "32514ed6",
+  "s": "Måken ga Tiko en gave!",
+  "p": 2,
+  "tale": "Måken ga Tiko en gave!",
+  "n": 22
+ },
+ {
+  "h": "13bed0ee",
+  "s": "Månemonsteret er mett og glad!",
+  "p": 2,
+  "tale": "Månemonsteret er mett og glad!",
+  "n": 30
+ },
+ {
+  "h": "0ed2642f",
+  "s": "Månemonsteret er mett.",
+  "p": 2,
+  "tale": "Månemonsteret er mett.",
+  "n": 22
+ },
+ {
+  "h": "309c69dd",
+  "s": "Månemonsteret er sulten!",
+  "p": 2,
+  "tale": "Månemonsteret er sulten!",
+  "n": 24
+ },
+ {
+  "h": "291dc6b8",
+  "s": "Månemonsteret flytter inn på engen.",
+  "p": 2,
+  "tale": "Månemonsteret flytter inn på engen.",
+  "n": 35
+ },
+ {
+  "h": "8dc7ee9c",
+  "s": "Månemonsteret ga Tiko en gave!",
+  "p": 2,
+  "tale": "Månemonsteret ga Tiko en gave!",
+  "n": 30
+ },
+ {
+  "h": "1ddee49a",
+  "s": "Nei takk, nå er jeg mett!",
+  "p": 2,
+  "tale": "Nei takk, nå er jeg mett!",
+  "n": 25
+ },
+ {
+  "h": "bb256e57",
+  "s": "Nesten!",
+  "p": 2,
+  "tale": "Nesten!",
+  "n": 7
+ },
+ {
+  "h": "ea7bea3e",
+  "s": "Null.",
+  "p": 2,
+  "tale": "Null.",
+  "n": 5
+ },
+ {
+  "h": "bf88edbe",
+  "s": "Nå har vi vært på en lang tur.",
+  "p": 2,
+  "tale": "Nå har vi vært på en lang tur.",
+  "n": 30
+ },
+ {
+  "h": "b192061c",
+  "s": "Nå reiser vi.",
+  "p": 2,
+  "tale": "Nå reiser vi.",
+  "n": 13
+ },
+ {
+  "h": "57db00c9",
+  "s": "Oi, Tiko blir svimmel!",
+  "p": 2,
+  "tale": "Oi, Tiko blir svimmel!",
+  "n": 22
+ },
+ {
+  "h": "a3cd37fd",
+  "s": "Pinnsvinet er mett og glad!",
+  "p": 2,
+  "tale": "Pinnsvinet er mett og glad!",
+  "n": 27
+ },
+ {
+  "h": "329b9158",
+  "s": "Pinnsvinet er mett.",
+  "p": 2,
+  "tale": "Pinnsvinet er mett.",
+  "n": 19
+ },
+ {
+  "h": "de27f5d2",
+  "s": "Pinnsvinet er sulten!",
+  "p": 2,
+  "tale": "Pinnsvinet er sulten!",
+  "n": 21
+ },
+ {
+  "h": "2d7482d7",
+  "s": "Pinnsvinet flytter inn på engen.",
+  "p": 2,
+  "tale": "Pinnsvinet flytter inn på engen.",
+  "n": 32
+ },
+ {
+  "h": "2b3698e3",
+  "s": "Pinnsvinet ga Tiko en gave!",
+  "p": 2,
+  "tale": "Pinnsvinet ga Tiko en gave!",
+  "n": 27
+ },
+ {
+  "h": "ba016a56",
+  "s": "Prøv den som lyser!",
+  "p": 2,
+  "tale": "Prøv den som lyser!",
+  "n": 19
+ },
+ {
+  "h": "67678b37",
+  "s": "Prøv igjen.",
+  "p": 2,
+  "tale": "Prøv igjen.",
+  "n": 11
+ },
+ {
+  "h": "7fe4c55a",
+  "s": "Reinen er mett og glad!",
+  "p": 2,
+  "tale": "Reinen er mett og glad!",
+  "n": 23
+ },
+ {
+  "h": "a7724c2b",
+  "s": "Reinen er mett.",
+  "p": 2,
+  "tale": "Reinen er mett.",
+  "n": 15
+ },
+ {
+  "h": "7edbb629",
+  "s": "Reinen er sulten!",
+  "p": 2,
+  "tale": "Reinen er sulten!",
+  "n": 17
+ },
+ {
+  "h": "023f79d4",
+  "s": "Reinen flytter inn på engen.",
+  "p": 2,
+  "tale": "Reinen flytter inn på engen.",
+  "n": 28
+ },
+ {
+  "h": "e627ff68",
+  "s": "Reinen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Reinen ga Tiko en gave!",
+  "n": 23
+ },
+ {
+  "h": "34de65a6",
+  "s": "Riktig!",
+  "p": 2,
+  "tale": "Riktig!",
+  "n": 7
+ },
+ {
+  "h": "5531f96a",
+  "s": "Roboten er mett og glad!",
+  "p": 2,
+  "tale": "Roboten er mett og glad!",
+  "n": 24
+ },
+ {
+  "h": "3cca707b",
+  "s": "Roboten er mett.",
+  "p": 2,
+  "tale": "Roboten er mett.",
+  "n": 16
+ },
+ {
+  "h": "54ad9659",
+  "s": "Roboten er sulten!",
+  "p": 2,
+  "tale": "Roboten er sulten!",
+  "n": 18
+ },
+ {
+  "h": "28df3ba4",
+  "s": "Roboten flytter inn på engen.",
+  "p": 2,
+  "tale": "Roboten flytter inn på engen.",
+  "n": 29
+ },
+ {
+  "h": "959b3a58",
+  "s": "Roboten ga Tiko en gave!",
+  "p": 2,
+  "tale": "Roboten ga Tiko en gave!",
+  "n": 24
+ },
+ {
+  "h": "de9227c7",
+  "s": "Romvesenet er mett og glad!",
+  "p": 2,
+  "tale": "Romvesenet er mett og glad!",
+  "n": 27
+ },
+ {
+  "h": "ef3fb5da",
+  "s": "Romvesenet er mett.",
+  "p": 2,
+  "tale": "Romvesenet er mett.",
+  "n": 19
+ },
+ {
+  "h": "63193b18",
+  "s": "Romvesenet er sulten!",
+  "p": 2,
+  "tale": "Romvesenet er sulten!",
+  "n": 21
+ },
+ {
+  "h": "906c8cfd",
+  "s": "Romvesenet flytter inn på engen.",
+  "p": 2,
+  "tale": "Romvesenet flytter inn på engen.",
+  "n": 32
+ },
+ {
+  "h": "06b0ede5",
+  "s": "Romvesenet ga Tiko en gave!",
+  "p": 2,
+  "tale": "Romvesenet ga Tiko en gave!",
+  "n": 27
+ },
+ {
+  "h": "3197b817",
+  "s": "Sauen er mett og glad!",
+  "p": 2,
+  "tale": "Sauen er mett og glad!",
+  "n": 22
+ },
+ {
+  "h": "ba4652aa",
+  "s": "Sauen er mett.",
+  "p": 2,
+  "tale": "Sauen er mett.",
+  "n": 14
+ },
+ {
+  "h": "f3a671c8",
+  "s": "Sauen er sulten!",
+  "p": 2,
+  "tale": "Sauen er sulten!",
+  "n": 16
+ },
+ {
+  "h": "c99c83cd",
+  "s": "Sauen flytter inn på engen.",
+  "p": 2,
+  "tale": "Sauen flytter inn på engen.",
+  "n": 27
+ },
+ {
+  "h": "ae7a1c95",
+  "s": "Sauen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Sauen ga Tiko en gave!",
+  "n": 22
+ },
+ {
+  "h": "79268dcc",
+  "s": "Se!",
+  "p": 2,
+  "tale": "Se!",
+  "n": 3
+ },
+ {
+  "h": "257bf1ae",
+  "s": "Selen er mett og glad!",
+  "p": 2,
+  "tale": "Selen er mett og glad!",
+  "n": 22
+ },
+ {
+  "h": "3da1f7ef",
+  "s": "Selen er mett.",
+  "p": 2,
+  "tale": "Selen er mett.",
+  "n": 14
+ },
+ {
+  "h": "40014c9d",
+  "s": "Selen er sulten!",
+  "p": 2,
+  "tale": "Selen er sulten!",
+  "n": 16
+ },
+ {
+  "h": "28c4c2f8",
+  "s": "Selen flytter inn på engen.",
+  "p": 2,
+  "tale": "Selen flytter inn på engen.",
+  "n": 27
+ },
+ {
+  "h": "f27cd95c",
+  "s": "Selen ga Tiko en gave!",
+  "p": 2,
+  "tale": "Selen ga Tiko en gave!",
+  "n": 22
+ },
+ {
+  "h": "15dea735",
+  "s": "Start med den største mynten som passer!",
+  "p": 2,
+  "tale": "Start med den største mynten som passer!",
+  "n": 40
+ },
+ {
+  "h": "cb4d72b1",
+  "s": "Så flink du er!",
+  "p": 2,
+  "tale": "Så flink du er!",
+  "n": 15
+ },
+ {
+  "h": "5bda3038",
+  "s": "Ta bort en mynt.",
+  "p": 2,
+  "tale": "Ta bort en mynt.",
+  "n": 16
+ },
+ {
+  "h": "dd438831",
+  "s": "Ta bort noen.",
+  "p": 2,
+  "tale": "Ta bort noen.",
+  "n": 13
+ },
+ {
+  "h": "e096de27",
+  "s": "Tell dem!",
+  "p": 2,
+  "tale": "Tell dem!",
+  "n": 9
+ },
+ {
+  "h": "798199a8",
+  "s": "Tell tierne først, så enerne!",
+  "p": 2,
+  "tale": "Tell tierne først, så enerne!",
+  "n": 29
+ },
+ {
+  "h": "4cd3998a",
+  "s": "Tell tierne!",
+  "p": 2,
+  "tale": "Tell tierne!",
+  "n": 12
+ },
+ {
+  "h": "1b779952",
+  "s": "Tell videre til 0.",
+  "p": 2,
+  "tale": "Tell videre til null.",
+  "n": 21
+ },
+ {
+  "h": "3d7a0d6f",
+  "s": "Tell videre til 1.",
+  "p": 2,
+  "tale": "Tell videre til en.",
+  "n": 19
+ },
+ {
+  "h": "a80a414d",
+  "s": "Tell videre til 10.",
+  "p": 2,
+  "tale": "Tell videre til ti.",
+  "n": 19
+ },
+ {
+  "h": "a607ff90",
+  "s": "Tell videre til 11.",
+  "p": 2,
+  "tale": "Tell videre til elleve.",
+  "n": 23
+ },
+ {
+  "h": "880591bf",
+  "s": "Tell videre til 12.",
+  "p": 2,
+  "tale": "Tell videre til tolv.",
+  "n": 21
+ },
+ {
+  "h": "2602b8e2",
+  "s": "Tell videre til 13.",
+  "p": 2,
+  "tale": "Tell videre til tretten.",
+  "n": 24
+ },
+ {
+  "h": "28140529",
+  "s": "Tell videre til 14.",
+  "p": 2,
+  "tale": "Tell videre til fjorten.",
+  "n": 24
+ },
+ {
+  "h": "0611910c",
+  "s": "Tell videre til 15.",
+  "p": 2,
+  "tale": "Tell videre til femten.",
+  "n": 23
+ },
+ {
+  "h": "280f87fb",
+  "s": "Tell videre til 16.",
+  "p": 2,
+  "tale": "Tell videre til seksten.",
+  "n": 24
+ },
+ {
+  "h": "060d13de",
+  "s": "Tell videre til 17.",
+  "p": 2,
+  "tale": "Tell videre til sytten.",
+  "n": 23
+ },
+ {
+  "h": "a7f6b995",
+  "s": "Tell videre til 18.",
+  "p": 2,
+  "tale": "Tell videre til atten.",
+  "n": 22
+ },
+ {
+  "h": "85f44578",
+  "s": "Tell videre til 19.",
+  "p": 2,
+  "tale": "Tell videre til nitten.",
+  "n": 23
+ },
+ {
+  "h": "1b7c1680",
+  "s": "Tell videre til 2.",
+  "p": 2,
+  "tale": "Tell videre til to.",
+  "n": 19
+ },
+ {
+  "h": "12a187fc",
+  "s": "Tell videre til 20.",
+  "p": 2,
+  "tale": "Tell videre til tjue.",
+  "n": 21
+ },
+ {
+  "h": "9d7f21bd",
+  "s": "Tell videre til 3.",
+  "p": 2,
+  "tale": "Tell videre til tre.",
+  "n": 20
+ },
+ {
+  "h": "bb818f8e",
+  "s": "Tell videre til 4.",
+  "p": 2,
+  "tale": "Tell videre til fire.",
+  "n": 21
+ },
+ {
+  "h": "9d839eeb",
+  "s": "Tell videre til 5.",
+  "p": 2,
+  "tale": "Tell videre til fem.",
+  "n": 20
+ },
+ {
+  "h": "bb860cbc",
+  "s": "Tell videre til 6.",
+  "p": 2,
+  "tale": "Tell videre til seks.",
+  "n": 21
+ },
+ {
+  "h": "1d88e599",
+  "s": "Tell videre til 7.",
+  "p": 2,
+  "tale": "Tell videre til sju.",
+  "n": 20
+ },
+ {
+  "h": "bb637a7a",
+  "s": "Tell videre til 8.",
+  "p": 2,
+  "tale": "Tell videre til åtte.",
+  "n": 21
+ },
+ {
+  "h": "1d665357",
+  "s": "Tell videre til 9.",
+  "p": 2,
+  "tale": "Tell videre til ni.",
+  "n": 19
+ },
+ {
+  "h": "90cd5f99",
+  "s": "Tiko er sulten!",
+  "p": 2,
+  "tale": "Tiko er sulten!",
+  "n": 15
+ },
+ {
+  "h": "d3ed6cfa",
+  "s": "Tiko er trøtt.",
+  "p": 2,
+  "tale": "Tiko er trøtt.",
+  "n": 14
+ },
+ {
+  "h": "12365f07",
+  "s": "Trykk en gang til for å gå til kartet.",
+  "p": 2,
+  "tale": "Trykk en gang til for å gå til kartet.",
+  "n": 38
+ },
+ {
+  "h": "241190a1",
+  "s": "Trykk på det som hopper!",
+  "p": 2,
+  "tale": "Trykk på det som hopper!",
+  "n": 24
+ },
+ {
+  "h": "5412d9fe",
+  "s": "Trykk på haken!",
+  "p": 2,
+  "tale": "Trykk på haken!",
+  "n": 15
+ },
+ {
+  "h": "8db44204",
+  "s": "Ugla er mett og glad!",
+  "p": 2,
+  "tale": "Ugla er mett og glad!",
+  "n": 21
+ },
+ {
+  "h": "b2d1bfdd",
+  "s": "Ugla er mett.",
+  "p": 2,
+  "tale": "Ugla er mett.",
+  "n": 13
+ },
+ {
+  "h": "28d4940f",
+  "s": "Ugla er sulten!",
+  "p": 2,
+  "tale": "Ugla er sulten!",
+  "n": 15
+ },
+ {
+  "h": "ba9721f2",
+  "s": "Ugla flytter inn på engen.",
+  "p": 2,
+  "tale": "Ugla flytter inn på engen.",
+  "n": 26
+ },
+ {
+  "h": "1e32c522",
+  "s": "Ugla ga Tiko en gave!",
+  "p": 2,
+  "tale": "Ugla ga Tiko en gave!",
+  "n": 21
+ },
+ {
+  "h": "95d8e882",
+  "s": "Velg en hatt til Tiko!",
+  "p": 2,
+  "tale": "Velg en hatt til Tiko!",
+  "n": 22
+ },
+ {
+  "h": "0f1ebc69",
+  "s": "Vi ses i morgen!",
+  "p": 2,
+  "tale": "Vi ses i morgen!",
+  "n": 16
+ },
+ {
+  "h": "63107d47",
+  "s": "Vi tar det rolig og tenker sammen.",
+  "p": 2,
+  "tale": "Vi tar det rolig og tenker sammen.",
+  "n": 34
+ },
+ {
+  "h": "8ea679bb",
+  "s": "Vis meg hva du kan!",
+  "p": 2,
+  "tale": "Vis meg hva du kan!",
+  "n": 19
+ },
+ {
+  "h": "d816696a",
+  "s": "0 og 0 er 0",
+  "p": 3,
+  "tale": "Null og null er null",
+  "n": 20
+ },
+ {
+  "h": "39ca5f34",
+  "s": "0 og 1 er 1",
+  "p": 3,
+  "tale": "Null og en er en",
+  "n": 16
+ },
+ {
+  "h": "c3605a2c",
+  "s": "0 og 10 er 10",
+  "p": 3,
+  "tale": "Null og ti er ti",
+  "n": 16
+ },
+ {
+  "h": "1aecfbb6",
+  "s": "0 og 2 er 2",
+  "p": 3,
+  "tale": "Null og to er to",
+  "n": 16
+ },
+ {
+  "h": "cd04adec",
+  "s": "0 og 3 er 3",
+  "p": 3,
+  "tale": "Null og tre er tre",
+  "n": 18
+ },
+ {
+  "h": "26e87692",
+  "s": "0 og 4 er 4",
+  "p": 3,
+  "tale": "Null og fire er fire",
+  "n": 20
+ },
+ {
+  "h": "c669cdfc",
+  "s": "0 og 5 er 5",
+  "p": 3,
+  "tale": "Null og fem er fem",
+  "n": 18
+ },
+ {
+  "h": "0ba2d746",
+  "s": "0 og 6 er 6",
+  "p": 3,
+  "tale": "Null og seks er seks",
+  "n": 20
+ },
+ {
+  "h": "088bceb4",
+  "s": "0 og 7 er 7",
+  "p": 3,
+  "tale": "Null og sju er sju",
+  "n": 18
+ },
+ {
+  "h": "8fcc623a",
+  "s": "0 og 8 er 8",
+  "p": 3,
+  "tale": "Null og åtte er åtte",
+  "n": 20
+ },
+ {
+  "h": "5b8ccaa4",
+  "s": "0 og 9 er 9",
+  "p": 3,
+  "tale": "Null og ni er ni",
+  "n": 16
+ },
+ {
+  "h": "fcf819da",
+  "s": "0 til sammen!",
+  "p": 3,
+  "tale": "Null til sammen!",
+  "n": 16
+ },
+ {
+  "h": "2bcb2e06",
+  "s": "1 og 0 er 1",
+  "p": 3,
+  "tale": "Én og null er en",
+  "n": 16
+ },
+ {
+  "h": "f4e1d36a",
+  "s": "1 og 1 er 2",
+  "p": 3,
+  "tale": "Én og en er to",
+  "n": 14
+ },
+ {
+  "h": "37045d70",
+  "s": "1 og 10 er 11",
+  "p": 3,
+  "tale": "Én og ti er elleve",
+  "n": 18
+ },
+ {
+  "h": "ed71f54e",
+  "s": "1 og 2 er 3",
+  "p": 3,
+  "tale": "Én og to er tre",
+  "n": 15
+ },
+ {
+  "h": "c08794aa",
+  "s": "1 og 3 er 4",
+  "p": 3,
+  "tale": "Én og tre er fire",
+  "n": 17
+ },
+ {
+  "h": "40c0ecfe",
+  "s": "1 og 4 er 5",
+  "p": 3,
+  "tale": "Én og fire er fem",
+  "n": 17
+ },
+ {
+  "h": "50423eda",
+  "s": "1 og 5 er 6",
+  "p": 3,
+  "tale": "Én og fem er seks",
+  "n": 17
+ },
+ {
+  "h": "7e9fb5c6",
+  "s": "1 og 6 er 7",
+  "p": 3,
+  "tale": "Én og seks er sju",
+  "n": 17
+ },
+ {
+  "h": "e91e6e1a",
+  "s": "1 og 7 er 8",
+  "p": 3,
+  "tale": "Én og sju er åtte",
+  "n": 17
+ },
+ {
+  "h": "d69fccd6",
+  "s": "1 og 8 er 9",
+  "p": 3,
+  "tale": "Én og åtte er ni",
+  "n": 16
+ },
+ {
+  "h": "944be8bd",
+  "s": "1 og 9 er 10",
+  "p": 3,
+  "tale": "Én og ni er ti",
+  "n": 14
+ },
+ {
+  "h": "b0a39565",
+  "s": "1 til sammen!",
+  "p": 3,
+  "tale": "Én til sammen!",
+  "n": 14
+ },
+ {
+  "h": "b50c190a",
+  "s": "10 og 0 er 10",
+  "p": 3,
+  "tale": "Ti og null er ti",
+  "n": 16
+ },
+ {
+  "h": "cf39037a",
+  "s": "10 og 1 er 11",
+  "p": 3,
+  "tale": "Ti og en er elleve",
+  "n": 18
+ },
+ {
+  "h": "1373d300",
+  "s": "10 og 10 er 20",
+  "p": 3,
+  "tale": "Ti og ti er tjue",
+  "n": 16
+ },
+ {
+  "h": "bf021316",
+  "s": "10 og 2 er 12",
+  "p": 3,
+  "tale": "Ti og to er tolv",
+  "n": 16
+ },
+ {
+  "h": "ef691a0e",
+  "s": "10 og 3 er 13",
+  "p": 3,
+  "tale": "Ti og tre er tretten",
+  "n": 20
+ },
+ {
+  "h": "5ca19482",
+  "s": "10 og 4 er 14",
+  "p": 3,
+  "tale": "Ti og fire er fjorten",
+  "n": 21
+ },
+ {
+  "h": "7ab4e492",
+  "s": "10 og 5 er 15",
+  "p": 3,
+  "tale": "Ti og fem er femten",
+  "n": 19
+ },
+ {
+  "h": "f12f59d6",
+  "s": "10 og 6 er 16",
+  "p": 3,
+  "tale": "Ti og seks er seksten",
+  "n": 21
+ },
+ {
+  "h": "86094aee",
+  "s": "10 og 7 er 17",
+  "p": 3,
+  "tale": "Ti og sju er sytten",
+  "n": 19
+ },
+ {
+  "h": "63450cea",
+  "s": "10 og 8 er 18",
+  "p": 3,
+  "tale": "Ti og åtte er atten",
+  "n": 19
+ },
+ {
+  "h": "a98153fa",
+  "s": "10 og 9 er 19",
+  "p": 3,
+  "tale": "Ti og ni er nitten",
+  "n": 18
+ },
+ {
+  "h": "319aeb3d",
+  "s": "10 til sammen!",
+  "p": 3,
+  "tale": "Ti til sammen!",
+  "n": 14
+ },
+ {
+  "h": "96cbb332",
+  "s": "11 til sammen!",
+  "p": 3,
+  "tale": "Elleve til sammen!",
+  "n": 18
+ },
+ {
+  "h": "522d3793",
+  "s": "12 til sammen!",
+  "p": 3,
+  "tale": "Tolv til sammen!",
+  "n": 16
+ },
+ {
+  "h": "08abe780",
+  "s": "13 til sammen!",
+  "p": 3,
+  "tale": "Tretten til sammen!",
+  "n": 19
+ },
+ {
+  "h": "8af4f831",
+  "s": "14 til sammen!",
+  "p": 3,
+  "tale": "Fjorten til sammen!",
+  "n": 19
+ },
+ {
+  "h": "3fabc076",
+  "s": "15 til sammen!",
+  "p": 3,
+  "tale": "Femten til sammen!",
+  "n": 18
+ },
+ {
+  "h": "6511dda7",
+  "s": "16 til sammen!",
+  "p": 3,
+  "tale": "Seksten til sammen!",
+  "n": 19
+ },
+ {
+  "h": "e1d1bc34",
+  "s": "17 til sammen!",
+  "p": 3,
+  "tale": "Sytten til sammen!",
+  "n": 18
+ },
+ {
+  "h": "764d7ff5",
+  "s": "18 til sammen!",
+  "p": 3,
+  "tale": "Atten til sammen!",
+  "n": 17
+ },
+ {
+  "h": "6ae58cea",
+  "s": "19 til sammen!",
+  "p": 3,
+  "tale": "Nitten til sammen!",
+  "n": 18
+ },
+ {
+  "h": "3e686ed2",
+  "s": "2 og 0 er 2",
+  "p": 3,
+  "tale": "To og null er to",
+  "n": 16
+ },
+ {
+  "h": "335159a8",
+  "s": "2 og 1 er 3",
+  "p": 3,
+  "tale": "To og en er tre",
+  "n": 15
+ },
+ {
+  "h": "c2111ad0",
+  "s": "2 og 10 er 12",
+  "p": 3,
+  "tale": "To og ti er tolv",
+  "n": 16
+ },
+ {
+  "h": "55ae07d2",
+  "s": "2 og 2 er 4",
+  "p": 3,
+  "tale": "To og to er fire",
+  "n": 16
+ },
+ {
+  "h": "f52f5f3c",
+  "s": "2 og 3 er 5",
+  "p": 3,
+  "tale": "To og tre er fem",
+  "n": 16
+ },
+ {
+  "h": "66ff4842",
+  "s": "2 og 4 er 6",
+  "p": 3,
+  "tale": "To og fire er seks",
+  "n": 18
+ },
+ {
+  "h": "3d55fee0",
+  "s": "2 og 5 er 7",
+  "p": 3,
+  "tale": "To og fem er sju",
+  "n": 16
+ },
+ {
+  "h": "2b1aff12",
+  "s": "2 og 6 er 8",
+  "p": 3,
+  "tale": "To og seks er åtte",
+  "n": 18
+ },
+ {
+  "h": "8ccef4dc",
+  "s": "2 og 7 er 9",
+  "p": 3,
+  "tale": "To og sju er ni",
+  "n": 15
+ },
+ {
+  "h": "9f9fc305",
+  "s": "2 og 8 er 10",
+  "p": 3,
+  "tale": "To og åtte er ti",
+  "n": 16
+ },
+ {
+  "h": "becae2f5",
+  "s": "2 og 9 er 11",
+  "p": 3,
+  "tale": "To og ni er elleve",
+  "n": 18
+ },
+ {
+  "h": "1103b2e8",
+  "s": "2 til sammen!",
+  "p": 3,
+  "tale": "To til sammen!",
+  "n": 14
+ },
+ {
+  "h": "071b6caa",
+  "s": "20 til sammen!",
+  "p": 3,
+  "tale": "Tjue til sammen!",
+  "n": 16
+ },
+ {
+  "h": "a3e4e666",
+  "s": "21.",
+  "p": 3,
+  "tale": "Tjueen.",
+  "n": 7
+ },
+ {
+  "h": "25ec6ed1",
+  "s": "22.",
+  "p": 3,
+  "tale": "Tjueto.",
+  "n": 7
+ },
+ {
+  "h": "43ea5f74",
+  "s": "23.",
+  "p": 3,
+  "tale": "Tjuetre.",
+  "n": 8
+ },
+ {
+  "h": "45dd96a7",
+  "s": "24.",
+  "p": 3,
+  "tale": "Tjuefire.",
+  "n": 9
+ },
+ {
+  "h": "23db228a",
+  "s": "25.",
+  "p": 3,
+  "tale": "Tjuefem.",
+  "n": 8
+ },
+ {
+  "h": "c5e2dd55",
+  "s": "26.",
+  "p": 3,
+  "tale": "Tjueseks.",
+  "n": 9
+ },
+ {
+  "h": "a3e06938",
+  "s": "27.",
+  "p": 3,
+  "tale": "Tjuesju.",
+  "n": 8
+ },
+ {
+  "h": "45fbabbb",
+  "s": "28.",
+  "p": 3,
+  "tale": "Tjueåtte.",
+  "n": 9
+ },
+ {
+  "h": "23f9379e",
+  "s": "29.",
+  "p": 3,
+  "tale": "Tjueni.",
+  "n": 7
+ },
+ {
+  "h": "df082f06",
+  "s": "3 og 0 er 3",
+  "p": 3,
+  "tale": "Tre og null er tre",
+  "n": 18
+ },
+ {
+  "h": "23634882",
+  "s": "3 og 1 er 4",
+  "p": 3,
+  "tale": "Tre og en er fire",
+  "n": 17
+ },
+ {
+  "h": "24c55b3c",
+  "s": "3 og 10 er 13",
+  "p": 3,
+  "tale": "Tre og ti er tretten",
+  "n": 20
+ },
+ {
+  "h": "a75e9d0a",
+  "s": "3 og 2 er 5",
+  "p": 3,
+  "tale": "Tre og to er fem",
+  "n": 16
+ },
+ {
+  "h": "741643b6",
+  "s": "3 og 3 er 6",
+  "p": 3,
+  "tale": "Tre og tre er seks",
+  "n": 18
+ },
+ {
+  "h": "203cfefe",
+  "s": "3 og 4 er 7",
+  "p": 3,
+  "tale": "Tre og fire er sju",
+  "n": 18
+ },
+ {
+  "h": "ffdc4d82",
+  "s": "3 og 5 er 8",
+  "p": 3,
+  "tale": "Tre og fem er åtte",
+  "n": 18
+ },
+ {
+  "h": "eccc449a",
+  "s": "3 og 6 er 9",
+  "p": 3,
+  "tale": "Tre og seks er ni",
+  "n": 17
+ },
+ {
+  "h": "7e8fc859",
+  "s": "3 og 7 er 10",
+  "p": 3,
+  "tale": "Tre og sju er ti",
+  "n": 16
+ },
+ {
+  "h": "abe8966b",
+  "s": "3 og 8 er 11",
+  "p": 3,
+  "tale": "Tre og åtte er elleve",
+  "n": 21
+ },
+ {
+  "h": "e0f2e9c9",
+  "s": "3 og 9 er 12",
+  "p": 3,
+  "tale": "Tre og ni er tolv",
+  "n": 17
+ },
+ {
+  "h": "31999c9b",
+  "s": "3 til sammen!",
+  "p": 3,
+  "tale": "Tre til sammen!",
+  "n": 15
+ },
+ {
+  "h": "b952e665",
+  "s": "31.",
+  "p": 3,
+  "tale": "Trettien.",
+  "n": 9
+ },
+ {
+  "h": "574b905a",
+  "s": "32.",
+  "p": 3,
+  "tale": "Trettito.",
+  "n": 9
+ },
+ {
+  "h": "394d9fb7",
+  "s": "33.",
+  "p": 3,
+  "tale": "Trettitre.",
+  "n": 10
+ },
+ {
+  "h": "375a6884",
+  "s": "34.",
+  "p": 3,
+  "tale": "Trettifire.",
+  "n": 11
+ },
+ {
+  "h": "595cdca1",
+  "s": "35.",
+  "p": 3,
+  "tale": "Trettifem.",
+  "n": 10
+ },
+ {
+  "h": "d7555436",
+  "s": "36.",
+  "p": 3,
+  "tale": "Trettiseks.",
+  "n": 11
+ },
+ {
+  "h": "b9576393",
+  "s": "37.",
+  "p": 3,
+  "tale": "Trettisju.",
+  "n": 10
+ },
+ {
+  "h": "b7642c60",
+  "s": "38.",
+  "p": 3,
+  "tale": "Trettiåtte.",
+  "n": 11
+ },
+ {
+  "h": "b9666e1d",
+  "s": "39.",
+  "p": 3,
+  "tale": "Trettini.",
+  "n": 9
+ },
+ {
+  "h": "cc2f2982",
+  "s": "4 og 0 er 4",
+  "p": 3,
+  "tale": "Fire og null er fire",
+  "n": 20
+ },
+ {
+  "h": "89d4132c",
+  "s": "4 og 1 er 5",
+  "p": 3,
+  "tale": "Fire og en er fem",
+  "n": 17
+ },
+ {
+  "h": "602fd274",
+  "s": "4 og 10 er 14",
+  "p": 3,
+  "tale": "Fire og ti er fjorten",
+  "n": 21
+ },
+ {
+  "h": "1ce224b6",
+  "s": "4 og 2 er 6",
+  "p": 3,
+  "tale": "Fire og to er seks",
+  "n": 18
+ },
+ {
+  "h": "4e2a7ae4",
+  "s": "4 og 3 er 7",
+  "p": 3,
+  "tale": "Fire og tre er sju",
+  "n": 18
+ },
+ {
+  "h": "a8a82e82",
+  "s": "4 og 4 er 8",
+  "p": 3,
+  "tale": "Fire og fire er åtte",
+  "n": 20
+ },
+ {
+  "h": "c308d68c",
+  "s": "4 og 5 er 9",
+  "p": 3,
+  "tale": "Fire og fem er ni",
+  "n": 17
+ },
+ {
+  "h": "3782fb59",
+  "s": "4 og 6 er 10",
+  "p": 3,
+  "tale": "Fire og seks er ti",
+  "n": 18
+ },
+ {
+  "h": "196fab49",
+  "s": "4 og 7 er 11",
+  "p": 3,
+  "tale": "Fire og sju er elleve",
+  "n": 21
+ },
+ {
+  "h": "99e61cc9",
+  "s": "4 og 8 er 12",
+  "p": 3,
+  "tale": "Fire og åtte er tolv",
+  "n": 20
+ },
+ {
+  "h": "66dbcc91",
+  "s": "4 og 9 er 13",
+  "p": 3,
+  "tale": "Fire og ni er tretten",
+  "n": 21
+ },
+ {
+  "h": "4e254bfe",
+  "s": "4 til sammen!",
+  "p": 3,
+  "tale": "Fire til sammen!",
+  "n": 16
+ },
+ {
+  "h": "3d9c46e6",
+  "s": "5 og 0 er 5",
+  "p": 3,
+  "tale": "Fem og null er fem",
+  "n": 18
+ },
+ {
+  "h": "e665b422",
+  "s": "5 og 1 er 6",
+  "p": 3,
+  "tale": "Fem og en er seks",
+  "n": 17
+ },
+ {
+  "h": "b3d9ca40",
+  "s": "5 og 10 er 15",
+  "p": 3,
+  "tale": "Fem og ti er femten",
+  "n": 19
+ },
+ {
+  "h": "ff430e2e",
+  "s": "5 og 2 er 7",
+  "p": 3,
+  "tale": "Fem og to er sju",
+  "n": 16
+ },
+ {
+  "h": "55a054f2",
+  "s": "5 og 3 er 8",
+  "p": 3,
+  "tale": "Fem og tre er åtte",
+  "n": 18
+ },
+ {
+  "h": "c4c73c96",
+  "s": "5 og 4 er 9",
+  "p": 3,
+  "tale": "Fem og fire er ni",
+  "n": 17
+ },
+ {
+  "h": "689fe4fd",
+  "s": "5 og 5 er 10",
+  "p": 3,
+  "tale": "Fem og fem er ti",
+  "n": 16
+ },
+ {
+  "h": "7fac80b3",
+  "s": "5 og 6 er 11",
+  "p": 3,
+  "tale": "Fem og seks er elleve",
+  "n": 21
+ },
+ {
+  "h": "b695b691",
+  "s": "5 og 7 er 12",
+  "p": 3,
+  "tale": "Fem og sju er tolv",
+  "n": 18
+ },
+ {
+  "h": "041bf5bb",
+  "s": "5 og 8 er 13",
+  "p": 3,
+  "tale": "Fem og åtte er tretten",
+  "n": 22
+ },
+ {
+  "h": "9798f61d",
+  "s": "5 og 9 er 14",
+  "p": 3,
+  "tale": "Fem og ni er fjorten",
+  "n": 20
+ },
+ {
+  "h": "04202ff9",
+  "s": "5 til sammen!",
+  "p": 3,
+  "tale": "Fem til sammen!",
+  "n": 15
+ },
+ {
+  "h": "29251f6a",
+  "s": "6 og 0 er 6",
+  "p": 3,
+  "tale": "Seks og null er seks",
+  "n": 20
+ },
+ {
+  "h": "4a511868",
+  "s": "6 og 1 er 7",
+  "p": 3,
+  "tale": "Seks og en er sju",
+  "n": 17
+ },
+ {
+  "h": "5f4cf4f0",
+  "s": "6 og 10 er 16",
+  "p": 3,
+  "tale": "Seks og ti er seksten",
+  "n": 21
+ },
+ {
+  "h": "bfcc1e2a",
+  "s": "6 og 2 er 8",
+  "p": 3,
+  "tale": "Seks og to er åtte",
+  "n": 18
+ },
+ {
+  "h": "93543c14",
+  "s": "6 og 3 er 9",
+  "p": 3,
+  "tale": "Seks og tre er ni",
+  "n": 17
+ },
+ {
+  "h": "5da267b5",
+  "s": "6 og 4 er 10",
+  "p": 3,
+  "tale": "Seks og fire er ti",
+  "n": 18
+ },
+ {
+  "h": "176620a5",
+  "s": "6 og 5 er 11",
+  "p": 3,
+  "tale": "Seks og fem er elleve",
+  "n": 21
+ },
+ {
+  "h": "3c80e309",
+  "s": "6 og 6 er 12",
+  "p": 3,
+  "tale": "Seks og seks er tolv",
+  "n": 20
+ },
+ {
+  "h": "dd3781d1",
+  "s": "6 og 7 er 13",
+  "p": 3,
+  "tale": "Seks og sju er tretten",
+  "n": 22
+ },
+ {
+  "h": "b1deb6e5",
+  "s": "6 og 8 er 14",
+  "p": 3,
+  "tale": "Seks og åtte er fjorten",
+  "n": 23
+ },
+ {
+  "h": "c00a77d5",
+  "s": "6 og 9 er 15",
+  "p": 3,
+  "tale": "Seks og ni er femten",
+  "n": 20
+ },
+ {
+  "h": "fbc0951c",
+  "s": "6 til sammen!",
+  "p": 3,
+  "tale": "Seks til sammen!",
+  "n": 16
+ },
+ {
+  "h": "7f85f6c6",
+  "s": "7 og 0 er 7",
+  "p": 3,
+  "tale": "Sju og null er sju",
+  "n": 18
+ },
+ {
+  "h": "ea04af1a",
+  "s": "7 og 1 er 8",
+  "p": 3,
+  "tale": "Sju og en er åtte",
+  "n": 17
+ },
+ {
+  "h": "0abb6084",
+  "s": "7 og 10 er 17",
+  "p": 3,
+  "tale": "Sju og ti er sytten",
+  "n": 19
+ },
+ {
+  "h": "3da727b2",
+  "s": "7 og 2 er 9",
+  "p": 3,
+  "tale": "Sju og to er ni",
+  "n": 15
+ },
+ {
+  "h": "aeb49491",
+  "s": "7 og 3 er 10",
+  "p": 3,
+  "tale": "Sju og tre er ti",
+  "n": 16
+ },
+ {
+  "h": "27d8705b",
+  "s": "7 og 4 er 11",
+  "p": 3,
+  "tale": "Sju og fire er elleve",
+  "n": 21
+ },
+ {
+  "h": "89dfa2f9",
+  "s": "7 og 5 er 12",
+  "p": 3,
+  "tale": "Sju og fem er tolv",
+  "n": 18
+ },
+ {
+  "h": "9052106f",
+  "s": "7 og 6 er 13",
+  "p": 3,
+  "tale": "Sju og seks er tretten",
+  "n": 22
+ },
+ {
+  "h": "39f5bb59",
+  "s": "7 og 7 er 14",
+  "p": 3,
+  "tale": "Sju og sju er fjorten",
+  "n": 21
+ },
+ {
+  "h": "1ff7c373",
+  "s": "7 og 8 er 15",
+  "p": 3,
+  "tale": "Sju og åtte er femten",
+  "n": 21
+ },
+ {
+  "h": "1058b071",
+  "s": "7 og 9 er 16",
+  "p": 3,
+  "tale": "Sju og ni er seksten",
+  "n": 20
+ },
+ {
+  "h": "d827650f",
+  "s": "7 til sammen!",
+  "p": 3,
+  "tale": "Sju til sammen!",
+  "n": 15
+ },
+ {
+  "h": "f99ba2ea",
+  "s": "8 og 0 er 8",
+  "p": 3,
+  "tale": "Åtte og null er åtte",
+  "n": 20
+ },
+ {
+  "h": "f962d1d4",
+  "s": "8 og 1 er 9",
+  "p": 3,
+  "tale": "Åtte og en er ni",
+  "n": 16
+ },
+ {
+  "h": "ab6383bc",
+  "s": "8 og 10 er 18",
+  "p": 3,
+  "tale": "Åtte og ti er atten",
+  "n": 19
+ },
+ {
+  "h": "8f5166a1",
+  "s": "8 og 2 er 10",
+  "p": 3,
+  "tale": "Åtte og to er ti",
+  "n": 16
+ },
+ {
+  "h": "1c665f31",
+  "s": "8 og 3 er 11",
+  "p": 3,
+  "tale": "Åtte og tre er elleve",
+  "n": 21
+ },
+ {
+  "h": "fe2edd49",
+  "s": "8 og 4 er 12",
+  "p": 3,
+  "tale": "Åtte og fire er tolv",
+  "n": 20
+ },
+ {
+  "h": "cb248d11",
+  "s": "8 og 5 er 13",
+  "p": 3,
+  "tale": "Åtte og fem er tretten",
+  "n": 22
+ },
+ {
+  "h": "c2981ea9",
+  "s": "8 og 6 er 14",
+  "p": 3,
+  "tale": "Åtte og seks er fjorten",
+  "n": 23
+ },
+ {
+  "h": "7c5bd799",
+  "s": "8 og 7 er 15",
+  "p": 3,
+  "tale": "Åtte og sju er femten",
+  "n": 21
+ },
+ {
+  "h": "ab202881",
+  "s": "8 og 8 er 16",
+  "p": 3,
+  "tale": "Åtte og åtte er seksten",
+  "n": 23
+ },
+ {
+  "h": "16463769",
+  "s": "8 og 9 er 17",
+  "p": 3,
+  "tale": "Åtte og ni er sytten",
+  "n": 20
+ },
+ {
+  "h": "fdb46922",
+  "s": "8 til sammen!",
+  "p": 3,
+  "tale": "Åtte til sammen!",
+  "n": 16
+ },
+ {
+  "h": "aebd22b6",
+  "s": "9 og 0 er 9",
+  "p": 3,
+  "tale": "Ni og null er ni",
+  "n": 16
+ },
+ {
+  "h": "f7200e1d",
+  "s": "9 og 1 er 10",
+  "p": 3,
+  "tale": "Ni og en er ti",
+  "n": 14
+ },
+ {
+  "h": "194082c0",
+  "s": "9 og 10 er 19",
+  "p": 3,
+  "tale": "Ni og ti er nitten",
+  "n": 18
+ },
+ {
+  "h": "ab451753",
+  "s": "9 og 2 er 11",
+  "p": 3,
+  "tale": "Ni og to er elleve",
+  "n": 18
+ },
+ {
+  "h": "8fab5c31",
+  "s": "9 og 3 er 12",
+  "p": 3,
+  "tale": "Ni og tre er tolv",
+  "n": 17
+ },
+ {
+  "h": "9e2b9033",
+  "s": "9 og 4 er 13",
+  "p": 3,
+  "tale": "Ni og fire er tretten",
+  "n": 21
+ },
+ {
+  "h": "d88ea875",
+  "s": "9 og 5 er 14",
+  "p": 3,
+  "tale": "Ni og fem er fjorten",
+  "n": 20
+ },
+ {
+  "h": "bf9b58d3",
+  "s": "9 og 6 er 15",
+  "p": 3,
+  "tale": "Ni og seks er femten",
+  "n": 20
+ },
+ {
+  "h": "4e51e7d1",
+  "s": "9 og 7 er 16",
+  "p": 3,
+  "tale": "Ni og sju er seksten",
+  "n": 20
+ },
+ {
+  "h": "f5873903",
+  "s": "9 og 8 er 17",
+  "p": 3,
+  "tale": "Ni og åtte er sytten",
+  "n": 20
+ },
+ {
+  "h": "e45c2f1d",
+  "s": "9 og 9 er 18",
+  "p": 3,
+  "tale": "Ni og ni er atten",
+  "n": 17
+ },
+ {
+  "h": "591d1b6d",
+  "s": "9 til sammen!",
+  "p": 3,
+  "tale": "Ni til sammen!",
+  "n": 14
+ },
+ {
+  "h": "65bd3a85",
+  "s": "And!",
+  "p": 3,
+  "tale": "And!",
+  "n": 4
+ },
+ {
+  "h": "a9b3d17c",
+  "s": "Bever!",
+  "p": 3,
+  "tale": "Bever!",
+  "n": 6
+ },
+ {
+  "h": "6deb3655",
+  "s": "Bjørn!",
+  "p": 3,
+  "tale": "Bjørn!",
+  "n": 6
+ },
+ {
+  "h": "0ecdbc0c",
+  "s": "Det koster 1 kroner.",
+  "p": 3,
+  "tale": "Det koster en kroner.",
+  "n": 21
+ },
+ {
+  "h": "3d784bf1",
+  "s": "Det koster 2 kroner.",
+  "p": 3,
+  "tale": "Det koster to kroner.",
+  "n": 21
+ },
+ {
+  "h": "c1e27826",
+  "s": "Det koster 21 kroner.",
+  "p": 3,
+  "tale": "Det koster tjueen kroner.",
+  "n": 25
+ },
+ {
+  "h": "2ee40b1f",
+  "s": "Det koster 22 kroner.",
+  "p": 3,
+  "tale": "Det koster tjueto kroner.",
+  "n": 25
+ },
+ {
+  "h": "8d62fca0",
+  "s": "Det koster 23 kroner.",
+  "p": 3,
+  "tale": "Det koster tjuetre kroner.",
+  "n": 26
+ },
+ {
+  "h": "bef5b641",
+  "s": "Det koster 24 kroner.",
+  "p": 3,
+  "tale": "Det koster tjuefire kroner.",
+  "n": 27
+ },
+ {
+  "h": "bbbdf0c2",
+  "s": "Det koster 25 kroner.",
+  "p": 3,
+  "tale": "Det koster tjuefem kroner.",
+  "n": 26
+ },
+ {
+  "h": "7aa0cbdb",
+  "s": "Det koster 26 kroner.",
+  "p": 3,
+  "tale": "Det koster tjueseks kroner.",
+  "n": 27
+ },
+ {
+  "h": "246128dc",
+  "s": "Det koster 27 kroner.",
+  "p": 3,
+  "tale": "Det koster tjuesju kroner.",
+  "n": 26
+ },
+ {
+  "h": "f5b39b2d",
+  "s": "Det koster 28 kroner.",
+  "p": 3,
+  "tale": "Det koster tjueåtte kroner.",
+  "n": 27
+ },
+ {
+  "h": "a64e718e",
+  "s": "Det koster 29 kroner.",
+  "p": 3,
+  "tale": "Det koster tjueni kroner.",
+  "n": 25
+ },
+ {
+  "h": "2e443732",
+  "s": "Det koster 3 kroner.",
+  "p": 3,
+  "tale": "Det koster tre kroner.",
+  "n": 22
+ },
+ {
+  "h": "64f5132c",
+  "s": "Det koster 30 kroner.",
+  "p": 3,
+  "tale": "Det koster tretti kroner.",
+  "n": 25
+ },
+ {
+  "h": "479a016b",
+  "s": "Det koster 31 kroner.",
+  "p": 3,
+  "tale": "Det koster trettien kroner.",
+  "n": 27
+ },
+ {
+  "h": "3577fad2",
+  "s": "Det koster 32 kroner.",
+  "p": 3,
+  "tale": "Det koster trettito kroner.",
+  "n": 27
+ },
+ {
+  "h": "a45a2b91",
+  "s": "Det koster 33 kroner.",
+  "p": 3,
+  "tale": "Det koster trettitre kroner.",
+  "n": 28
+ },
+ {
+  "h": "56310bf0",
+  "s": "Det koster 34 kroner.",
+  "p": 3,
+  "tale": "Det koster trettifire kroner.",
+  "n": 29
+ },
+ {
+  "h": "35b232af",
+  "s": "Det koster 35 kroner.",
+  "p": 3,
+  "tale": "Det koster trettifem kroner.",
+  "n": 28
+ },
+ {
+  "h": "f2fa42f6",
+  "s": "Det koster 36 kroner.",
+  "p": 3,
+  "tale": "Det koster trettiseks kroner.",
+  "n": 29
+ },
+ {
+  "h": "02347c35",
+  "s": "Det koster 37 kroner.",
+  "p": 3,
+  "tale": "Det koster trettisju kroner.",
+  "n": 28
+ },
+ {
+  "h": "6aa751f4",
+  "s": "Det koster 38 kroner.",
+  "p": 3,
+  "tale": "Det koster trettiåtte kroner.",
+  "n": 29
+ },
+ {
+  "h": "4968ce13",
+  "s": "Det koster 39 kroner.",
+  "p": 3,
+  "tale": "Det koster trettini kroner.",
+  "n": 27
+ },
+ {
+  "h": "671c820f",
+  "s": "Det koster 4 kroner.",
+  "p": 3,
+  "tale": "Det koster fire kroner.",
+  "n": 23
+ },
+ {
+  "h": "7067c1af",
+  "s": "Det koster 40 kroner.",
+  "p": 3,
+  "tale": "Det koster førti kroner.",
+  "n": 24
+ },
+ {
+  "h": "76e0d2d0",
+  "s": "Det koster 5 kroner.",
+  "p": 3,
+  "tale": "Det koster fem kroner.",
+  "n": 22
+ },
+ {
+  "h": "4f01b489",
+  "s": "Drage!",
+  "p": 3,
+  "tale": "Drage!",
+  "n": 6
+ },
+ {
+  "h": "1dcbf6f9",
+  "s": "Ekorn!",
+  "p": 3,
+  "tale": "Ekorn!",
+  "n": 6
+ },
+ {
+  "h": "7021068b",
+  "s": "Elefant!",
+  "p": 3,
+  "tale": "Elefant!",
+  "n": 8
+ },
+ {
+  "h": "898d6d48",
+  "s": "Elg!",
+  "p": 3,
+  "tale": "Elg!",
+  "n": 4
+ },
+ {
+  "h": "4f111d2c",
+  "s": "Enhjørning!",
+  "p": 3,
+  "tale": "Enhjørning!",
+  "n": 11
+ },
+ {
+  "h": "c5897fa5",
+  "s": "Flaggermus!",
+  "p": 3,
+  "tale": "Flaggermus!",
+  "n": 11
+ },
+ {
+  "h": "8cc4adf3",
+  "s": "Frosk!",
+  "p": 3,
+  "tale": "Frosk!",
+  "n": 6
+ },
+ {
+  "h": "d0222c37",
+  "s": "Geit!",
+  "p": 3,
+  "tale": "Geit!",
+  "n": 5
+ },
+ {
+  "h": "7eae8c5a",
+  "s": "Grevling!",
+  "p": 3,
+  "tale": "Grevling!",
+  "n": 9
+ },
+ {
+  "h": "89d9272f",
+  "s": "Gris!",
+  "p": 3,
+  "tale": "Gris!",
+  "n": 5
+ },
+ {
+  "h": "c714c55b",
+  "s": "Her bor 0 venner.",
+  "p": 3,
+  "tale": "Her bor null venner.",
+  "n": 20
+ },
+ {
+  "h": "e5ea9ff4",
+  "s": "Her bor 1 venner.",
+  "p": 3,
+  "tale": "Her bor en venner.",
+  "n": 18
+ },
+ {
+  "h": "7d50c93c",
+  "s": "Her bor 10 venner.",
+  "p": 3,
+  "tale": "Her bor ti venner.",
+  "n": 18
+ },
+ {
+  "h": "6afb4315",
+  "s": "Her bor 2 venner.",
+  "p": 3,
+  "tale": "Her bor to venner.",
+  "n": 18
+ },
+ {
+  "h": "3e6a584e",
+  "s": "Her bor 3 venner.",
+  "p": 3,
+  "tale": "Her bor tre venner.",
+  "n": 19
+ },
+ {
+  "h": "a1bd7d6f",
+  "s": "Her bor 4 venner.",
+  "p": 3,
+  "tale": "Her bor fire venner.",
+  "n": 20
+ },
+ {
+  "h": "0afba798",
+  "s": "Her bor 5 venner.",
+  "p": 3,
+  "tale": "Her bor fem venner.",
+  "n": 19
+ },
+ {
+  "h": "154d26f9",
+  "s": "Her bor 6 venner.",
+  "p": 3,
+  "tale": "Her bor seks venner.",
+  "n": 20
+ },
+ {
+  "h": "f40c4472",
+  "s": "Her bor 7 venner.",
+  "p": 3,
+  "tale": "Her bor sju venner.",
+  "n": 19
+ },
+ {
+  "h": "50f51973",
+  "s": "Her bor 8 venner.",
+  "p": 3,
+  "tale": "Her bor åtte venner.",
+  "n": 20
+ },
+ {
+  "h": "8369db0c",
+  "s": "Her bor 9 venner.",
+  "p": 3,
+  "tale": "Her bor ni venner.",
+  "n": 18
+ },
+ {
+  "h": "b33d9cf0",
+  "s": "Hest!",
+  "p": 3,
+  "tale": "Hest!",
+  "n": 5
+ },
+ {
+  "h": "66e314af",
+  "s": "Hund!",
+  "p": 3,
+  "tale": "Hund!",
+  "n": 5
+ },
+ {
+  "h": "ac5da93d",
+  "s": "Hval!",
+  "p": 3,
+  "tale": "Hval!",
+  "n": 5
+ },
+ {
+  "h": "1ba0bd28",
+  "s": "Høne!",
+  "p": 3,
+  "tale": "Høne!",
+  "n": 5
+ },
+ {
+  "h": "aa2215c5",
+  "s": "Isbjørn!",
+  "p": 3,
+  "tale": "Isbjørn!",
+  "n": 8
+ },
+ {
+  "h": "851d9ea5",
+  "s": "Kanin!",
+  "p": 3,
+  "tale": "Kanin!",
+  "n": 6
+ },
+ {
+  "h": "10151310",
+  "s": "Katt!",
+  "p": 3,
+  "tale": "Katt!",
+  "n": 5
+ },
+ {
+  "h": "da448151",
+  "s": "Krabbe!",
+  "p": 3,
+  "tale": "Krabbe!",
+  "n": 7
+ },
+ {
+  "h": "a03d3004",
+  "s": "Ku!",
+  "p": 3,
+  "tale": "Ku!",
+  "n": 3
+ },
+ {
+  "h": "fa091697",
+  "s": "Mus!",
+  "p": 3,
+  "tale": "Mus!",
+  "n": 4
+ },
+ {
+  "h": "e7e374b3",
+  "s": "Måke!",
+  "p": 3,
+  "tale": "Måke!",
+  "n": 5
+ },
+ {
+  "h": "ded7ec5c",
+  "s": "Månemonster!",
+  "p": 3,
+  "tale": "Månemonster!",
+  "n": 12
+ },
+ {
+  "h": "51395f72",
+  "s": "Nam!",
+  "p": 3,
+  "tale": "Nam!",
+  "n": 4
+ },
+ {
+  "h": "3ccc37c3",
+  "s": "Pinnsvin!",
+  "p": 3,
+  "tale": "Pinnsvin!",
+  "n": 9
+ },
+ {
+  "h": "092bd22a",
+  "s": "Rein!",
+  "p": 3,
+  "tale": "Rein!",
+  "n": 5
+ },
+ {
+  "h": "67c91fda",
+  "s": "Robot!",
+  "p": 3,
+  "tale": "Robot!",
+  "n": 6
+ },
+ {
+  "h": "e11d25e5",
+  "s": "Romvesen!",
+  "p": 3,
+  "tale": "Romvesen!",
+  "n": 9
+ },
+ {
+  "h": "e0f8e1ff",
+  "s": "Sau!",
+  "p": 3,
+  "tale": "Sau!",
+  "n": 4
+ },
+ {
+  "h": "a15c027e",
+  "s": "Sel!",
+  "p": 3,
+  "tale": "Sel!",
+  "n": 4
+ },
+ {
+  "h": "ba403c41",
+  "s": "Ugle!",
+  "p": 3,
+  "tale": "Ugle!",
+  "n": 5
+ },
+ {
+  "h": "9b2aa150",
+  "s": "1 er spist.",
+  "p": 4,
+  "tale": "Én er spist.",
+  "n": 12
+ },
+ {
+  "h": "42616c1b",
+  "s": "10 minus 1.",
+  "p": 4,
+  "tale": "Ti minus en.",
+  "n": 12
+ },
+ {
+  "h": "a0643eac",
+  "s": "10 minus 2.",
+  "p": 4,
+  "tale": "Ti minus to.",
+  "n": 12
+ },
+ {
+  "h": "c266b2c9",
+  "s": "10 minus 3.",
+  "p": 4,
+  "tale": "Ti minus tre.",
+  "n": 13
+ },
+ {
+  "h": "c0556682",
+  "s": "10 minus 4.",
+  "p": 4,
+  "tale": "Ti minus fire.",
+  "n": 14
+ },
+ {
+  "h": "a25775df",
+  "s": "10 minus 5.",
+  "p": 4,
+  "tale": "Ti minus fem.",
+  "n": 13
+ },
+ {
+  "h": "c059e3b0",
+  "s": "10 minus 6.",
+  "p": 4,
+  "tale": "Ti minus seks.",
+  "n": 14
+ },
+ {
+  "h": "425ceeed",
+  "s": "10 minus 7.",
+  "p": 4,
+  "tale": "Ti minus sju.",
+  "n": 13
+ },
+ {
+  "h": "204b7046",
+  "s": "10 minus 8.",
+  "p": 4,
+  "tale": "Ti minus åtte.",
+  "n": 14
+ },
+ {
+  "h": "424de463",
+  "s": "10 minus 9.",
+  "p": 4,
+  "tale": "Ti minus ni.",
+  "n": 12
+ },
+ {
+  "h": "e4adfc19",
+  "s": "11 minus 2.",
+  "p": 4,
+  "tale": "Elleve minus to.",
+  "n": 16
+ },
+ {
+  "h": "82ab233c",
+  "s": "11 minus 3.",
+  "p": 4,
+  "tale": "Elleve minus tre.",
+  "n": 17
+ },
+ {
+  "h": "049f23ef",
+  "s": "11 minus 4.",
+  "p": 4,
+  "tale": "Elleve minus fire.",
+  "n": 18
+ },
+ {
+  "h": "e29cafd2",
+  "s": "11 minus 5.",
+  "p": 4,
+  "tale": "Elleve minus fem.",
+  "n": 17
+ },
+ {
+  "h": "64a4383d",
+  "s": "11 minus 6.",
+  "p": 4,
+  "tale": "Elleve minus seks.",
+  "n": 18
+ },
+ {
+  "h": "e2a12d00",
+  "s": "11 minus 7.",
+  "p": 4,
+  "tale": "Elleve minus sju.",
+  "n": 17
+ },
+ {
+  "h": "64952db3",
+  "s": "11 minus 8.",
+  "p": 4,
+  "tale": "Elleve minus åtte.",
+  "n": 18
+ },
+ {
+  "h": "029254d6",
+  "s": "11 minus 9.",
+  "p": 4,
+  "tale": "Elleve minus ni.",
+  "n": 16
+ },
+ {
+  "h": "fab76bb9",
+  "s": "12 minus 1.",
+  "p": 4,
+  "tale": "Tolv minus en.",
+  "n": 14
+ },
+ {
+  "h": "fab2ee8b",
+  "s": "12 minus 3.",
+  "p": 4,
+  "tale": "Tolv minus tre.",
+  "n": 15
+ },
+ {
+  "h": "78ab6620",
+  "s": "12 minus 4.",
+  "p": 4,
+  "tale": "Tolv minus fire.",
+  "n": 16
+ },
+ {
+  "h": "7aada7dd",
+  "s": "12 minus 5.",
+  "p": 4,
+  "tale": "Tolv minus fem.",
+  "n": 15
+ },
+ {
+  "h": "f8a61f72",
+  "s": "12 minus 6.",
+  "p": 4,
+  "tale": "Tolv minus seks.",
+  "n": 16
+ },
+ {
+  "h": "1aa8938f",
+  "s": "12 minus 7.",
+  "p": 4,
+  "tale": "Tolv minus sju.",
+  "n": 15
+ },
+ {
+  "h": "f8a1a244",
+  "s": "12 minus 8.",
+  "p": 4,
+  "tale": "Tolv minus åtte.",
+  "n": 16
+ },
+ {
+  "h": "1aa41661",
+  "s": "12 minus 9.",
+  "p": 4,
+  "tale": "Tolv minus ni.",
+  "n": 14
+ },
+ {
+  "h": "23c595e4",
+  "s": "13 minus 1.",
+  "p": 4,
+  "tale": "Tretten minus en.",
+  "n": 17
+ },
+ {
+  "h": "25c35a73",
+  "s": "13 minus 2.",
+  "p": 4,
+  "tale": "Tretten minus to.",
+  "n": 17
+ },
+ {
+  "h": "a5be13c5",
+  "s": "13 minus 4.",
+  "p": 4,
+  "tale": "Tretten minus fire.",
+  "n": 19
+ },
+ {
+  "h": "c3bc0468",
+  "s": "13 minus 5.",
+  "p": 4,
+  "tale": "Tretten minus fem.",
+  "n": 18
+ },
+ {
+  "h": "a5b99697",
+  "s": "13 minus 6.",
+  "p": 4,
+  "tale": "Tretten minus seks.",
+  "n": 19
+ },
+ {
+  "h": "43b6bdba",
+  "s": "13 minus 7.",
+  "p": 4,
+  "tale": "Tretten minus sju.",
+  "n": 18
+ },
+ {
+  "h": "a5dc28d9",
+  "s": "13 minus 8.",
+  "p": 4,
+  "tale": "Tretten minus åtte.",
+  "n": 19
+ },
+ {
+  "h": "43d94ffc",
+  "s": "13 minus 9.",
+  "p": 4,
+  "tale": "Tretten minus ni.",
+  "n": 17
+ },
+ {
+  "h": "b28b0027",
+  "s": "14 minus 1.",
+  "p": 4,
+  "tale": "Fjorten minus en.",
+  "n": 17
+ },
+ {
+  "h": "108dd2b8",
+  "s": "14 minus 2.",
+  "p": 4,
+  "tale": "Fjorten minus to.",
+  "n": 17
+ },
+ {
+  "h": "329046d5",
+  "s": "14 minus 3.",
+  "p": 4,
+  "tale": "Fjorten minus tre.",
+  "n": 18
+ },
+ {
+  "h": "3294c403",
+  "s": "14 minus 5.",
+  "p": 4,
+  "tale": "Fjorten minus fem.",
+  "n": 18
+ },
+ {
+  "h": "b097c8f4",
+  "s": "14 minus 6.",
+  "p": 4,
+  "tale": "Fjorten minus seks.",
+  "n": 19
+ },
+ {
+  "h": "9299d851",
+  "s": "14 minus 7.",
+  "p": 4,
+  "tale": "Fjorten minus sju.",
+  "n": 18
+ },
+ {
+  "h": "b09c4622",
+  "s": "14 minus 8.",
+  "p": 4,
+  "tale": "Fjorten minus åtte.",
+  "n": 19
+ },
+ {
+  "h": "129f1eff",
+  "s": "14 minus 9.",
+  "p": 4,
+  "tale": "Fjorten minus ni.",
+  "n": 17
+ },
+ {
+  "h": "26aba3aa",
+  "s": "15 minus 1.",
+  "p": 4,
+  "tale": "Femten minus en.",
+  "n": 16
+ },
+ {
+  "h": "48b294f5",
+  "s": "15 minus 2.",
+  "p": 4,
+  "tale": "Femten minus to.",
+  "n": 16
+ },
+ {
+  "h": "26b020d8",
+  "s": "15 minus 3.",
+  "p": 4,
+  "tale": "Femten minus tre.",
+  "n": 17
+ },
+ {
+  "h": "c8b7dba3",
+  "s": "15 minus 4.",
+  "p": 4,
+  "tale": "Femten minus fire.",
+  "n": 18
+ },
+ {
+  "h": "28bceff1",
+  "s": "15 minus 6.",
+  "p": 4,
+  "tale": "Femten minus seks.",
+  "n": 18
+ },
+ {
+  "h": "c6ba1714",
+  "s": "15 minus 7.",
+  "p": 4,
+  "tale": "Femten minus sju.",
+  "n": 17
+ },
+ {
+  "h": "28c16d1f",
+  "s": "15 minus 8.",
+  "p": 4,
+  "tale": "Femten minus åtte.",
+  "n": 18
+ },
+ {
+  "h": "46bf5dc2",
+  "s": "15 minus 9.",
+  "p": 4,
+  "tale": "Femten minus ni.",
+  "n": 16
+ },
+ {
+  "h": "5b34d405",
+  "s": "16 minus 1.",
+  "p": 4,
+  "tale": "Seksten minus en.",
+  "n": 17
+ },
+ {
+  "h": "f92d7dfa",
+  "s": "16 minus 2.",
+  "p": 4,
+  "tale": "Seksten minus to.",
+  "n": 17
+ },
+ {
+  "h": "5b3056d7",
+  "s": "16 minus 3.",
+  "p": 4,
+  "tale": "Seksten minus tre.",
+  "n": 18
+ },
+ {
+  "h": "d93c5624",
+  "s": "16 minus 4.",
+  "p": 4,
+  "tale": "Seksten minus fire.",
+  "n": 19
+ },
+ {
+  "h": "fb3eca41",
+  "s": "16 minus 5.",
+  "p": 4,
+  "tale": "Seksten minus fem.",
+  "n": 18
+ },
+ {
+  "h": "db3a1ab3",
+  "s": "16 minus 7.",
+  "p": 4,
+  "tale": "Seksten minus sju.",
+  "n": 18
+ },
+ {
+  "h": "59461a00",
+  "s": "16 minus 8.",
+  "p": 4,
+  "tale": "Seksten minus åtte.",
+  "n": 19
+ },
+ {
+  "h": "db49253d",
+  "s": "16 minus 9.",
+  "p": 4,
+  "tale": "Seksten minus ni.",
+  "n": 17
+ },
+ {
+  "h": "82e1a1a0",
+  "s": "17 minus 1.",
+  "p": 4,
+  "tale": "Sytten minus en.",
+  "n": 16
+ },
+ {
+  "h": "24decf0f",
+  "s": "17 minus 2.",
+  "p": 4,
+  "tale": "Sytten minus to.",
+  "n": 16
+ },
+ {
+  "h": "02dc5af2",
+  "s": "17 minus 3.",
+  "p": 4,
+  "tale": "Sytten minus tre.",
+  "n": 17
+ },
+ {
+  "h": "04eda739",
+  "s": "17 minus 4.",
+  "p": 4,
+  "tale": "Sytten minus fire.",
+  "n": 18
+ },
+ {
+  "h": "22eb97dc",
+  "s": "17 minus 5.",
+  "p": 4,
+  "tale": "Sytten minus fem.",
+  "n": 17
+ },
+ {
+  "h": "04e92a0b",
+  "s": "17 minus 6.",
+  "p": 4,
+  "tale": "Sytten minus seks.",
+  "n": 18
+ },
+ {
+  "h": "84d05ba5",
+  "s": "17 minus 8.",
+  "p": 4,
+  "tale": "Sytten minus åtte.",
+  "n": 18
+ },
+ {
+  "h": "22cd82c8",
+  "s": "17 minus 9.",
+  "p": 4,
+  "tale": "Sytten minus ni.",
+  "n": 16
+ },
+ {
+  "h": "0211daf3",
+  "s": "18 minus 1.",
+  "p": 4,
+  "tale": "Atten minus en.",
+  "n": 15
+ },
+ {
+  "h": "00141664",
+  "s": "18 minus 2.",
+  "p": 4,
+  "tale": "Atten minus to.",
+  "n": 15
+ },
+ {
+  "h": "22168a81",
+  "s": "18 minus 3.",
+  "p": 4,
+  "tale": "Atten minus tre.",
+  "n": 16
+ },
+ {
+  "h": "20053e3a",
+  "s": "18 minus 4.",
+  "p": 4,
+  "tale": "Atten minus fire.",
+  "n": 17
+ },
+ {
+  "h": "82081717",
+  "s": "18 minus 5.",
+  "p": 4,
+  "tale": "Atten minus fem.",
+  "n": 16
+ },
+ {
+  "h": "a00a84e8",
+  "s": "18 minus 6.",
+  "p": 4,
+  "tale": "Atten minus seks.",
+  "n": 17
+ },
+ {
+  "h": "820c9445",
+  "s": "18 minus 7.",
+  "p": 4,
+  "tale": "Atten minus sju.",
+  "n": 16
+ },
+ {
+  "h": "022562ab",
+  "s": "18 minus 9.",
+  "p": 4,
+  "tale": "Atten minus ni.",
+  "n": 15
+ },
+ {
+  "h": "a75deee6",
+  "s": "19 minus 1.",
+  "p": 4,
+  "tale": "Nitten minus en.",
+  "n": 16
+ },
+ {
+  "h": "29657751",
+  "s": "19 minus 2.",
+  "p": 4,
+  "tale": "Nitten minus to.",
+  "n": 16
+ },
+ {
+  "h": "476367f4",
+  "s": "19 minus 3.",
+  "p": 4,
+  "tale": "Nitten minus tre.",
+  "n": 17
+ },
+ {
+  "h": "49569f27",
+  "s": "19 minus 4.",
+  "p": 4,
+  "tale": "Nitten minus fire.",
+  "n": 18
+ },
+ {
+  "h": "27542b0a",
+  "s": "19 minus 5.",
+  "p": 4,
+  "tale": "Nitten minus fem.",
+  "n": 17
+ },
+ {
+  "h": "c95be5d5",
+  "s": "19 minus 6.",
+  "p": 4,
+  "tale": "Nitten minus seks.",
+  "n": 18
+ },
+ {
+  "h": "a75971b8",
+  "s": "19 minus 7.",
+  "p": 4,
+  "tale": "Nitten minus sju.",
+  "n": 17
+ },
+ {
+  "h": "4974b43b",
+  "s": "19 minus 8.",
+  "p": 4,
+  "tale": "Nitten minus åtte.",
+  "n": 18
+ },
+ {
+  "h": "84349809",
+  "s": "2 er spist.",
+  "p": 4,
+  "tale": "To er spist.",
+  "n": 12
+ },
+ {
+  "h": "7da51c4e",
+  "s": "20 minus 10.",
+  "p": 4,
+  "tale": "Tjue minus ti.",
+  "n": 14
+ },
+ {
+  "h": "ce5ce6ee",
+  "s": "3 er spist.",
+  "p": 4,
+  "tale": "Tre er spist.",
+  "n": 13
+ },
+ {
+  "h": "254372e7",
+  "s": "30 minus 10.",
+  "p": 4,
+  "tale": "Tretti minus ti.",
+  "n": 16
+ },
+ {
+  "h": "5c8f4622",
+  "s": "30 minus 20.",
+  "p": 4,
+  "tale": "Tretti minus tjue.",
+  "n": 18
+ },
+ {
+  "h": "b3dbc8bf",
+  "s": "4 er spist.",
+  "p": 4,
+  "tale": "Fire er spist.",
+  "n": 14
+ },
+ {
+  "h": "70eaad54",
+  "s": "40 minus 10.",
+  "p": 4,
+  "tale": "Førti minus ti.",
+  "n": 15
+ },
+ {
+  "h": "e6533445",
+  "s": "40 minus 20.",
+  "p": 4,
+  "tale": "Førti minus tjue.",
+  "n": 17
+ },
+ {
+  "h": "77bbe74a",
+  "s": "40 minus 30.",
+  "p": 4,
+  "tale": "Førti minus tretti.",
+  "n": 19
+ },
+ {
+  "h": "6237bf8c",
+  "s": "5 er spist.",
+  "p": 4,
+  "tale": "Fem er spist.",
+  "n": 13
+ },
+ {
+  "h": "c4c0299d",
+  "s": "50 minus 10.",
+  "p": 4,
+  "tale": "Femti minus ti.",
+  "n": 15
+ },
+ {
+  "h": "2f57704c",
+  "s": "50 minus 20.",
+  "p": 4,
+  "tale": "Femti minus tjue.",
+  "n": 17
+ },
+ {
+  "h": "3da00747",
+  "s": "50 minus 30.",
+  "p": 4,
+  "tale": "Femti minus tretti.",
+  "n": 19
+ },
+ {
+  "h": "a9748276",
+  "s": "50 minus 40.",
+  "p": 4,
+  "tale": "Femti minus førti.",
+  "n": 18
+ },
+ {
+  "h": "4a388e05",
+  "s": "6 er spist.",
+  "p": 4,
+  "tale": "Seks er spist.",
+  "n": 14
+ },
+ {
+  "h": "e90bdc57",
+  "s": "6 minus 2.",
+  "p": 4,
+  "tale": "Seks minus to.",
+  "n": 14
+ },
+ {
+  "h": "8709037a",
+  "s": "6 minus 3.",
+  "p": 4,
+  "tale": "Seks minus tre.",
+  "n": 15
+ },
+ {
+  "h": "891a4fc1",
+  "s": "6 minus 4.",
+  "p": 4,
+  "tale": "Seks minus fire.",
+  "n": 16
+ },
+ {
+  "h": "6717dba4",
+  "s": "6 minus 5.",
+  "p": 4,
+  "tale": "Seks minus fem.",
+  "n": 15
+ },
+ {
+  "h": "7de30c5a",
+  "s": "7 er spist.",
+  "p": 4,
+  "tale": "Sju er spist.",
+  "n": 13
+ },
+ {
+  "h": "58dae442",
+  "s": "7 minus 2.",
+  "p": 4,
+  "tale": "Sju minus to.",
+  "n": 13
+ },
+ {
+  "h": "3adcf39f",
+  "s": "7 minus 3.",
+  "p": 4,
+  "tale": "Sju minus tre.",
+  "n": 14
+ },
+ {
+  "h": "38e9bc6c",
+  "s": "7 minus 4.",
+  "p": 4,
+  "tale": "Sju minus fire.",
+  "n": 15
+ },
+ {
+  "h": "5aec3089",
+  "s": "7 minus 5.",
+  "p": 4,
+  "tale": "Sju minus fem.",
+  "n": 14
+ },
+ {
+  "h": "b8e475be",
+  "s": "7 minus 6.",
+  "p": 4,
+  "tale": "Sju minus seks.",
+  "n": 15
+ },
+ {
+  "h": "a6e5cd6b",
+  "s": "8 er spist.",
+  "p": 4,
+  "tale": "Åtte er spist.",
+  "n": 14
+ },
+ {
+  "h": "c213a509",
+  "s": "8 minus 2.",
+  "p": 4,
+  "tale": "Åtte minus to.",
+  "n": 14
+ },
+ {
+  "h": "a01130ec",
+  "s": "8 minus 3.",
+  "p": 4,
+  "tale": "Åtte minus tre.",
+  "n": 15
+ },
+ {
+  "h": "a204681f",
+  "s": "8 minus 4.",
+  "p": 4,
+  "tale": "Åtte minus fire.",
+  "n": 16
+ },
+ {
+  "h": "c00258c2",
+  "s": "8 minus 5.",
+  "p": 4,
+  "tale": "Åtte minus fem.",
+  "n": 15
+ },
+ {
+  "h": "4209e12d",
+  "s": "8 minus 6.",
+  "p": 4,
+  "tale": "Åtte minus seks.",
+  "n": 16
+ },
+ {
+  "h": "e6f67ec8",
+  "s": "9 er spist.",
+  "p": 4,
+  "tale": "Ni er spist.",
+  "n": 12
+ },
+ {
+  "h": "a9a9da1c",
+  "s": "9 minus 2.",
+  "p": 4,
+  "tale": "Ni minus to.",
+  "n": 12
+ },
+ {
+  "h": "8babe979",
+  "s": "9 minus 3.",
+  "p": 4,
+  "tale": "Ni minus tre.",
+  "n": 13
+ },
+ {
+  "h": "899a9d32",
+  "s": "9 minus 4.",
+  "p": 4,
+  "tale": "Ni minus fire.",
+  "n": 14
+ },
+ {
+  "h": "ab9d114f",
+  "s": "9 minus 5.",
+  "p": 4,
+  "tale": "Ni minus fem.",
+  "n": 13
+ },
+ {
+  "h": "099fe3e0",
+  "s": "9 minus 6.",
+  "p": 4,
+  "tale": "Ni minus seks.",
+  "n": 14
+ },
+ {
+  "h": "023c1f18",
+  "s": "Gi bort 1!",
+  "p": 4,
+  "tale": "Gi bort en!",
+  "n": 11
+ },
+ {
+  "h": "9234b303",
+  "s": "Gi bort 2!",
+  "p": 4,
+  "tale": "Gi bort to!",
+  "n": 11
+ },
+ {
+  "h": "f6378f06",
+  "s": "Gi bort 3!",
+  "p": 4,
+  "tale": "Gi bort tre!",
+  "n": 12
+ },
+ {
+  "h": "76439179",
+  "s": "Gi bort 4!",
+  "p": 4,
+  "tale": "Gi bort fire!",
+  "n": 13
+ },
+ {
+  "h": "9a4608bc",
+  "s": "Gi bort 5!",
+  "p": 4,
+  "tale": "Gi bort fem!",
+  "n": 12
+ },
+ {
+  "h": "2a3e9ca7",
+  "s": "Gi bort 6!",
+  "p": 4,
+  "tale": "Gi bort seks!",
+  "n": 13
+ },
+ {
+  "h": "8e4178aa",
+  "s": "Gi bort 7!",
+  "p": 4,
+  "tale": "Gi bort sju!",
+  "n": 12
+ },
+ {
+  "h": "0e4d7b1d",
+  "s": "Gi bort 8!",
+  "p": 4,
+  "tale": "Gi bort åtte!",
+  "n": 13
+ },
+ {
+  "h": "72505720",
+  "s": "Gi bort 9!",
+  "p": 4,
+  "tale": "Gi bort ni!",
+  "n": 11
+ },
+ {
+  "h": "cabacfea",
+  "s": "Hopp 1 tilbake!",
+  "p": 4,
+  "tale": "Hopp en tilbake!",
+  "n": 16
+ },
+ {
+  "h": "c6649711",
+  "s": "Hopp 2 tilbake!",
+  "p": 4,
+  "tale": "Hopp to tilbake!",
+  "n": 16
+ },
+ {
+  "h": "d024dbfc",
+  "s": "Hopp 3 tilbake!",
+  "p": 4,
+  "tale": "Hopp tre tilbake!",
+  "n": 17
+ },
+ {
+  "h": "286f1b7b",
+  "s": "Hopp 4 tilbake!",
+  "p": 4,
+  "tale": "Hopp fire tilbake!",
+  "n": 18
+ },
+ {
+  "h": "98fca7c6",
+  "s": "Hopp 5 tilbake!",
+  "p": 4,
+  "tale": "Hopp fem tilbake!",
+  "n": 17
+ },
+ {
+  "h": "635ee53d",
+  "s": "Hopp 6 tilbake!",
+  "p": 4,
+  "tale": "Hopp seks tilbake!",
+  "n": 18
+ },
+ {
+  "h": "ec65ec68",
+  "s": "Hopp 7 tilbake!",
+  "p": 4,
+  "tale": "Hopp sju tilbake!",
+  "n": 17
+ },
+ {
+  "h": "c32ea487",
+  "s": "Hopp 8 tilbake!",
+  "p": 4,
+  "tale": "Hopp åtte tilbake!",
+  "n": 18
+ },
+ {
+  "h": "34050b12",
+  "s": "Hopp 9 tilbake!",
+  "p": 4,
+  "tale": "Hopp ni tilbake!",
+  "n": 16
+ },
+ {
+  "h": "8274dff0",
+  "s": "Ja, 0 igjen!",
+  "p": 4,
+  "tale": "Ja, null igjen!",
+  "n": 15
+ },
+ {
+  "h": "3a92e9c1",
+  "s": "Ja, 1 igjen!",
+  "p": 4,
+  "tale": "Ja, en igjen!",
+  "n": 13
+ },
+ {
+  "h": "4d685d9f",
+  "s": "Ja, 10 igjen!",
+  "p": 4,
+  "tale": "Ja, ti igjen!",
+  "n": 13
+ },
+ {
+  "h": "55e3d756",
+  "s": "Ja, 11 igjen!",
+  "p": 4,
+  "tale": "Ja, elleve igjen!",
+  "n": 17
+ },
+ {
+  "h": "196ecf91",
+  "s": "Ja, 12 igjen!",
+  "p": 4,
+  "tale": "Ja, tolv igjen!",
+  "n": 15
+ },
+ {
+  "h": "682a5480",
+  "s": "Ja, 13 igjen!",
+  "p": 4,
+  "tale": "Ja, tretten igjen!",
+  "n": 18
+ },
+ {
+  "h": "540c362b",
+  "s": "Ja, 14 igjen!",
+  "p": 4,
+  "tale": "Ja, fjorten igjen!",
+  "n": 18
+ },
+ {
+  "h": "ce97bdd2",
+  "s": "Ja, 15 igjen!",
+  "p": 4,
+  "tale": "Ja, femten igjen!",
+  "n": 17
+ },
+ {
+  "h": "17a40d8d",
+  "s": "Ja, 16 igjen!",
+  "p": 4,
+  "tale": "Ja, seksten igjen!",
+  "n": 18
+ },
+ {
+  "h": "09331f0c",
+  "s": "Ja, 17 igjen!",
+  "p": 4,
+  "tale": "Ja, sytten igjen!",
+  "n": 17
+ },
+ {
+  "h": "17d15d47",
+  "s": "Ja, 18 igjen!",
+  "p": 4,
+  "tale": "Ja, atten igjen!",
+  "n": 16
+ },
+ {
+  "h": "ef942a7e",
+  "s": "Ja, 19 igjen!",
+  "p": 4,
+  "tale": "Ja, nitten igjen!",
+  "n": 17
+ },
+ {
+  "h": "5729fd86",
+  "s": "Ja, 2 igjen!",
+  "p": 4,
+  "tale": "Ja, to igjen!",
+  "n": 13
+ },
+ {
+  "h": "60ac1a82",
+  "s": "Ja, 20 igjen!",
+  "p": 4,
+  "tale": "Ja, tjue igjen!",
+  "n": 15
+ },
+ {
+  "h": "bc12724f",
+  "s": "Ja, 3 igjen!",
+  "p": 4,
+  "tale": "Ja, tre igjen!",
+  "n": 14
+ },
+ {
+  "h": "45e369bc",
+  "s": "Ja, 4 igjen!",
+  "p": 4,
+  "tale": "Ja, fire igjen!",
+  "n": 15
+ },
+ {
+  "h": "4ba8063d",
+  "s": "Ja, 5 igjen!",
+  "p": 4,
+  "tale": "Ja, fem igjen!",
+  "n": 14
+ },
+ {
+  "h": "78f71382",
+  "s": "Ja, 6 igjen!",
+  "p": 4,
+  "tale": "Ja, seks igjen!",
+  "n": 15
+ },
+ {
+  "h": "4f3b335b",
+  "s": "Ja, 7 igjen!",
+  "p": 4,
+  "tale": "Ja, sju igjen!",
+  "n": 14
+ },
+ {
+  "h": "3b683f38",
+  "s": "Ja, 8 igjen!",
+  "p": 4,
+  "tale": "Ja, åtte igjen!",
+  "n": 15
+ },
+ {
+  "h": "d97356a9",
+  "s": "Ja, 9 igjen!",
+  "p": 4,
+  "tale": "Ja, ni igjen!",
+  "n": 13
+ }
+]

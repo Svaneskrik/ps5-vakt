@@ -106,8 +106,21 @@ const TTS='speechSynthesis' in window;let VOS=[];
 let VO=null,spkT=0;
 function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];const nb=vs.filter(v=>/^(nb|no|nn)/i.test(v.lang));VOS=nb;const ch=S&&S.opt&&S.opt.vname&&nb.find(v=>v.name===S.opt.vname);VO=ch||nb.find(v=>/premium|enhanced|forbedret/i.test(v.name))||nb.find(v=>/nora/i.test(v.name))||nb[0]||null}catch(e){}}
 if(TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}let n=0;const iv=setInterval(()=>{pickVoice();if(VO||++n>12)clearInterval(iv)},250)}
-function say(t,queue){
-  if(!TTS||!S.opt.voice||!t)return;
+/* --- stemme: ferdige lydklipp (lyd/<hash>.mp3) med iPad-stemmen som reserve --- */
+const CLIPS=new Set(window.TALE_KLIPP||[]);
+const sentences=t=>(String(t).match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim()).filter(Boolean);
+const normS=x=>x.toLowerCase().replace(/\s+/g,' ').trim();
+function hashS(x){let h=0x811c9dc5;const u=unescape(encodeURIComponent(normS(x)));for(let i=0;i<u.length;i++){h^=u.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
+let VX=null,vxGen=0,vxSrc=null,vxQ=Promise.resolve();const VBUF={};
+function vxCtx(){if(!VX){const AC=window.AudioContext||window.webkitAudioContext;if(AC)try{VX=new AC()}catch(e){}}if(VX&&VX.state==='suspended')try{VX.resume()}catch(e){}return VX}
+function clipBuf(h){
+  if(VBUF[h])return VBUF[h];
+  const c=vxCtx();if(!c)return Promise.reject();
+  VBUF[h]=fetch('lyd/'+h+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>c.decodeAudioData(ab,ok,no)));
+  VBUF[h].catch(()=>{delete VBUF[h]});return VBUF[h];
+}
+function ttsSay(t,queue){
+  if(!TTS)return;
   try{
     if(!queue)speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(t);u.lang='nb-NO';if(VO)u.voice=VO;u.rate=.92;u.pitch=1.08;
@@ -117,7 +130,27 @@ function say(t,queue){
     speechSynthesis.speak(u);
   }catch(e){}
 }
-function hush(){if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+function stopClips(){vxGen++;try{vxSrc&&vxSrc.stop()}catch(e){}vxSrc=null;vxQ=Promise.resolve()}
+function say(t,queue){
+  if(!S.opt.voice||!t)return;
+  const ss=sentences(t),hs=ss.map(hashS);
+  if(!CLIPS.size||!hs.every(h=>CLIPS.has(h))||!vxCtx())return ttsSay(t,queue);
+  if(!queue){stopClips();if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+  const g=vxGen;const bufs=hs.map(clipBuf);
+  let fell=false;const fb=()=>{if(fell||g!==vxGen)return;fell=true;stopClips();ttsSay(t,queue)};
+  const tmo=setTimeout(()=>{if(!started)fb()},2500);let started=false;
+  bufs.forEach(b=>b.catch(fb));
+  vxQ=vxQ.then(()=>hs.reduce((pr,h,ix)=>pr.then(()=>bufs[ix]).then(buf=>new Promise(done=>{
+    if(g!==vxGen||fell)return done();
+    started=true;clearTimeout(tmo);
+    const c=vxCtx(),src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);vxSrc=src;
+    try{SN.duck&&SN.duck(true)}catch(e){}
+    src.onended=()=>{clearTimeout(spkT);spkT=setTimeout(()=>{try{SN.duck&&SN.duck(false)}catch(e){}},300);setTimeout(done,110)};
+    src.start(0);
+  })),Promise.resolve())).catch(()=>{});
+}
+function prefetchClips(){if(!CLIPS.size||!('caches' in window))return;const list=[...CLIPS];let i=0;const nx=()=>{if(i>=list.length)return;const h=list[i++];fetch('lyd/'+h+'.mp3').catch(()=>{}).then(()=>setTimeout(nx,30))};setTimeout(nx,4000)}
+function hush(){stopClips();if(TTS)try{speechSynthesis.cancel()}catch(e){}}
 
 /* ---------- screens ---------- */
 let CUR='';
@@ -337,7 +370,7 @@ F.three={
     later(()=>{const moves=$$('.it',fr[2]).map((el,ix)=>({el:el,to:fr[0].children[t.a+ix]}));const ms=flip(moves);sfx('whoosh');later(()=>{label(fr[0],'10');label(fr[1],String(t.b));say(`Ti og ${t.b}.`,true)},ms)},2200)}
 };
 F.fill={
-  say:t=>t.T===10?`Du har ${t.a}. Fyll opp til ti!`:`${GD()} vil ha ${t.T}. Du har ${t.a}. Legg til flere!`,
+  say:t=>t.T===10?`Du har ${t.a}. Fyll opp til ti!`:`Du har ${t.a}. Fyll opp til ${t.T}!`,
   render(t){
     const [A1,B1]=L.foods;t.placed=0;
     $('#order').innerHTML=orderHTML([{n:t.a,f:A1},'+',{q:1},'=',{n:t.T}]);
@@ -378,7 +411,7 @@ function fillRemove(t,el){
   const last=bs[bs.length-1];last.remove();t.placed--;sfx('pop');
 }
 F.eat={
-  say:t=>t.phase===2?'Hvor mange er igjen?':`${t.a} minus ${t.b}. Gi ${GD()} ${t.b}!`,
+  say:t=>t.phase===2?'Hvor mange er igjen?':`${t.a} minus ${t.b}. Gi bort ${t.b}!`,
   render(t){
     const [A1]=L.foods;t.phase=1;t.eaten=0;const nf=t.a>10?2:1;
     $('#order').innerHTML=orderHTML([{n:t.a,f:A1},'-',{n:t.b},'=',{q:1}]);
@@ -408,11 +441,11 @@ function eatOne(t){
 function eatAuto(t){
   const g=$('#guest');g.classList.add('is-open');const its=items().slice(-t.b);
   its.forEach((el,ix)=>later(()=>{el.classList.add('gone');const r=rect($('#lid')||el);flyEl(food(L.foods[0]),{left:r.left+r.width*.4,top:r.top+r.height*.3,width:50,height:50},mouthPt(g),{dur:420}).then(()=>{sfx('chomp');cls(g,'is-chomp',400);showCnt(ix+1)});setTimeout(()=>el.remove(),300)},ix*260));
-  later(()=>{g.classList.remove('is-open');t.phase=2;t.eaten=t.b;setOpts(t);say(`${GD()} spiste ${t.b}. Hvor mange er igjen?`);t.t0=performance.now()},t.b*260+700);
+  later(()=>{g.classList.remove('is-open');t.phase=2;t.eaten=t.b;setOpts(t);say(`${t.b} er spist. Hvor mange er igjen?`);t.t0=performance.now()},t.b*260+700);
 }
 function showCnt(n){const ga=$('.gA');const o=ga.querySelector('.cnt');if(o)o.remove();const c=document.createElement('div');c.className='cnt';c.textContent=n;ga.appendChild(c);setTimeout(()=>c.remove(),900)}
 F.line={
-  say:t=>`${GD()} står på ${t.a}. Hopp ${t.b} ${t.op==='+'?'fram':'tilbake'}!`,
+  say:t=>`Start på ${t.a}. Hopp ${t.b} ${t.op==='+'?'fram':'tilbake'}!`,
   render(t){
     const b=$('#board');const W=b.clientWidth||800;
     let lo=0,hi=20;if(W/21<60){let N=clamp(Math.floor(W/58),t.b+3,11)-1;const mn=Math.min(t.a,t.ans),mx=Math.max(t.a,t.ans);lo=clamp(mn-Math.floor((N-(mx-mn))/2),0,20-N);hi=lo+N}
@@ -452,7 +485,7 @@ function lineTap(t,v){
   },steps*240+260);
 }
 F.pay={
-  say:t=>`${FN(t.ware)} koster ${t.a} kroner. Betal!`,
+  say:t=>`Det koster ${t.a} kroner. Betal!`,
   render(t){
     t.ware=L.foods[0];t.sum=0;t.coins=[];
     $('#order').innerHTML=orderHTML([{n:t.a,f:t.ware},'kr']);
@@ -783,7 +816,7 @@ function hold(el,ms,cb){
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,stop));
 }
 let unlocked=false;
-function unlock(){if(unlocked)return;unlocked=true;try{SN.unlock&&SN.unlock();SN.set&&SN.set({sfx:S.opt.sfx,music:S.opt.music})}catch(e){}if(TTS)try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+function unlock(){if(unlocked)return;unlocked=true;try{const c=vxCtx();if(c){const b=c.createBuffer(1,1,22050),sr=c.createBufferSource();sr.buffer=b;sr.connect(c.destination);sr.start(0)}}catch(e){}prefetchClips();try{SN.unlock&&SN.unlock();SN.set&&SN.set({sfx:S.opt.sfx,music:S.opt.music})}catch(e){}if(TTS)try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- game controller + keyboard ---------- */
 let gpFocus=null,gpOn=false,gpPrev={},gpT=0;
@@ -859,6 +892,6 @@ function boot(){
   try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 // test hook
-window.__tiko={get S(){return S},get L(){return L},startLevel:startLevel,goMap:goMap,goEng:goEng,goKit:goKit,goKveld:goKveld,answer:v=>answer(v,$(`.opt[data-v="${v}"]`)),facts:facts,save:save,reset:()=>{S=blank();save()}};
+window.__tiko={say:say,F:F,PRAISE:PRAISE,hashS:hashS,sentences:sentences,ISL:ISL,AN:AN,ISM:ISM,get S(){return S},get L(){return L},startLevel:startLevel,goMap:goMap,goEng:goEng,goKit:goKit,goKveld:goKveld,answer:v=>answer(v,$(`.opt[data-v="${v}"]`)),facts:facts,save:save,reset:()=>{S=blank();save()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
